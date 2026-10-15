@@ -364,3 +364,4 @@ Re-run with `scripts/woo_catalog.php indexation` (evidence `results/woo-catalog.
 | Product and category SEO fields | Confirmed. AIOSEO term SEO Unsupported in free |
 | Catalog indexation | Confirmed |
 | Product content storage | Confirmed (classic). Builder templates Docs-only |
+| Write safety layer | Confirmed on Rank Math + WooCommerce + Elementor + Hello: `safe_write.py` dry run by default, confirmation refused for "yes"/"go ahead", apply with read-back on suite meta, WooCommerce short description, Elementor text, robots editor, and llms.txt; rollback replay restored every value; price, Divi, non-whitelisted script, cap, and two-suite refusals; stop on first error. Evidence: `results/safety.txt` (`evals/verify/safety_test.py`) |

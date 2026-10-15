@@ -90,19 +90,31 @@ Expected per-suite behaviour (which suites list cart and checkout in the sitemap
 
 ## 5. Apply
 
-Follow `shared/safety.md`: preflight with backup or staging confirmation, scope stated as IDs, a dry-run table, approval by row, apply once, read back, rollback note. Stop at the first error.
+Follow `shared/safety.md`: preflight with backup or staging confirmation, scope stated as IDs, a dry-run table, approval by row, apply once, read back, rollback note. Stop at the first error. The paths below go into a change file run by `safe_write.py`, which enforces all of that, counts products and product categories together against the cap of 10, and refuses any price, stock, SKU, or attribute field:
+
+```bash
+cat > .wp-seo-geo/changes.json <<'JSON'
+{"changes": [
+  {"script": "seo_meta.php", "args": ["set", "post", "13,15", "description=..."]},
+  {"script": "woo_catalog.php", "args": ["set", "catdesc", "17", "b64:<base64 text>"]}
+]}
+JSON
+python3 $S/safe_write.py .wp-seo-geo/changes.json --wp "wp --path=/srv/site"                 # preflight + dry run table
+python3 $S/safe_write.py .wp-seo-geo/changes.json --wp "wp --path=/srv/site" --apply \
+  --confirm "<the user's backup or staging statement, verbatim>" [--user <admin>]       # apply once, read back, rollback file
+```
 
 | Target | Path | Cap |
 |---|---|---|
-| Product or `product_cat` SEO fields | `seo_meta.php set post|term <ids> title=... description=... [apply]` | 10 per batch (enforced) |
+| Product or `product_cat` SEO fields | `seo_meta.php set post|term <ids> title=... description=...` | 10 per batch (enforced) |
 | Suite product templates | Suite settings, one change set (`wp-meta-optimizer`) | 1 change set |
-| Short description | `woo_catalog.php set short <id> b64:<text> [apply]` | 10 per batch |
-| Category description | `woo_catalog.php set catdesc <term_id> b64:<text> [apply]` | 10 per batch |
-| Long description | `builder_content.php edit <product_id> b64:<edits> [apply]` (format from `description_owner`) | 10 classic or blocks, 5 builder |
+| Short description | `woo_catalog.php set short <id> b64:<text>` | 10 per batch |
+| Category description | `woo_catalog.php set catdesc <term_id> b64:<text>` | 10 per batch |
+| Long description | `builder_content.php edit <product_id> b64:<edits>` (format from `description_owner`) | 10 classic or blocks, 5 builder |
 | Image alt | `builder_content.php edit <product_id> b64:<edits>` with `{"op":"set_alt","attachment_id":N,"alt":"..."}` | 10 products |
 | Product noindex | `seo_meta.php set post <ids> noindex=true` after the user approves the listed IDs | 10 per batch |
 
-Divi, Bricks, and Flatsome product content is dry-run only in v1: hand the user the exact text to change in the builder. `set_alt` edits still apply on any format because alt lives in the media library. Each `woo_catalog.php set` and `seo_meta.php set` result prints the read-back and a rollback command; keep it in the report.
+Divi, Bricks, and Flatsome product content is dry-run only in v1: hand the user the exact text to change in the builder. `set_alt` edits still apply on any format because alt lives in the media library. The runner prints the read-back per change and a ROLLBACK block, and saves the rollback file; keep both in the report.
 
 After applying, re-run `shop_audit.py` (same arguments) and confirm the targeted findings are gone and no new `schema-*` or `shop-indexation` finding appeared. Flush the page cache first if one is active (`wp-cli-recipes.md`).
 

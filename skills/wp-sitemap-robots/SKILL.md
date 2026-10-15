@@ -65,8 +65,11 @@ One change set per approval (`shared/safety.md`):
 
    ```bash
    wp eval-file $S/suite_settings.php robots b64:<base64 of the full proposed robots.txt>          # dry run: before, after, diff
-   wp eval-file $S/suite_settings.php robots b64:<...> apply                                       # write; prints the rollback command
+   printf '{"changes":[{"script":"suite_settings.php","args":["robots","b64:%s"]}]}' "$B64" > .wp-seo-geo/changes.json
+   python3 $S/safe_write.py .wp-seo-geo/changes.json --wp "wp --path=/srv/site" --apply --confirm "<backup or staging statement>"
    ```
+
+   The runner re-reads the editor with `suite_settings.php get`, compares it with the proposal, and saves the rollback file.
 
    - Rank Math: `rank-math-options-general[robots_txt_content]` (Confirmed). The editor text replaces the whole virtual file.
    - Slim SEO: `slim_seo[robots_txt_editable]`, `[robots_txt_content]` (Confirmed).

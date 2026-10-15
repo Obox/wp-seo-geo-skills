@@ -1,6 +1,6 @@
 # WP-CLI recipes
 
-Copy-paste reads and guarded writes. Every write goes through an adapter script that dry-runs by default and needs `apply` (`shared/safety.md`). Paths: `S=../wp-detect/scripts` from any skill folder.
+Copy-paste reads and guarded writes. Every write goes through an adapter script that dry-runs by default and needs `apply` (`shared/safety.md`). Skills never pass `apply` themselves: approved changes run through `safe_write.py` (next section), which adds preflight, caps, the confirmation check, read-back, and the rollback file. The single-script commands below are for dry runs and for understanding what the runner calls. Paths: `S=../wp-detect/scripts` from any skill folder.
 
 ## Connecting
 
@@ -46,6 +46,17 @@ wp post list --post_type=page --fields=ID,post_name,post_modified --format=csv
 wp post list --post_type=post --name=my-slug --field=ID
 wp term list product_cat --fields=term_id,slug,count
 ```
+
+## Write runner
+
+```bash
+python3 $S/preflight.py --wp "wp --path=/srv/site" --areas seo,content       # PREFLIGHT block; exit 2 if an area is blocked
+python3 $S/safe_write.py changes.json --wp "wp --path=/srv/site"            # dry run of every change in the file
+python3 $S/safe_write.py changes.json --wp "wp --path=/srv/site" --apply --confirm "UpdraftPlus backup 09:00 today" --user admin
+python3 $S/safe_write.py --rollback .wp-seo-geo/rollback-<host>-<time>.json --wp "wp --path=/srv/site"   # dry run of the undo
+```
+
+`changes.json` is `{"changes": [{"script": "seo_meta.php", "args": ["set", "post", "42", "title=New title"]}, ...]}`; allowed scripts are `seo_meta.php set`, `builder_content.php edit|rollback`, `woo_catalog.php set`, and `suite_settings.php robots|llms`. Records of every run are saved under `.wp-seo-geo/` (`dryrun-*`, `write-*`, `rollback-*`).
 
 ## SEO fields (any of the eight suites)
 

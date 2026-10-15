@@ -73,8 +73,16 @@ Show before and after with the new score (`citability.py --text`).
 
 ```bash
 wp eval-file $S/builder_content.php edit <id> json:'[{"op":"replace_text","find":"<exact current sentence or paragraph>","replace":"<approved text>"}]'          # dry run
-wp eval-file $S/builder_content.php edit <id> json:'[...]' apply --user=<admin>
-wp eval-file $S/woo_catalog.php set short <product_id> b64:<base64 text>            # short description, dry run; add apply
+# Approved rewrites (builder text and product short descriptions) through the runner
+cat > .wp-seo-geo/changes.json <<'JSON'
+{"changes": [
+  {"script": "builder_content.php", "args": ["edit", "<id>", "b64:<base64 of the edits JSON>"]},
+  {"script": "woo_catalog.php", "args": ["set", "short", "<product_id>", "b64:<base64 text>"]}
+]}
+JSON
+python3 $S/safe_write.py .wp-seo-geo/changes.json --wp "wp --path=/srv/site"                 # preflight + dry run table
+python3 $S/safe_write.py .wp-seo-geo/changes.json --wp "wp --path=/srv/site" --apply \
+  --confirm "<the user's backup or staging statement, verbatim>" --user <admin>       # apply once, read back, rollback file
 ```
 
 `replace_text` matches visible text in one field, exactly once, without tags; split a paragraph containing links into the text around them. Bricks, Divi, and Flatsome are dry-run only: hand over the exact before and after. Passages marked "not in stored content" go to the user with their source (theme, template, widget). Re-run `citability.py` on the live URL and record the score change.

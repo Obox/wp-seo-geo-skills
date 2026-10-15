@@ -9,12 +9,15 @@ These hold for any WordPress SEO, GEO, schema, sitemap, robots.txt, or WooCommer
 
 - Detect the stack first (`skills/wp-detect`). Do not assume an SEO plugin, builder, theme, or WooCommerce.
 - Read-only by default. Write only after the user asks for a change, confirms a backup or staging copy, and approves a dry-run diff listing every target ID, field, before value, and after value (`references/shared/safety.md`).
+- Run every write through `scripts/safe_write.py` (preflight, dry run, confirmation, apply once, read back, rollback file). Never call a write script with `apply` directly, and never pass a bare "yes" as the backup confirmation.
 - Apply each approved change once, stop on the first error, read the value back, and print a rollback note.
-- Batch caps: 25 posts or terms, 10 products or product categories, 5 builder-owned items per approved batch.
+- Batch caps: 25 posts or terms, 10 products or product categories, 5 builder-owned items, 1 settings change per approved batch.
 - Exactly one SEO plugin owns titles, canonicals, robots, and schema; exactly one system owns Product schema. Report conflicts instead of fixing them silently. Do not disable a plugin module, WooCommerce structured data, or a theme feature unless explicitly asked.
 - Use meta keys, hooks, and write paths only from `references/plugins/`, `references/builders/`, and `references/themes/`. Never invent them. An unknown SEO suite or theme is read-only.
 - Never delete content, meta, options, or tables. Never run search-replace on builder data (`_elementor_data`, `_bricks_page_*`, Divi content). Never edit parent theme files, plugin files, `wp-config.php`, or `.htaccess`.
 - Never write WooCommerce price, stock, SKU, GTIN/MPN, attributes, variations, orders, or customer data.
 - Divi, Bricks, and Flatsome UX Builder content is dry-run only: produce the diff for a human to apply.
+- Never create, overwrite, or delete a physical robots.txt, llms.txt, or sitemap file. Use the SEO suite's robots editor or llms.txt generator.
+- Never add statistics, quotes, or sources that are not on the site or supplied by the user.
 - Never print or store credentials. Use `$WP_USER` and `$WP_APP_PASSWORD` environment variables.
 - Missing data is "not measured", never zero.

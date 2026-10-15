@@ -67,9 +67,11 @@ Prefer the suite's generator, so the file follows content changes:
 
 ```bash
 wp eval-file $S/suite_settings.php llms on                  # dry run: before, after, serving mode, warnings
-wp eval-file $S/suite_settings.php llms on apply            # Rank Math: rewrite rules refreshed; Yoast writes the file now; AIOSEO on its next scheduled run
+echo '{"changes":[{"script":"suite_settings.php","args":["llms","on"]}]}' > .wp-seo-geo/changes.json
+python3 $S/safe_write.py .wp-seo-geo/changes.json --wp "wp --path=/srv/site" --apply --confirm "<backup or staging statement>"
+#   Rank Math: rewrite rules refreshed; Yoast writes the file now; AIOSEO on its next scheduled run
 curl -sI https://example.com/llms.txt                       # read back; then rerun llmstxt.py
-wp eval-file $S/suite_settings.php llms off apply           # rollback
+python3 $S/safe_write.py --rollback .wp-seo-geo/rollback-<host>-<time>.json --wp "..." --apply --confirm "..."   # undo (llms off)
 ```
 
 Turning on Yoast or AIOSEO makes the suite create (and later delete) a physical file in the web root: say so and get explicit confirmation, especially if a hand-made file exists. Post types, taxonomies, and extra content are chosen in the suite's llms.txt settings screen, using the draft as the guide. Without a suite generator, give the user the draft to upload as `/llms.txt` or to paste into a dedicated plugin.

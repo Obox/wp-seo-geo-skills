@@ -51,6 +51,8 @@ Mirrored to `skills/wp-detect/scripts/`. PHP scripts run with `wp eval-file` (lo
 | `fingerprint.py`, `detect.php`, `detect_url.py` | `wp-detect` fingerprint (WP-CLI or URL only) |
 | `fetch.py` | Fetch a URL and summarize title, meta, canonical, robots, headings, JSON-LD, links (content or chrome) |
 | `wsg.py` | Shared Python helpers: run a PHP script through WP-CLI, sitemap discovery, page records, crawling, link checks, findings |
+| `preflight.py` | PREFLIGHT block from the live site: stack, environment, conflicts, backup plugins, blockers per write area (every write skill) |
+| `safe_write.py` | The write runner for every skill: whitelisted write scripts, preflight, one dry-run table, caps across the change set, backup or staging confirmation, apply once with read-back, stop on first error, rollback file and replay (`shared/safety.md` section 0) |
 | `wp_object.php` | Resolve URLs to posts and terms, list published inventory, read SEO-relevant WordPress settings |
 | `seo_meta.php` | `get_seo_meta` / `set_seo_meta` for the eight suites |
 | `builder_content.php` | `extract_structure` / `apply_text_edits` (`replace_text`, `set_heading_level`, `set_alt`, `set_inline_alt`, `add_link`) / rollback for Elementor, Bricks, Divi, Flatsome, blocks, classic |

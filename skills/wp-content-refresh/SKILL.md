@@ -64,15 +64,22 @@ Writing rules:
 Follow `shared/safety.md`: preflight with backup or staging confirmation, dry-run, approval by row, apply once, read back, rollback. Batch cap: 5 builder-owned posts per approval.
 
 ```bash
-# Dry run, then the same command with apply (Elementor, blocks, classic)
+# Try the edits on one post (dry run; Elementor, blocks, classic)
 wp eval-file $S/builder_content.php edit 89 json:'[{"op":"replace_text","find":"In 2023 the best widget was the Model 3.","replace":"In 2026 the best widget is the Model 5."},{"op":"set_heading_level","find":"Our 2023 picks","level":"h2"}]'
-wp eval-file $S/builder_content.php edit 89 json:'[...]' apply --user=<admin>
-# Product short description
-wp eval-file $S/woo_catalog.php set short 13 b64:<base64 text>          # then: ... apply
+# Approved edits go through the runner (product short descriptions too)
+cat > .wp-seo-geo/changes.json <<'JSON'
+{"changes": [
+  {"script": "builder_content.php", "args": ["edit", "89", "json:[{\"op\":\"replace_text\",\"find\":\"In 2023 the best widget was the Model 3.\",\"replace\":\"In 2026 the best widget is the Model 5.\"}]"]},
+  {"script": "woo_catalog.php", "args": ["set", "short", "13", "b64:<base64 text>"]}
+]}
+JSON
+python3 $S/safe_write.py .wp-seo-geo/changes.json --wp "wp --path=/srv/site"                 # preflight + dry run table
+python3 $S/safe_write.py .wp-seo-geo/changes.json --wp "wp --path=/srv/site" --apply \
+  --confirm "<the user's backup or staging statement, verbatim>" --user <admin>       # apply once, read back, rollback file
 ```
 
 - Each `find` must match exactly one text field; the script refuses the whole batch otherwise. Use longer, unique sentences.
-- Save `rollback_data` from the apply output to `.wp-seo-geo/rollback-<host>-<post>-<time>.json`.
+- `safe_write.py` saves the builder `rollback_data` in its rollback file; undo with `safe_write.py --rollback <file>`. `--user` is needed for Elementor saves.
 - Dry-run-only formats: hand the user the diff with element paths so they can make the change in the builder.
 - After applying, re-run `content_brief.py` (or `page_check.py`) and report each edit as verified, stored but not rendered (page cache or Elementor CSS cache), or failed.
 

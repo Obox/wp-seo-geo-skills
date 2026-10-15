@@ -80,10 +80,18 @@ Follow `shared/safety.md` exactly: preflight block with backup or staging confir
 
 | Change | Write path |
 |---|---|
-| SEO title, description, canonical, robots, focus keyword, Open Graph | `wp eval-file $S/seo_meta.php set post <id> title="..." description="..."`, then the same command with `apply` |
-| Heading level, visible text, alt text, internal link | `wp eval-file $S/builder_content.php edit <id> json:'[...]'`, then `apply --user=<admin>` |
-| Product short description, product category description | `wp eval-file $S/woo_catalog.php set short|catdesc <id> b64:<text>`, then `apply` |
+| SEO title, description, canonical, robots, focus keyword, Open Graph | `{"script": "seo_meta.php", "args": ["set", "post", "<id>", "title=...", "description=..."]}` |
+| Heading level, visible text, alt text, internal link | `{"script": "builder_content.php", "args": ["edit", "<id>", "json:[...]"]}` (Elementor needs `--user`) |
+| Product short description, product category description | `{"script": "woo_catalog.php", "args": ["set", "short", "<id>", "b64:<text>"]}` (or `catdesc <term_id>`) |
 | Theme title or H1 behaviour | Theme setting named in the theme adapter. Never edit theme files |
+
+Put the approved changes in `.wp-seo-geo/changes.json` as `{"changes": [...]}` and run them through the runner (`shared/safety.md` section 0):
+
+```bash
+python3 $S/safe_write.py .wp-seo-geo/changes.json --wp "wp --path=/srv/site"                 # preflight + dry run table
+python3 $S/safe_write.py .wp-seo-geo/changes.json --wp "wp --path=/srv/site" --apply \
+  --confirm "<the user's backup or staging statement, verbatim>" [--user <admin>]       # apply once, read back, rollback file
+```
 
 - Writes on Divi, Bricks, Flatsome, and Elementor atomic widgets are dry-run only: give the user the exact instruction to make in the builder.
 - One page means one object; batch caps still apply when the same fix repeats across pages (`shared/safety.md`).

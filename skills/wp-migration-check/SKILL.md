@@ -60,8 +60,12 @@ Redirects: `summary.redirect_stores` lists Yoast Premium, Rank Math, AIOSEO Pro,
 Copy values one object at a time with the active suite's write path, after the user approves a dry-run (`shared/safety.md`; cap 25 posts or terms, 10 products or product categories per batch):
 
 ```bash
-wp eval-file $S/seo_meta.php set post 81 title="Widget Cleaning Guide | Probe" description="..."          # dry run
-wp eval-file $S/seo_meta.php set post 81 title="Widget Cleaning Guide | Probe" description="..." apply
+cat > .wp-seo-geo/changes.json <<'JSON'
+{"changes": [{"script": "seo_meta.php", "args": ["set", "post", "81", "title=Widget Cleaning Guide | Probe", "description=..."]}]}
+JSON
+python3 $S/safe_write.py .wp-seo-geo/changes.json --wp "wp --path=/srv/site"                 # preflight + dry run table
+python3 $S/safe_write.py .wp-seo-geo/changes.json --wp "wp --path=/srv/site" --apply \
+  --confirm "<the user's backup or staging statement, verbatim>"       # apply once, read back, rollback file
 ```
 
 Re-run `compare` and report the counts before and after.

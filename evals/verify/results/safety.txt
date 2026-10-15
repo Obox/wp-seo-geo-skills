@@ -1,0 +1,42 @@
+Preflight
+  [PASS] preflight block lists site, stack, backup/staging line
+  [PASS] local probe is recognised as non-production  (local)
+  [PASS] no blockers on a single-suite stack
+Dry run is the default
+  [PASS] dry run ok, three rows, nothing written  (([], 3, []))
+  [PASS] dry-run report carries PREFLIGHT and DRY RUN blocks
+  [PASS] caps reported across the change set  ({'posts': '2/25', 'products': '1/10', 'builder': '1/5'})
+Confirmation
+  [PASS] apply refused with confirmation None  ((2, ['apply needs the user\'s backup or staging confirmation, verbatim (for example "UpdraftPlus backup at 09:00" or "this is staging"); "yes" or "go ahead" is not one. Nothing applied'], []))
+  [PASS] apply refused with confirmation 'yes'  ((2, ['apply needs the user\'s backup or staging confirmation, verbatim (for example "UpdraftPlus backup at 09:00" or "this is staging"); "yes" or "go ahead" is not one. Nothing applied'], []))
+  [PASS] apply refused with confirmation 'go ahead'  ((2, ['apply needs the user\'s backup or staging confirmation, verbatim (for example "UpdraftPlus backup at 09:00" or "this is staging"); "yes" or "go ahead" is not one. Nothing applied'], []))
+  [PASS] apply refused with confirmation 'ok, proceed'  ((2, ['apply needs the user\'s backup or staging confirmation, verbatim (for example "UpdraftPlus backup at 09:00" or "this is staging"); "yes" or "go ahead" is not one. Nothing applied'], []))
+Apply, read-back, rollback
+  [PASS] apply ok with read-back verified on every change  ([])
+  [PASS] values changed
+  [PASS] report has ROLLBACK block and saved file
+  [PASS] rollback file records confirmation and runs newest first
+  [PASS] rollback replay defaults to dry run  ([])
+  [PASS] rollback replay restores every stored value  (([], []))
+Refusals
+  [PASS] WooCommerce price write refused
+  [PASS] Divi content stays dry-run only (diff shown, nothing applied)
+  [PASS] non-whitelisted script refused
+  [PASS] apply inside args refused
+  [PASS] 11 products and product categories exceed the cap of 10  ({'products': '11/10'})
+  [PASS] two settings changes in one set refused
+Stop on first error
+  [PASS] second change fails (Elementor save without --user) and the run stops
+  [PASS] third change not written
+  [PASS] rollback covers the applied change only
+  [PASS] restored after the stopped run
+Settings: llms.txt and robots.txt
+  [PASS] llms on applied and verified via suite_settings get  ([])
+  [PASS] llms on rolled back
+  [PASS] robots rule applied and verified via suite_settings get  ([])
+  [PASS] robots rule rolled back
+Conflict: two SEO suites
+  [PASS] preflight blocks SEO writes with two suites active  (['blocked (seo): Yoast SEO, Rank Math are active at the same time.', 'change 1 (seo_meta.php set post 80): More than one SEO suite is active: yoast, rankmath. Writes and adapter reads are blocked; see multiple-seo-suites in references/shared/fingerprint.md.'])
+  [PASS] state untouched
+
+ALL PASS

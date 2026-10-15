@@ -70,12 +70,22 @@ Label metrics: lengths are Measured; CTR and position from an export are User-pr
 Follow `shared/safety.md`: preflight with backup or staging confirmation, dry-run table, approval by row, apply once, read back, rollback note. Batch caps: 25 posts or terms, 10 products or product categories, one template change set.
 
 ```bash
-# Per-page fields, any of the eight suites (the script picks the suite's keys and write path)
-wp eval-file $S/seo_meta.php set post 42 title="Widget Cleaning Guide: Tools and Steps" description="..."          # dry run
-wp eval-file $S/seo_meta.php set post 42 title="Widget Cleaning Guide: Tools and Steps" description="..." apply    # write + read-back + rollback
-wp eval-file $S/seo_meta.php set term 17 description="..." apply
-# Clearing a per-page field (template applies again) is setting it empty: title=""
+# Per-page fields, any of the eight suites (the script picks the suite's keys and write path). One row, dry run:
+wp eval-file $S/seo_meta.php set post 42 title="Widget Cleaning Guide: Tools and Steps" description="..."
+# Approved rows go into one change file and through the runner
+cat > .wp-seo-geo/changes.json <<'JSON'
+{"changes": [
+  {"script": "seo_meta.php", "args": ["set", "post", "42", "title=Widget Cleaning Guide: Tools and Steps", "description=..."]},
+  {"script": "seo_meta.php", "args": ["set", "term", "17", "description=..."]}
+]}
+JSON
+python3 $S/safe_write.py .wp-seo-geo/changes.json --wp "wp --path=/srv/site"                 # preflight + dry run table
+python3 $S/safe_write.py .wp-seo-geo/changes.json --wp "wp --path=/srv/site" --apply \
+  --confirm "<the user's backup or staging statement, verbatim>"       # apply once, read back, rollback file
+# Clearing a per-page field (template applies again) is setting it empty: "title="
 ```
+
+`safe_write.py` (`shared/safety.md` section 0) runs preflight, refuses conflicts and over-cap batches, applies once, reads back, stops on the first mismatch, and saves the rollback file. Undo with `safe_write.py --rollback <file>`.
 
 - Templates: show the option key, the current value, and the new value from the adapter's **Templates** section. Apply through the suite's settings screen, or `wp option patch update <option> <key> '<value>'` only when the adapter names that key as Confirmed. One change set per approval.
 - Fields the free plan lacks (adapter **Free versus paid**) are not written.

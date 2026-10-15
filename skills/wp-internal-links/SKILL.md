@@ -65,13 +65,19 @@ Choose at most two or three new links per source page and one link per target pe
 Follow `shared/safety.md`: preflight with backup or staging confirmation, dry-run, approval by row, apply once, read back, rollback. Batch cap: 5 builder-owned source pages per approval (posts in blocks or classic count as posts: 25).
 
 ```bash
-wp eval-file $S/builder_content.php edit <source_id> json:'[{"op":"add_link","find":"exact phrase","url":"https://example.com/target/"}]'            # dry run
-wp eval-file $S/builder_content.php edit <source_id> json:'[...]' apply --user=<admin>
+wp eval-file $S/builder_content.php edit <source_id> json:'[{"op":"add_link","find":"exact phrase","url":"https://example.com/target/"}]'            # dry run of one source
+# Approved links: one change per source page, through the runner
+cat > .wp-seo-geo/changes.json <<'JSON'
+{"changes": [{"script": "builder_content.php", "args": ["edit", "<source_id>", "json:[{\"op\":\"add_link\",\"find\":\"exact phrase\",\"url\":\"https://example.com/target/\"}]"]}]}
+JSON
+python3 $S/safe_write.py .wp-seo-geo/changes.json --wp "wp --path=/srv/site"                 # preflight + dry run table
+python3 $S/safe_write.py .wp-seo-geo/changes.json --wp "wp --path=/srv/site" --apply \
+  --confirm "<the user's backup or staging statement, verbatim>" --user <admin>       # apply once, read back, rollback file
 ```
 
 The script refuses when the phrase is missing, appears more than once, is already a link, sits in a heading or button, or the URL is on another host. Elementor links go only into Text Editor widgets and accordion or toggle answers. Bricks, Divi, Flatsome, and Elementor atomic widgets are dry-run only: give the user the exact phrase and target to link in the builder.
 
-After applying, re-fetch each source page and confirm the link renders (`page_check.py` or `curl`), then save rollback data under `.wp-seo-geo/`.
+After applying, re-fetch each source page and confirm the link renders (`page_check.py` or `curl`), and keep the rollback file `safe_write.py` saved under `.wp-seo-geo/`.
 
 ## 6. Report
 

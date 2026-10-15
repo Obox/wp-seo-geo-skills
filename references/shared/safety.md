@@ -4,6 +4,40 @@ Every skill is read-only by default. Writing is a separate step the user asks fo
 
 The write cycle is: **read, propose, approve, apply once, read back**.
 
+## 0. The runner
+
+Every write in this pack goes through `scripts/safe_write.py`, which implements sections 1 to 6 below for the four write scripts (`seo_meta.php set`, `builder_content.php edit|rollback`, `woo_catalog.php set short|catdesc`, `suite_settings.php robots|llms`). A skill builds a change file and hands it to the runner; it does not call a write script with `apply` itself.
+
+```bash
+S=../wp-detect/scripts
+cat > .wp-seo-geo/changes.json <<'JSON'
+{"changes": [
+  {"script": "seo_meta.php", "args": ["set", "post", "42", "title=Acme Plumbing %sep% 24/7 Repairs in Leeds"]},
+  {"script": "woo_catalog.php", "args": ["set", "short", "105", "b64:<base64 text>"]}
+]}
+JSON
+python3 $S/safe_write.py .wp-seo-geo/changes.json --wp "$WP"                     # preflight + dry run, writes nothing
+python3 $S/safe_write.py .wp-seo-geo/changes.json --wp "$WP" --apply \
+  --confirm "<the user's backup or staging statement, verbatim>" [--user <admin login, Elementor only>]
+python3 $S/safe_write.py --rollback .wp-seo-geo/rollback-<host>-<time>.json --wp "$WP"   # dry run of the undo; add --apply --confirm to run it
+```
+
+What the runner enforces, so the skill does not have to re-check it:
+
+| Check | Behaviour |
+|---|---|
+| Whitelist | Only the four write scripts above. `apply` or `--` flags inside `args` are refused. |
+| Preflight | `scripts/preflight.py`: stack, environment, conflicts, backup plugins. A conflict that blocks the write area (two SEO suites, theme or plugin SEO output, two Product schema owners) stops the run. |
+| Dry run | Every change is dry-run with fresh `before` values and printed as one DRY RUN table. Dry run is the default. |
+| Caps | Counted across the whole change file: 25 posts or pages, 25 terms, 10 products or product categories, 5 builder-owned items, 1 settings change. Target types are looked up, not guessed. |
+| Builders | Divi, Bricks, and Flatsome changes print their diff and block the apply (dry-run only in v1). |
+| Confirmation | `--apply` needs `--confirm` naming a backup, snapshot, staging, or local copy. "yes", "go ahead", or "ok" alone is refused. |
+| Apply | Changes run in file order, once each. The first error or read-back mismatch stops the run; the rest are reported as not attempted. |
+| Read-back | Uses each script's own read-back; robots.txt and llms.txt are re-read with `suite_settings.php get`. |
+| Rollback | Written newest-first to `.wp-seo-geo/rollback-<host>-<time>.json` with the confirmation and stack, and printed as a ROLLBACK block. `--rollback FILE` replays it through the same cycle. |
+
+`preflight.py --wp "$WP" --areas seo,content` prints the PREFLIGHT block on its own (exit 2 when a requested area is blocked). Use it at the start of a write conversation, before drafting changes.
+
 ## 1. Preflight (before any write)
 
 Print this block and stop until every line is satisfied:
@@ -61,7 +95,7 @@ ROLLBACK  (written <ISO timestamp>, <N> changes)
   wp post meta update 42 rank_math_title 'Home - Acme'
   wp post meta delete 42 rank_math_description          # was empty
   wp term update product_cat 17 --description='<p>Widgets</p>'
-  Saved to .wp-seo-geo/rollback-<host>-<YYYYMMDD-HHMM>.json
+  Saved to .wp-seo-geo/rollback-<host>-<YYYYMMDD-HHMMSS>.json
 ```
 
 Use the adapter's rollback form (for grouped or array meta, restore the full previous array; for builder data, restore the saved revision or the backed-up meta value). Write the same data as JSON under `.wp-seo-geo/`.
@@ -88,3 +122,5 @@ A larger job is split into batches; each batch has its own dry-run, approval, an
 - Write to a field the active plan does not have (a pro-only field on a free install).
 - Write Divi (4 or 5) content, Flatsome UX Builder content, or Bricks content. These are dry-run only in v1 until verified on a test site (see `../verification-matrix.md` sections 5 to 7). The skill still produces the diff so a human can apply it in the builder.
 - Print or store credentials (see `output.md`).
+- Create, overwrite, or delete a physical `robots.txt`, `llms.txt`, or sitemap file. robots.txt rules go through the SEO suite's editor (`suite_settings.php robots`); llms.txt through the suite's generator (`suite_settings.php llms`) or a file the user publishes themselves from the draft. A physical file that shadows the suite's output is reported, not removed.
+- Add statistics, quotes, customer counts, test results, certifications, or sources that are not already on the site or supplied by the user. GEO and content rewrites restructure what exists; a missing fact is listed as "needs a source from you".

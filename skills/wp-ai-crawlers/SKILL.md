@@ -66,8 +66,9 @@ One change set (`shared/safety.md`). The draft in `proposal` replaces only named
 python3 $S/ai_crawlers.py https://example.com --wp "..." --policy search --no-ua-probe > crawlers.json
 B=$(python3 -c 'import json,sys,base64; print(base64.b64encode(json.load(open(sys.argv[1]))["proposal"]["proposed_robots_txt"].encode()).decode())' crawlers.json)
 wp eval-file $S/suite_settings.php robots b64:$B                 # dry run: before, after, diff
-wp eval-file $S/suite_settings.php robots b64:$B apply           # write; prints the rollback command
-curl -s https://example.com/robots.txt                           # read back
+printf '{"changes":[{"script":"suite_settings.php","args":["robots","b64:%s"]}]}' "$B" > .wp-seo-geo/changes.json
+python3 $S/safe_write.py .wp-seo-geo/changes.json --wp "wp --path=/srv/site" --apply --confirm "<backup or staging statement>"
+curl -s https://example.com/robots.txt                           # served file; undo: safe_write.py --rollback <file>
 ```
 
 `suite_settings.php` writes Rank Math, Slim SEO, SureRank, and AIOSEO (AIOSEO stores Allow and Disallow per user agent and merges them with the core output). It refuses Yoast (its editor writes a physical file), SEOPress free, SiteSEO, TSF, and sites with a physical file: hand those users the lines. Once written, the editor content replaces the virtual robots.txt, so WooCommerce's or core's dynamic lines become static text; that is why the proposal starts from the served file. `ua-blocked` and Cloudflare findings are fixed outside WordPress: give the exact setting and verify by re-running the probe.
