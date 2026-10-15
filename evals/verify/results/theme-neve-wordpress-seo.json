@@ -1,0 +1,49 @@
+{
+  "http://127.0.0.1:8881/probe-post/": {
+    "h1": [
+      "Probe Post"
+    ],
+    "microdata_itemtypes": [],
+    "microdata_count": 0,
+    "jsonld": [
+      {
+        "class": "yoast-schema-graph",
+        "types": [
+          "Article",
+          "BreadcrumbList",
+          "CommentAction",
+          "EntryPoint",
+          "ListItem",
+          "PropertyValueSpecification",
+          "ReadAction",
+          "SearchAction",
+          "WebPage",
+          "WebSite"
+        ]
+      }
+    ],
+    "breadcrumb_markup": true
+  },
+  "http://127.0.0.1:8881/category/probe-cat/": {
+    "h1": [
+      "Probe Cat"
+    ],
+    "microdata_itemtypes": [],
+    "microdata_count": 0,
+    "jsonld": [
+      {
+        "class": "yoast-schema-graph",
+        "types": [
+          "BreadcrumbList",
+          "CollectionPage",
+          "EntryPoint",
+          "ListItem",
+          "PropertyValueSpecification",
+          "SearchAction",
+          "WebSite"
+        ]
+      }
+    ],
+    "breadcrumb_markup": false
+  }
+}

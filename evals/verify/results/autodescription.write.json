@@ -1,0 +1,40 @@
+{
+  "/probe-post/": {
+    "status": 200,
+    "content_type": "text/html",
+    "titles": 1,
+    "title": "WTEST Title - Probe",
+    "description": [
+      "WTEST description text."
+    ],
+    "robots": [
+      "noindex,max-snippet:-1,max-image-preview:large,max-video-preview:-1"
+    ],
+    "canonical": [
+      "https://example.com/wtest-canonical/"
+    ],
+    "og_title": [
+      "WTEST Title"
+    ],
+    "x_robots_tag": null,
+    "jsonld": [
+      {
+        "class": null,
+        "id": null,
+        "types": [
+          "BreadcrumbList",
+          "EntryPoint",
+          "ListItem",
+          "Organization",
+          "ReadAction",
+          "SearchAction",
+          "WebPage",
+          "WebSite"
+        ]
+      }
+    ],
+    "generator_comments": [
+      "The SEO Framework by Sybre Waaijer"
+    ]
+  }
+}

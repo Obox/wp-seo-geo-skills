@@ -1,0 +1,37 @@
+{
+  "/probe-post/": {
+    "status": 200,
+    "content_type": "text/html",
+    "titles": 1,
+    "title": "WTEST Title",
+    "description": [
+      "WTEST description text."
+    ],
+    "robots": [
+      "noindex, follow"
+    ],
+    "canonical": [],
+    "og_title": [
+      "WTEST Title"
+    ],
+    "x_robots_tag": null,
+    "jsonld": [
+      {
+        "class": "rank-math-schema",
+        "id": null,
+        "types": [
+          "BlogPosting",
+          "ImageObject",
+          "Organization",
+          "Person",
+          "WebPage",
+          "WebSite"
+        ]
+      }
+    ],
+    "generator_comments": [
+      "Search Engine Optimization by Rank Math - https://rankmath.com/",
+      "/Rank Math WordPress SEO plugin"
+    ]
+  }
+}

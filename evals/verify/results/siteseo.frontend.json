@@ -1,0 +1,158 @@
+{
+  "/": {
+    "status": 200,
+    "content_type": "text/html",
+    "titles": 1,
+    "title": "Probe",
+    "description": [
+      ""
+    ],
+    "robots": [
+      "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"
+    ],
+    "canonical": [
+      "http://127.0.0.1:8881/"
+    ],
+    "og_title": [
+      "Probe"
+    ],
+    "x_robots_tag": null,
+    "jsonld": [
+      {
+        "class": null,
+        "id": null,
+        "types": [
+          "ImageObject",
+          "Organization"
+        ]
+      }
+    ],
+    "generator_comments": []
+  },
+  "/probe-post/": {
+    "status": 200,
+    "content_type": "text/html",
+    "titles": 1,
+    "title": "Probe Post - Probe",
+    "description": [
+      "First section Probe body text about blue widgets."
+    ],
+    "robots": [
+      "index, max-snippet:-1, max-image-preview:large, max-video-preview:-1, follow"
+    ],
+    "canonical": [
+      "http://127.0.0.1:8881/probe-post/"
+    ],
+    "og_title": [
+      "Probe Post - Probe"
+    ],
+    "x_robots_tag": null,
+    "jsonld": [
+      {
+        "class": null,
+        "id": null,
+        "types": [
+          "ImageObject",
+          "Organization"
+        ]
+      }
+    ],
+    "generator_comments": []
+  },
+  "/probe-page/": {
+    "status": 200,
+    "content_type": "text/html",
+    "titles": 1,
+    "title": "Probe Page - Probe",
+    "description": [
+      ""
+    ],
+    "robots": [
+      "index, max-snippet:-1, max-image-preview:large, max-video-preview:-1, follow"
+    ],
+    "canonical": [
+      "http://127.0.0.1:8881/probe-page/"
+    ],
+    "og_title": [
+      "Probe Page - Probe"
+    ],
+    "x_robots_tag": null,
+    "jsonld": [
+      {
+        "class": null,
+        "id": null,
+        "types": [
+          "ImageObject",
+          "Organization"
+        ]
+      }
+    ],
+    "generator_comments": []
+  },
+  "/category/probe-cat/": {
+    "status": 200,
+    "content_type": "text/html",
+    "titles": 1,
+    "title": "Probe Cat - Probe",
+    "description": [
+      ""
+    ],
+    "robots": [
+      "index, max-snippet:-1, max-image-preview:large, max-video-preview:-1, follow"
+    ],
+    "canonical": [
+      "http://127.0.0.1:8881/category/probe-cat/"
+    ],
+    "og_title": [
+      "Probe Cat - Probe"
+    ],
+    "x_robots_tag": null,
+    "jsonld": [
+      {
+        "class": null,
+        "id": null,
+        "types": [
+          "ImageObject",
+          "Organization"
+        ]
+      }
+    ],
+    "generator_comments": []
+  },
+  "/robots.txt": {
+    "status": 200,
+    "content_type": "text/plain",
+    "body": [
+      "User-agent: *",
+      "Disallow: /wp-admin/",
+      "Allow: /wp-admin/admin-ajax.php"
+    ]
+  },
+  "/sitemap.xml": {
+    "status": 200,
+    "content_type": "application/xml",
+    "locs": [
+      "http://127.0.0.1:8881/post-sitemap1.xml",
+      "http://127.0.0.1:8881/page-sitemap1.xml",
+      "http://127.0.0.1:8881/category-sitemap1.xml"
+    ]
+  },
+  "/sitemap_index.xml": {
+    "status": 200,
+    "content_type": "application/xml",
+    "locs": [
+      "http://127.0.0.1:8881/post-sitemap1.xml",
+      "http://127.0.0.1:8881/page-sitemap1.xml",
+      "http://127.0.0.1:8881/category-sitemap1.xml"
+    ]
+  },
+  "/wp-sitemap.xml": {
+    "status": 200,
+    "content_type": "application/xml",
+    "locs": [
+      "http://127.0.0.1:8881/post-sitemap1.xml",
+      "http://127.0.0.1:8881/page-sitemap1.xml",
+      "http://127.0.0.1:8881/category-sitemap1.xml"
+    ]
+  }
+}

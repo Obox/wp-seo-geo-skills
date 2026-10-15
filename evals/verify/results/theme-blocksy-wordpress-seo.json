@@ -1,0 +1,62 @@
+{
+  "http://127.0.0.1:8881/probe-post/": {
+    "h1": [
+      "Probe Post"
+    ],
+    "microdata_itemtypes": [
+      "Blog",
+      "CreativeWork",
+      "Organization",
+      "SiteNavigationElement",
+      "WPFooter",
+      "WPHeader"
+    ],
+    "microdata_count": 6,
+    "jsonld": [
+      {
+        "class": "yoast-schema-graph",
+        "types": [
+          "Article",
+          "BreadcrumbList",
+          "CommentAction",
+          "EntryPoint",
+          "ListItem",
+          "PropertyValueSpecification",
+          "ReadAction",
+          "SearchAction",
+          "WebPage",
+          "WebSite"
+        ]
+      }
+    ],
+    "breadcrumb_markup": false
+  },
+  "http://127.0.0.1:8881/category/probe-cat/": {
+    "h1": [
+      "Category Probe Cat"
+    ],
+    "microdata_itemtypes": [
+      "CreativeWork",
+      "Organization",
+      "SiteNavigationElement",
+      "WPFooter",
+      "WPHeader"
+    ],
+    "microdata_count": 5,
+    "jsonld": [
+      {
+        "class": "yoast-schema-graph",
+        "types": [
+          "BreadcrumbList",
+          "CollectionPage",
+          "EntryPoint",
+          "ListItem",
+          "PropertyValueSpecification",
+          "SearchAction",
+          "WebSite"
+        ]
+      }
+    ],
+    "breadcrumb_markup": false
+  }
+}

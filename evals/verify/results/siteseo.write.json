@@ -1,0 +1,32 @@
+{
+  "/probe-post/": {
+    "status": 200,
+    "content_type": "text/html",
+    "titles": 1,
+    "title": "WTEST Title",
+    "description": [
+      "WTEST description text."
+    ],
+    "robots": [
+      "noindex, follow"
+    ],
+    "canonical": [
+      "https://example.com/wtest-canonical/"
+    ],
+    "og_title": [
+      "WTEST Title"
+    ],
+    "x_robots_tag": null,
+    "jsonld": [
+      {
+        "class": null,
+        "id": null,
+        "types": [
+          "ImageObject",
+          "Organization"
+        ]
+      }
+    ],
+    "generator_comments": []
+  }
+}

@@ -1,0 +1,216 @@
+{
+  "/": {
+    "status": 200,
+    "content_type": "text/html",
+    "titles": 1,
+    "title": "Probe",
+    "description": [],
+    "robots": [
+      "max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    ],
+    "canonical": [
+      "http://127.0.0.1:8881/"
+    ],
+    "og_title": [
+      "Probe"
+    ],
+    "x_robots_tag": null,
+    "jsonld": [
+      {
+        "class": null,
+        "id": "slim-seo-schema",
+        "types": [
+          "CollectionPage",
+          "Organization",
+          "SearchAction",
+          "WebSite"
+        ]
+      }
+    ],
+    "generator_comments": []
+  },
+  "/probe-post/": {
+    "status": 200,
+    "content_type": "text/html",
+    "titles": 1,
+    "title": "Probe Post &#8211; Probe",
+    "description": [
+      "First section Probe body text about blue widgets."
+    ],
+    "robots": [
+      "max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    ],
+    "canonical": [
+      "http://127.0.0.1:8881/probe-post/"
+    ],
+    "og_title": [
+      "Probe Post &#8211; Probe"
+    ],
+    "x_robots_tag": null,
+    "jsonld": [
+      {
+        "class": null,
+        "id": "slim-seo-schema",
+        "types": [
+          "Article",
+          "BreadcrumbList",
+          "ListItem",
+          "Organization",
+          "ReadAction",
+          "SearchAction",
+          "WebPage",
+          "WebSite"
+        ]
+      }
+    ],
+    "generator_comments": []
+  },
+  "/probe-page/": {
+    "status": 200,
+    "content_type": "text/html",
+    "titles": 1,
+    "title": "Probe Page &#8211; Probe",
+    "description": [],
+    "robots": [
+      "max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    ],
+    "canonical": [
+      "http://127.0.0.1:8881/probe-page/"
+    ],
+    "og_title": [
+      "Probe Page &#8211; Probe"
+    ],
+    "x_robots_tag": null,
+    "jsonld": [
+      {
+        "class": null,
+        "id": "slim-seo-schema",
+        "types": [
+          "BreadcrumbList",
+          "ListItem",
+          "Organization",
+          "ReadAction",
+          "SearchAction",
+          "WebPage",
+          "WebSite"
+        ]
+      }
+    ],
+    "generator_comments": []
+  },
+  "/category/probe-cat/": {
+    "status": 200,
+    "content_type": "text/html",
+    "titles": 1,
+    "title": "Probe Cat &#8211; Probe",
+    "description": [],
+    "robots": [
+      "max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    ],
+    "canonical": [
+      "http://127.0.0.1:8881/category/probe-cat/"
+    ],
+    "og_title": [
+      "Probe Cat &#8211; Probe"
+    ],
+    "x_robots_tag": null,
+    "jsonld": [
+      {
+        "class": null,
+        "id": "slim-seo-schema",
+        "types": [
+          "BreadcrumbList",
+          "CollectionPage",
+          "ListItem",
+          "Organization",
+          "SearchAction",
+          "WebSite"
+        ]
+      }
+    ],
+    "generator_comments": []
+  },
+  "/robots.txt": {
+    "status": 200,
+    "content_type": "text/plain",
+    "body": [
+      "User-agent: *",
+      "Disallow: /wp-admin/",
+      "Disallow: /?s=",
+      "Disallow: /page/*/?s=",
+      "Disallow: /search/",
+      "Allow: /wp-admin/admin-ajax.php",
+      "",
+      "Sitemap: http://127.0.0.1:8881/sitemap.xml"
+    ]
+  },
+  "/sitemap.xml": {
+    "status": 200,
+    "content_type": "",
+    "locs": [
+      "http://127.0.0.1:8881/sitemap-post-type-post.xml",
+      "http://127.0.0.1:8881/sitemap-post-type-page.xml",
+      "http://127.0.0.1:8881/sitemap-taxonomy-category.xml"
+    ]
+  },
+  "/sitemap_index.xml": {
+    "status": 404,
+    "content_type": "text/html",
+    "titles": 1,
+    "title": "Page not found &#8211; Probe",
+    "description": [],
+    "robots": [
+      "max-image-preview:large, noindex, follow"
+    ],
+    "canonical": [],
+    "og_title": [
+      "Page not found &#8211; Probe"
+    ],
+    "x_robots_tag": null,
+    "jsonld": [
+      {
+        "class": null,
+        "id": "slim-seo-schema",
+        "types": [
+          "BreadcrumbList",
+          "ListItem",
+          "Organization",
+          "SearchAction",
+          "WebPage",
+          "WebSite"
+        ]
+      }
+    ],
+    "generator_comments": []
+  },
+  "/wp-sitemap.xml": {
+    "status": 404,
+    "content_type": "text/html",
+    "titles": 1,
+    "title": "Page not found &#8211; Probe",
+    "description": [],
+    "robots": [
+      "max-image-preview:large, noindex, follow"
+    ],
+    "canonical": [],
+    "og_title": [
+      "Page not found &#8211; Probe"
+    ],
+    "x_robots_tag": null,
+    "jsonld": [
+      {
+        "class": null,
+        "id": "slim-seo-schema",
+        "types": [
+          "BreadcrumbList",
+          "ListItem",
+          "Organization",
+          "SearchAction",
+          "WebPage",
+          "WebSite"
+        ]
+      }
+    ],
+    "generator_comments": []
+  }
+}

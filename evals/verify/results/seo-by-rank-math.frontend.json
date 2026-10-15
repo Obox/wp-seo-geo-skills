@@ -1,0 +1,183 @@
+{
+  "/": {
+    "status": 200,
+    "content_type": "text/html",
+    "titles": 1,
+    "title": "Probe -",
+    "description": [],
+    "robots": [
+      "index, follow"
+    ],
+    "canonical": [
+      "http://127.0.0.1:8881/"
+    ],
+    "og_title": [
+      "Probe -"
+    ],
+    "x_robots_tag": null,
+    "jsonld": [
+      {
+        "class": "rank-math-schema",
+        "id": null,
+        "types": [
+          "CollectionPage",
+          "Person",
+          "SearchAction",
+          "WebSite"
+        ]
+      }
+    ],
+    "generator_comments": [
+      "Search Engine Optimization by Rank Math - https://rankmath.com/",
+      "/Rank Math WordPress SEO plugin"
+    ]
+  },
+  "/probe-post/": {
+    "status": 200,
+    "content_type": "text/html",
+    "titles": 1,
+    "title": "Probe Post - Probe",
+    "description": [
+      "Probe body text about blue widgets."
+    ],
+    "robots": [
+      "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large"
+    ],
+    "canonical": [
+      "http://127.0.0.1:8881/probe-post/"
+    ],
+    "og_title": [
+      "Probe Post - Probe"
+    ],
+    "x_robots_tag": null,
+    "jsonld": [
+      {
+        "class": "rank-math-schema",
+        "id": null,
+        "types": [
+          "BlogPosting",
+          "ImageObject",
+          "Organization",
+          "Person",
+          "WebPage",
+          "WebSite"
+        ]
+      }
+    ],
+    "generator_comments": [
+      "Search Engine Optimization by Rank Math - https://rankmath.com/",
+      "/Rank Math WordPress SEO plugin"
+    ]
+  },
+  "/probe-page/": {
+    "status": 200,
+    "content_type": "text/html",
+    "titles": 1,
+    "title": "Probe Page - Probe",
+    "description": [],
+    "robots": [
+      "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large"
+    ],
+    "canonical": [
+      "http://127.0.0.1:8881/probe-page/"
+    ],
+    "og_title": [
+      "Probe Page - Probe"
+    ],
+    "x_robots_tag": null,
+    "jsonld": [
+      {
+        "class": "rank-math-schema",
+        "id": null,
+        "types": [
+          "Article",
+          "ImageObject",
+          "Organization",
+          "Person",
+          "WebPage",
+          "WebSite"
+        ]
+      }
+    ],
+    "generator_comments": [
+      "Search Engine Optimization by Rank Math - https://rankmath.com/",
+      "/Rank Math WordPress SEO plugin"
+    ]
+  },
+  "/category/probe-cat/": {
+    "status": 200,
+    "content_type": "text/html",
+    "titles": 1,
+    "title": "Probe Cat - Probe",
+    "description": [],
+    "robots": [
+      "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large"
+    ],
+    "canonical": [
+      "http://127.0.0.1:8881/category/probe-cat/"
+    ],
+    "og_title": [
+      "Probe Cat - Probe"
+    ],
+    "x_robots_tag": null,
+    "jsonld": [
+      {
+        "class": "rank-math-schema",
+        "id": null,
+        "types": [
+          "CollectionPage",
+          "Person",
+          "WebSite"
+        ]
+      }
+    ],
+    "generator_comments": [
+      "Search Engine Optimization by Rank Math - https://rankmath.com/",
+      "/Rank Math WordPress SEO plugin"
+    ]
+  },
+  "/robots.txt": {
+    "status": 200,
+    "content_type": "text/plain",
+    "body": [
+      "User-agent: *",
+      "Disallow: /wp-admin/",
+      "Allow: /wp-admin/admin-ajax.php",
+      "",
+      "Sitemap: http://127.0.0.1:8881/sitemap_index.xml"
+    ]
+  },
+  "/sitemap.xml": {
+    "status": 404,
+    "content_type": "text/html",
+    "titles": 1,
+    "title": "Page not found &#8211; Probe",
+    "description": [],
+    "robots": [
+      "max-image-preview:large"
+    ],
+    "canonical": [],
+    "og_title": [],
+    "x_robots_tag": null,
+    "jsonld": [],
+    "generator_comments": []
+  },
+  "/sitemap_index.xml": {
+    "status": 200,
+    "content_type": "text/xml",
+    "locs": [
+      "http://127.0.0.1:8881/post-sitemap.xml",
+      "http://127.0.0.1:8881/page-sitemap.xml",
+      "http://127.0.0.1:8881/category-sitemap.xml"
+    ]
+  },
+  "/wp-sitemap.xml": {
+    "status": 200,
+    "content_type": "text/xml",
+    "locs": [
+      "http://127.0.0.1:8881/post-sitemap.xml",
+      "http://127.0.0.1:8881/page-sitemap.xml",
+      "http://127.0.0.1:8881/category-sitemap.xml"
+    ]
+  }
+}

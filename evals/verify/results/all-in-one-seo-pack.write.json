@@ -1,0 +1,39 @@
+{
+  "/probe-post/": {
+    "status": 200,
+    "content_type": "text/html",
+    "titles": 1,
+    "title": "Probe Post - Probe",
+    "description": [
+      "First sectionProbe body text about blue widgets."
+    ],
+    "robots": [
+      "max-image-preview:large"
+    ],
+    "canonical": [
+      "http://127.0.0.1:8881/probe-post/"
+    ],
+    "og_title": [
+      "Probe Post - Probe"
+    ],
+    "x_robots_tag": null,
+    "jsonld": [
+      {
+        "class": "aioseo-schema",
+        "id": null,
+        "types": [
+          "BlogPosting",
+          "BreadcrumbList",
+          "ListItem",
+          "Organization",
+          "WebPage",
+          "WebSite"
+        ]
+      }
+    ],
+    "generator_comments": [
+      "All in One SEO 5.0.3 - aioseo.com",
+      "All in One SEO"
+    ]
+  }
+}

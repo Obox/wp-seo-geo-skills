@@ -1,0 +1,39 @@
+{
+  "http://127.0.0.1:8881/probe-post/": {
+    "h1": [
+      "Blog"
+    ],
+    "microdata_itemtypes": [
+      "Article",
+      "Brand",
+      "BreadcrumbList",
+      "ListItem",
+      "SiteNavigationElement",
+      "WPFooter",
+      "WPHeader",
+      "WPSideBar"
+    ],
+    "microdata_count": 10,
+    "jsonld": [],
+    "breadcrumb_markup": true
+  },
+  "http://127.0.0.1:8881/category/probe-cat/": {
+    "h1": [
+      "Probe Cat"
+    ],
+    "microdata_itemtypes": [
+      "Blog",
+      "BlogPosting",
+      "Brand",
+      "BreadcrumbList",
+      "ListItem",
+      "SiteNavigationElement",
+      "WPFooter",
+      "WPHeader",
+      "WPSideBar"
+    ],
+    "microdata_count": 10,
+    "jsonld": [],
+    "breadcrumb_markup": true
+  }
+}

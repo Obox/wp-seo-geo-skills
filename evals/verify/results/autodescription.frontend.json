@@ -1,0 +1,196 @@
+{
+  "/": {
+    "status": 200,
+    "content_type": "text/html",
+    "titles": 1,
+    "title": "Probe",
+    "description": [],
+    "robots": [
+      "max-snippet:-1,max-image-preview:large,max-video-preview:-1"
+    ],
+    "canonical": [
+      "http://127.0.0.1:8881/"
+    ],
+    "og_title": [
+      "Probe"
+    ],
+    "x_robots_tag": null,
+    "jsonld": [
+      {
+        "class": null,
+        "id": null,
+        "types": [
+          "BreadcrumbList",
+          "EntryPoint",
+          "ListItem",
+          "Organization",
+          "SearchAction",
+          "WebPage",
+          "WebSite"
+        ]
+      }
+    ],
+    "generator_comments": [
+      "The SEO Framework by Sybre Waaijer"
+    ]
+  },
+  "/probe-post/": {
+    "status": 200,
+    "content_type": "text/html",
+    "titles": 1,
+    "title": "Probe Post - Probe",
+    "description": [
+      "Probe body text about blue widgets."
+    ],
+    "robots": [
+      "max-snippet:-1,max-image-preview:large,max-video-preview:-1"
+    ],
+    "canonical": [
+      "http://127.0.0.1:8881/probe-post/"
+    ],
+    "og_title": [
+      "Probe Post"
+    ],
+    "x_robots_tag": null,
+    "jsonld": [
+      {
+        "class": null,
+        "id": null,
+        "types": [
+          "BreadcrumbList",
+          "EntryPoint",
+          "ListItem",
+          "Organization",
+          "ReadAction",
+          "SearchAction",
+          "WebPage",
+          "WebSite"
+        ]
+      }
+    ],
+    "generator_comments": [
+      "The SEO Framework by Sybre Waaijer"
+    ]
+  },
+  "/probe-page/": {
+    "status": 200,
+    "content_type": "text/html",
+    "titles": 1,
+    "title": "Probe Page - Probe",
+    "description": [],
+    "robots": [
+      "max-snippet:-1,max-image-preview:large,max-video-preview:-1"
+    ],
+    "canonical": [
+      "http://127.0.0.1:8881/probe-page/"
+    ],
+    "og_title": [
+      "Probe Page"
+    ],
+    "x_robots_tag": null,
+    "jsonld": [
+      {
+        "class": null,
+        "id": null,
+        "types": [
+          "BreadcrumbList",
+          "EntryPoint",
+          "ListItem",
+          "Organization",
+          "ReadAction",
+          "SearchAction",
+          "WebPage",
+          "WebSite"
+        ]
+      }
+    ],
+    "generator_comments": [
+      "The SEO Framework by Sybre Waaijer"
+    ]
+  },
+  "/category/probe-cat/": {
+    "status": 200,
+    "content_type": "text/html",
+    "titles": 1,
+    "title": "Category: Probe Cat - Probe",
+    "description": [],
+    "robots": [
+      "max-snippet:-1,max-image-preview:large,max-video-preview:-1"
+    ],
+    "canonical": [
+      "http://127.0.0.1:8881/category/probe-cat/"
+    ],
+    "og_title": [
+      "Category: Probe Cat"
+    ],
+    "x_robots_tag": null,
+    "jsonld": [
+      {
+        "class": null,
+        "id": null,
+        "types": [
+          "BreadcrumbList",
+          "CollectionPage",
+          "EntryPoint",
+          "ListItem",
+          "Organization",
+          "SearchAction",
+          "WebSite"
+        ]
+      }
+    ],
+    "generator_comments": [
+      "The SEO Framework by Sybre Waaijer"
+    ]
+  },
+  "/robots.txt": {
+    "status": 200,
+    "content_type": "text/plain",
+    "body": [
+      "User-agent: *",
+      "Disallow: /wp-admin/",
+      "Allow: /wp-admin/admin-ajax.php",
+      "",
+      "Sitemap: http://127.0.0.1:8881/sitemap.xml"
+    ]
+  },
+  "/sitemap.xml": {
+    "status": 200,
+    "content_type": "",
+    "locs": [
+      "http://127.0.0.1:8881/",
+      "http://127.0.0.1:8881/probe-page/",
+      "http://127.0.0.1:8881/sample-page/",
+      "http://127.0.0.1:8881/probe-post/",
+      "http://127.0.0.1:8881/hello-world/"
+    ]
+  },
+  "/sitemap_index.xml": {
+    "status": 200,
+    "content_type": "",
+    "locs": [
+      "http://127.0.0.1:8881/",
+      "http://127.0.0.1:8881/probe-page/",
+      "http://127.0.0.1:8881/sample-page/",
+      "http://127.0.0.1:8881/probe-post/",
+      "http://127.0.0.1:8881/hello-world/"
+    ]
+  },
+  "/wp-sitemap.xml": {
+    "status": 404,
+    "content_type": "text/html",
+    "titles": 1,
+    "title": "Page not found - Probe",
+    "description": [],
+    "robots": [
+      "noindex,nofollow,max-snippet:-1,max-image-preview:large,max-video-preview:-1"
+    ],
+    "canonical": [],
+    "og_title": [],
+    "x_robots_tag": null,
+    "jsonld": [],
+    "generator_comments": [
+      "The SEO Framework by Sybre Waaijer"
+    ]
+  }
+}

@@ -1,0 +1,73 @@
+{
+    "wp": "7.1.3",
+    "plugins": {
+        "wp-seopress/seopress.php": "10.3"
+    },
+    "theme": "twentytwentyfive",
+    "post_meta": {
+        "post": [],
+        "page": [],
+        "*": {
+            "_seopress_analysis_target_kw": "rest",
+            "_seopress_redirections_enabled": "rest",
+            "_seopress_redirections_enabled_regex": "rest",
+            "_seopress_redirections_logged_status": "rest",
+            "_seopress_redirections_param": "rest",
+            "_seopress_redirections_type": "rest",
+            "_seopress_redirections_value": "rest",
+            "_seopress_robots_breadcrumbs": "rest",
+            "_seopress_robots_canonical": "rest",
+            "_seopress_robots_custom_modified_date": "rest",
+            "_seopress_robots_follow": "rest",
+            "_seopress_robots_freeze_modified_date": "rest",
+            "_seopress_robots_imageindex": "rest",
+            "_seopress_robots_index": "rest",
+            "_seopress_robots_primary_cat": "rest",
+            "_seopress_robots_snippet": "rest",
+            "_seopress_social_fb_desc": "rest",
+            "_seopress_social_fb_img": "rest",
+            "_seopress_social_fb_img_attachment_id": "rest",
+            "_seopress_social_fb_img_height": "rest",
+            "_seopress_social_fb_img_width": "rest",
+            "_seopress_social_fb_title": "rest",
+            "_seopress_social_twitter_desc": "rest",
+            "_seopress_social_twitter_img": "rest",
+            "_seopress_social_twitter_img_attachment_id": "rest",
+            "_seopress_social_twitter_img_height": "rest",
+            "_seopress_social_twitter_img_width": "rest",
+            "_seopress_social_twitter_title": "rest",
+            "_seopress_titles_desc": "rest",
+            "_seopress_titles_title": "rest"
+        }
+    },
+    "term_meta": {
+        "category": [],
+        "*": []
+    },
+    "custom_tables": [
+        "wp_yoast_migrations",
+        "wp_yoast_indexable_hierarchy",
+        "wp_yoast_seo_links",
+        "wp_yoast_primary_term",
+        "wp_yoast_expiring_store",
+        "wp_yoast_indexable",
+        "wp_actionscheduler_actions",
+        "wp_actionscheduler_claims",
+        "wp_actionscheduler_groups",
+        "wp_actionscheduler_logs",
+        "wp_rank_math_internal_links",
+        "wp_rank_math_internal_meta",
+        "wp_aioseo_cache",
+        "wp_aioseo_crawl_cleanup_logs",
+        "wp_aioseo_crawl_cleanup_blocked_args",
+        "wp_aioseo_notifications",
+        "wp_aioseo_posts",
+        "wp_aioseo_writing_assistant_posts",
+        "wp_aioseo_writing_assistant_keywords",
+        "wp_aioseo_seo_analyzer_results",
+        "wp_aioseo_ai_insights_keyword_reports",
+        "wp_seopress_content_analysis"
+    ],
+    "core_sitemaps_enabled": false,
+    "blog_public": "1"
+}

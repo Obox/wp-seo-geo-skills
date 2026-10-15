@@ -1,0 +1,234 @@
+{
+  "pages": {
+    "/product/probe-simple/": {
+      "status": 200,
+      "title": "Probe Simple &#8211; Probe",
+      "robots": [
+        "max-image-preview:large"
+      ],
+      "canonical": [
+        "http://127.0.0.1:8881/product/probe-simple/"
+      ],
+      "jsonld": [
+        {
+          "class": null,
+          "types": [
+            "BreadcrumbList",
+            "ListItem",
+            "Offer",
+            "Organization",
+            "Product",
+            "UnitPriceSpecification"
+          ]
+        }
+      ]
+    },
+    "/product/probe-oos/": {
+      "status": 200,
+      "title": "Probe OOS &#8211; Probe",
+      "robots": [
+        "max-image-preview:large"
+      ],
+      "canonical": [
+        "http://127.0.0.1:8881/product/probe-oos/"
+      ],
+      "jsonld": [
+        {
+          "class": null,
+          "types": [
+            "BreadcrumbList",
+            "ListItem",
+            "Offer",
+            "Organization",
+            "Product",
+            "UnitPriceSpecification"
+          ]
+        }
+      ]
+    },
+    "/product/probe-hidden/": {
+      "status": 200,
+      "title": "Probe Hidden &#8211; Probe",
+      "robots": [
+        "max-image-preview:large"
+      ],
+      "canonical": [
+        "http://127.0.0.1:8881/product/probe-hidden/"
+      ],
+      "jsonld": [
+        {
+          "class": null,
+          "types": [
+            "BreadcrumbList",
+            "ListItem",
+            "Offer",
+            "Organization",
+            "Product",
+            "UnitPriceSpecification"
+          ]
+        }
+      ]
+    },
+    "/product/probe-variable/": {
+      "status": 200,
+      "title": "Probe Variable &#8211; Probe",
+      "robots": [
+        "max-image-preview:large"
+      ],
+      "canonical": [
+        "http://127.0.0.1:8881/product/probe-variable/"
+      ],
+      "jsonld": [
+        {
+          "class": null,
+          "types": [
+            "BreadcrumbList",
+            "ListItem",
+            "Offer",
+            "Organization",
+            "Product",
+            "UnitPriceSpecification"
+          ]
+        }
+      ]
+    },
+    "/product/probe-variable/?attribute_size=S": {
+      "status": 200,
+      "title": "Probe Variable &#8211; Probe",
+      "robots": [
+        "max-image-preview:large"
+      ],
+      "canonical": [
+        "http://127.0.0.1:8881/product/probe-variable/"
+      ],
+      "jsonld": [
+        {
+          "class": null,
+          "types": [
+            "BreadcrumbList",
+            "ListItem",
+            "Offer",
+            "Organization",
+            "Product",
+            "UnitPriceSpecification"
+          ]
+        }
+      ]
+    },
+    "/product-category/probe-widgets/": {
+      "status": 200,
+      "title": "Probe Widgets &#8211; Probe",
+      "robots": [
+        "max-image-preview:large"
+      ],
+      "canonical": [],
+      "jsonld": [
+        {
+          "class": null,
+          "types": [
+            "BreadcrumbList",
+            "ListItem"
+          ]
+        }
+      ]
+    },
+    "/shop/": {
+      "status": 200,
+      "title": "Shop &#8211; Probe",
+      "robots": [
+        "max-image-preview:large"
+      ],
+      "canonical": [],
+      "jsonld": [
+        {
+          "class": null,
+          "types": [
+            "BreadcrumbList",
+            "ListItem"
+          ]
+        }
+      ]
+    },
+    "/cart/": {
+      "status": 200,
+      "title": "Cart &#8211; Probe",
+      "robots": [
+        "max-image-preview:large, noindex, follow"
+      ],
+      "canonical": [
+        "http://127.0.0.1:8881/cart/"
+      ],
+      "jsonld": []
+    },
+    "/checkout/": {
+      "status": 200,
+      "title": "Cart &#8211; Probe",
+      "robots": [
+        "max-image-preview:large, noindex, follow"
+      ],
+      "canonical": [
+        "http://127.0.0.1:8881/cart/"
+      ],
+      "jsonld": []
+    },
+    "/my-account/": {
+      "status": 200,
+      "title": "My account &#8211; Probe",
+      "robots": [
+        "max-image-preview:large, noindex, follow"
+      ],
+      "canonical": [
+        "http://127.0.0.1:8881/my-account/"
+      ],
+      "jsonld": []
+    },
+    "/?s=probe&post_type=product": {
+      "status": 200,
+      "title": "Search Results for &#8220;probe&#8221; &#8211; Probe",
+      "robots": [
+        "noindex, follow, max-image-preview:large"
+      ],
+      "canonical": [],
+      "jsonld": [
+        {
+          "class": null,
+          "types": [
+            "BreadcrumbList",
+            "ListItem"
+          ]
+        }
+      ]
+    }
+  },
+  "sitemap": {
+    "/sitemap.xml": {
+      "children": [
+        "http://127.0.0.1:8881/wp-sitemap-posts-post-1.xml",
+        "http://127.0.0.1:8881/wp-sitemap-posts-page-1.xml",
+        "http://127.0.0.1:8881/wp-sitemap-posts-product-1.xml",
+        "http://127.0.0.1:8881/wp-sitemap-taxonomies-category-1.xml",
+        "http://127.0.0.1:8881/wp-sitemap-taxonomies-product_cat-1.xml",
+        "http://127.0.0.1:8881/wp-sitemap-users-1.xml"
+      ],
+      "product_urls": [
+        "/product-category/probe-widgets/",
+        "/product/probe-hidden/",
+        "/product/probe-oos/",
+        "/product/probe-simple/",
+        "/product/probe-variable/",
+        "/shop/"
+      ]
+    },
+    "/wp-sitemap.xml": {
+      "children": [
+        "http://127.0.0.1:8881/wp-sitemap-posts-post-1.xml",
+        "http://127.0.0.1:8881/wp-sitemap-posts-page-1.xml",
+        "http://127.0.0.1:8881/wp-sitemap-posts-product-1.xml",
+        "http://127.0.0.1:8881/wp-sitemap-taxonomies-category-1.xml",
+        "http://127.0.0.1:8881/wp-sitemap-taxonomies-product_cat-1.xml",
+        "http://127.0.0.1:8881/wp-sitemap-users-1.xml"
+      ],
+      "product_urls": []
+    }
+  }
+}

@@ -1,0 +1,194 @@
+{
+  "/": {
+    "status": 200,
+    "content_type": "text/html",
+    "titles": 1,
+    "title": "Probe -",
+    "description": [],
+    "robots": [
+      "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    ],
+    "canonical": [
+      "http://127.0.0.1:8881/"
+    ],
+    "og_title": [
+      "Probe"
+    ],
+    "x_robots_tag": null,
+    "jsonld": [
+      {
+        "class": "yoast-schema-graph",
+        "id": null,
+        "types": [
+          "BreadcrumbList",
+          "CollectionPage",
+          "EntryPoint",
+          "ListItem",
+          "PropertyValueSpecification",
+          "SearchAction",
+          "WebSite"
+        ]
+      }
+    ],
+    "generator_comments": [
+      "This site is optimized with the Yoast SEO plugin v28.7 - https://yoast.com/product/yoast-seo-wordpress/",
+      "/ Yoast SEO plugin."
+    ]
+  },
+  "/probe-post/": {
+    "status": 200,
+    "content_type": "text/html",
+    "titles": 1,
+    "title": "Probe Post - Probe",
+    "description": [],
+    "robots": [
+      "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    ],
+    "canonical": [
+      "http://127.0.0.1:8881/probe-post/"
+    ],
+    "og_title": [
+      "Probe Post - Probe"
+    ],
+    "x_robots_tag": null,
+    "jsonld": [
+      {
+        "class": "yoast-schema-graph",
+        "id": null,
+        "types": [
+          "Article",
+          "BreadcrumbList",
+          "CommentAction",
+          "EntryPoint",
+          "ListItem",
+          "PropertyValueSpecification",
+          "ReadAction",
+          "SearchAction",
+          "WebPage",
+          "WebSite"
+        ]
+      }
+    ],
+    "generator_comments": [
+      "This site is optimized with the Yoast SEO plugin v28.7 - https://yoast.com/product/yoast-seo-wordpress/",
+      "/ Yoast SEO plugin."
+    ]
+  },
+  "/probe-page/": {
+    "status": 200,
+    "content_type": "text/html",
+    "titles": 1,
+    "title": "Probe Page - Probe",
+    "description": [],
+    "robots": [
+      "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    ],
+    "canonical": [
+      "http://127.0.0.1:8881/probe-page/"
+    ],
+    "og_title": [
+      "Probe Page - Probe"
+    ],
+    "x_robots_tag": null,
+    "jsonld": [
+      {
+        "class": "yoast-schema-graph",
+        "id": null,
+        "types": [
+          "BreadcrumbList",
+          "EntryPoint",
+          "ListItem",
+          "PropertyValueSpecification",
+          "ReadAction",
+          "SearchAction",
+          "WebPage",
+          "WebSite"
+        ]
+      }
+    ],
+    "generator_comments": [
+      "This site is optimized with the Yoast SEO plugin v28.7 - https://yoast.com/product/yoast-seo-wordpress/",
+      "/ Yoast SEO plugin."
+    ]
+  },
+  "/category/probe-cat/": {
+    "status": 200,
+    "content_type": "text/html",
+    "titles": 1,
+    "title": "Probe Cat Archives - Probe",
+    "description": [],
+    "robots": [
+      "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    ],
+    "canonical": [
+      "http://127.0.0.1:8881/category/probe-cat/"
+    ],
+    "og_title": [
+      "Probe Cat Archives - Probe"
+    ],
+    "x_robots_tag": null,
+    "jsonld": [
+      {
+        "class": "yoast-schema-graph",
+        "id": null,
+        "types": [
+          "BreadcrumbList",
+          "CollectionPage",
+          "EntryPoint",
+          "ListItem",
+          "PropertyValueSpecification",
+          "SearchAction",
+          "WebSite"
+        ]
+      }
+    ],
+    "generator_comments": [
+      "This site is optimized with the Yoast SEO plugin v28.7 - https://yoast.com/product/yoast-seo-wordpress/",
+      "/ Yoast SEO plugin."
+    ]
+  },
+  "/robots.txt": {
+    "status": 200,
+    "content_type": "text/plain",
+    "body": [
+      "# START YOAST BLOCK",
+      "# ---------------------------",
+      "User-agent: *",
+      "Disallow:",
+      "",
+      "Sitemap: http://127.0.0.1:8881/sitemap_index.xml",
+      "# ---------------------------",
+      "# END YOAST BLOCK"
+    ]
+  },
+  "/sitemap.xml": {
+    "status": 200,
+    "content_type": "text/xml",
+    "locs": [
+      "http://127.0.0.1:8881/post-sitemap.xml",
+      "http://127.0.0.1:8881/page-sitemap.xml",
+      "http://127.0.0.1:8881/category-sitemap.xml",
+      "http://127.0.0.1:8881/author-sitemap.xml"
+    ]
+  },
+  "/sitemap_index.xml": {
+    "status": 200,
+    "content_type": "text/xml",
+    "locs": [
+      "http://127.0.0.1:8881/post-sitemap.xml",
+      "http://127.0.0.1:8881/page-sitemap.xml",
+      "http://127.0.0.1:8881/category-sitemap.xml",
+      "http://127.0.0.1:8881/author-sitemap.xml"
+    ]
+  },
+  "/wp-sitemap.xml": {
+    "status": 200,
+    "content_type": "text/xml",
+    "locs": [
+      "http://127.0.0.1:8881/post-sitemap.xml",
+      "http://127.0.0.1:8881/page-sitemap.xml",
+      "http://127.0.0.1:8881/category-sitemap.xml",
+      "http://127.0.0.1:8881/author-sitemap.xml"
+    ]
+  }
+}

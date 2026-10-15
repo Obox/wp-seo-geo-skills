@@ -1,0 +1,41 @@
+{
+  "/probe-post/": {
+    "status": 200,
+    "content_type": "text/html",
+    "titles": 1,
+    "title": "WTEST Title",
+    "description": [
+      "WTEST description text."
+    ],
+    "robots": [
+      "noindex, follow"
+    ],
+    "canonical": [],
+    "og_title": [
+      "WTEST Title"
+    ],
+    "x_robots_tag": null,
+    "jsonld": [
+      {
+        "class": "yoast-schema-graph",
+        "id": null,
+        "types": [
+          "Article",
+          "BreadcrumbList",
+          "CommentAction",
+          "EntryPoint",
+          "ListItem",
+          "PropertyValueSpecification",
+          "ReadAction",
+          "SearchAction",
+          "WebPage",
+          "WebSite"
+        ]
+      }
+    ],
+    "generator_comments": [
+      "This site is optimized with the Yoast SEO plugin v28.7 - https://yoast.com/product/yoast-seo-wordpress/",
+      "/ Yoast SEO plugin."
+    ]
+  }
+}

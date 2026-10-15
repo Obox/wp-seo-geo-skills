@@ -1,0 +1,36 @@
+{
+  "/probe-post/": {
+    "status": 200,
+    "content_type": "text/html",
+    "titles": 1,
+    "title": "WTEST Title",
+    "description": [
+      "WTEST description text."
+    ],
+    "robots": [
+      "max-image-preview:large, noindex, follow"
+    ],
+    "canonical": [],
+    "og_title": [
+      "WTEST Title"
+    ],
+    "x_robots_tag": null,
+    "jsonld": [
+      {
+        "class": null,
+        "id": "slim-seo-schema",
+        "types": [
+          "Article",
+          "BreadcrumbList",
+          "ListItem",
+          "Organization",
+          "ReadAction",
+          "SearchAction",
+          "WebPage",
+          "WebSite"
+        ]
+      }
+    ],
+    "generator_comments": []
+  }
+}

@@ -1,0 +1,175 @@
+{
+  "/": {
+    "status": 200,
+    "content_type": "text/html",
+    "titles": 1,
+    "title": "Probe -",
+    "description": [],
+    "robots": [
+      "max-image-preview:large"
+    ],
+    "canonical": [
+      "http://127.0.0.1:8881/"
+    ],
+    "og_title": [
+      "Probe -"
+    ],
+    "x_robots_tag": null,
+    "jsonld": [
+      {
+        "class": "aioseo-schema",
+        "id": null,
+        "types": [
+          "BreadcrumbList",
+          "CollectionPage",
+          "ListItem",
+          "Organization",
+          "WebSite"
+        ]
+      }
+    ],
+    "generator_comments": [
+      "All in One SEO 5.0.3 - aioseo.com",
+      "All in One SEO"
+    ]
+  },
+  "/probe-post/": {
+    "status": 200,
+    "content_type": "text/html",
+    "titles": 1,
+    "title": "Probe Post - Probe",
+    "description": [
+      "First sectionProbe body text about blue widgets."
+    ],
+    "robots": [
+      "max-image-preview:large"
+    ],
+    "canonical": [
+      "http://127.0.0.1:8881/probe-post/"
+    ],
+    "og_title": [
+      "Probe Post - Probe"
+    ],
+    "x_robots_tag": null,
+    "jsonld": [
+      {
+        "class": "aioseo-schema",
+        "id": null,
+        "types": [
+          "BlogPosting",
+          "BreadcrumbList",
+          "ListItem",
+          "Organization",
+          "WebPage",
+          "WebSite"
+        ]
+      }
+    ],
+    "generator_comments": [
+      "All in One SEO 5.0.3 - aioseo.com",
+      "All in One SEO"
+    ]
+  },
+  "/probe-page/": {
+    "status": 200,
+    "content_type": "text/html",
+    "titles": 1,
+    "title": "Probe Page - Probe",
+    "description": [],
+    "robots": [
+      "max-image-preview:large"
+    ],
+    "canonical": [
+      "http://127.0.0.1:8881/probe-page/"
+    ],
+    "og_title": [
+      "Probe Page - Probe"
+    ],
+    "x_robots_tag": null,
+    "jsonld": [
+      {
+        "class": "aioseo-schema",
+        "id": null,
+        "types": [
+          "BreadcrumbList",
+          "ListItem",
+          "Organization",
+          "WebPage",
+          "WebSite"
+        ]
+      }
+    ],
+    "generator_comments": [
+      "All in One SEO 5.0.3 - aioseo.com",
+      "All in One SEO"
+    ]
+  },
+  "/category/probe-cat/": {
+    "status": 200,
+    "content_type": "text/html",
+    "titles": 1,
+    "title": "Probe Cat - Probe",
+    "description": [],
+    "robots": [
+      "max-image-preview:large"
+    ],
+    "canonical": [
+      "http://127.0.0.1:8881/category/probe-cat/"
+    ],
+    "og_title": [],
+    "x_robots_tag": null,
+    "jsonld": [
+      {
+        "class": "aioseo-schema",
+        "id": null,
+        "types": [
+          "BreadcrumbList",
+          "CollectionPage",
+          "ListItem",
+          "Organization",
+          "WebSite"
+        ]
+      }
+    ],
+    "generator_comments": [
+      "All in One SEO 5.0.3 - aioseo.com",
+      "All in One SEO"
+    ]
+  },
+  "/robots.txt": {
+    "status": 200,
+    "content_type": "text/plain",
+    "body": [
+      "User-agent: *",
+      "Disallow: /wp-admin/",
+      "Allow: /wp-admin/admin-ajax.php",
+      "",
+      "Sitemap: http://127.0.0.1:8881/sitemap.xml",
+      "Sitemap: http://127.0.0.1:8881/sitemap.rss"
+    ]
+  },
+  "/sitemap.xml": {
+    "status": 200,
+    "content_type": "text/xml",
+    "locs": [
+      "<![CDATA[http://127.0.0.1:8881/addl-sitemap.xml]]>",
+      "<![CDATA[http://127.0.0.1:8881/category-sitemap.xml]]>"
+    ]
+  },
+  "/sitemap_index.xml": {
+    "status": 200,
+    "content_type": "text/xml",
+    "locs": [
+      "<![CDATA[http://127.0.0.1:8881/addl-sitemap.xml]]>",
+      "<![CDATA[http://127.0.0.1:8881/category-sitemap.xml]]>"
+    ]
+  },
+  "/wp-sitemap.xml": {
+    "status": 200,
+    "content_type": "text/xml",
+    "locs": [
+      "<![CDATA[http://127.0.0.1:8881/addl-sitemap.xml]]>",
+      "<![CDATA[http://127.0.0.1:8881/category-sitemap.xml]]>"
+    ]
+  }
+}

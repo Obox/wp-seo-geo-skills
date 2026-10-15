@@ -1,0 +1,112 @@
+{
+  "/": {
+    "status": 200,
+    "content_type": "text/html",
+    "titles": 1,
+    "title": "Probe",
+    "description": [],
+    "robots": [
+      "max-image-preview:large"
+    ],
+    "canonical": [],
+    "og_title": [],
+    "x_robots_tag": null,
+    "jsonld": [],
+    "generator_comments": []
+  },
+  "/probe-post/": {
+    "status": 200,
+    "content_type": "text/html",
+    "titles": 1,
+    "title": "Probe Post &#8211; Probe",
+    "description": [],
+    "robots": [
+      "max-image-preview:large"
+    ],
+    "canonical": [
+      "http://127.0.0.1:8881/probe-post/"
+    ],
+    "og_title": [],
+    "x_robots_tag": null,
+    "jsonld": [],
+    "generator_comments": []
+  },
+  "/probe-page/": {
+    "status": 200,
+    "content_type": "text/html",
+    "titles": 1,
+    "title": "Probe Page &#8211; Probe",
+    "description": [],
+    "robots": [
+      "max-image-preview:large"
+    ],
+    "canonical": [
+      "http://127.0.0.1:8881/probe-page/"
+    ],
+    "og_title": [],
+    "x_robots_tag": null,
+    "jsonld": [],
+    "generator_comments": []
+  },
+  "/category/probe-cat/": {
+    "status": 200,
+    "content_type": "text/html",
+    "titles": 1,
+    "title": "Probe Cat &#8211; Probe",
+    "description": [],
+    "robots": [
+      "max-image-preview:large"
+    ],
+    "canonical": [],
+    "og_title": [],
+    "x_robots_tag": null,
+    "jsonld": [],
+    "generator_comments": []
+  },
+  "/robots.txt": {
+    "status": 200,
+    "content_type": "text/plain",
+    "body": [
+      "User-agent: *",
+      "Disallow: /wp-admin/",
+      "Allow: /wp-admin/admin-ajax.php",
+      "",
+      "Sitemap: http://127.0.0.1:8881/wp-sitemap.xml"
+    ]
+  },
+  "/sitemap.xml": {
+    "status": 200,
+    "content_type": "application/xml",
+    "locs": [
+      "http://127.0.0.1:8881/wp-sitemap-posts-post-1.xml",
+      "http://127.0.0.1:8881/wp-sitemap-posts-page-1.xml",
+      "http://127.0.0.1:8881/wp-sitemap-taxonomies-category-1.xml",
+      "http://127.0.0.1:8881/wp-sitemap-users-1.xml"
+    ]
+  },
+  "/sitemap_index.xml": {
+    "status": 404,
+    "content_type": "text/html",
+    "titles": 1,
+    "title": "Page not found &#8211; Probe",
+    "description": [],
+    "robots": [
+      "max-image-preview:large"
+    ],
+    "canonical": [],
+    "og_title": [],
+    "x_robots_tag": null,
+    "jsonld": [],
+    "generator_comments": []
+  },
+  "/wp-sitemap.xml": {
+    "status": 200,
+    "content_type": "application/xml",
+    "locs": [
+      "http://127.0.0.1:8881/wp-sitemap-posts-post-1.xml",
+      "http://127.0.0.1:8881/wp-sitemap-posts-page-1.xml",
+      "http://127.0.0.1:8881/wp-sitemap-taxonomies-category-1.xml",
+      "http://127.0.0.1:8881/wp-sitemap-users-1.xml"
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+{
+    "wp": "7.1.3",
+    "plugins": [],
+    "theme": "twentytwentyfive",
+    "post_meta": {
+        "post": [],
+        "page": [],
+        "*": []
+    },
+    "term_meta": {
+        "category": [],
+        "*": []
+    },
+    "custom_tables": [],
+    "core_sitemaps_enabled": true,
+    "blog_public": "1"
+}

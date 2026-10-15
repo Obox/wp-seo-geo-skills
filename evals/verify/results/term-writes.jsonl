@@ -1,0 +1,8 @@
+{"write":{"suite":"wordpress-seo","term":17,"mode":"write","store":"option wpseo_taxonomy_meta[tax][term_id]"},"frontend":"{'title': ['Probe Widgets Archives - Probe'], 'desc': []}"}
+{"write":{"suite":"seo-by-rank-math","term":17,"mode":"write","store":"term meta rank_math_*"},"frontend":"{'title': ['TTEST title'], 'desc': ['TTEST description']}"}
+{"write":{"suite":"all-in-one-seo-pack","term":17,"mode":"write","aioseo_terms_table":false,"store":"aioseo_terms table (Pro only per vendor docs)"},"frontend":"{'title': ['Probe Widgets - Probe'], 'desc': ['Category description for probe widgets.']}"}
+{"write":{"suite":"siteseo","term":17,"mode":"write","store":"term meta _siteseo_*"},"frontend":"{'title': ['TTEST title'], 'desc': ['TTEST description']}"}
+{"write":{"suite":"surerank","term":17,"mode":"write","store":"SureRank Term::update_term_meta_common"},"frontend":"{'title': ['TTEST title'], 'desc': ['TTEST description']}"}
+{"write":{"suite":"wp-seopress","term":17,"mode":"write","store":"term meta _seopress_*"},"frontend":"{'title': ['TTEST title'], 'desc': ['TTEST description']}"}
+{"write":{"suite":"autodescription","term":17,"mode":"write","store":"term meta autodescription-term-settings[doctitle|description]"},"frontend":"{'title': ['TTEST title - Probe'], 'desc': ['TTEST description']}"}
+{"write":{"suite":"slim-seo","term":17,"mode":"write","store":"term meta slim_seo[title|description]"},"frontend":"{'title': ['TTEST title'], 'desc': ['TTEST description']}"}

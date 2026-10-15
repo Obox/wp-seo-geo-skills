@@ -1,0 +1,36 @@
+{
+  "http://127.0.0.1:8881/probe-post/": {
+    "h1": [
+      "Probe Post"
+    ],
+    "microdata_itemtypes": [
+      "Blog",
+      "CreativeWork",
+      "Organization",
+      "Person",
+      "SiteNavigationElement",
+      "WPFooter",
+      "WPHeader"
+    ],
+    "microdata_count": 9,
+    "jsonld": [],
+    "breadcrumb_markup": false
+  },
+  "http://127.0.0.1:8881/category/probe-cat/": {
+    "h1": [
+      "Probe Cat"
+    ],
+    "microdata_itemtypes": [
+      "Blog",
+      "CreativeWork",
+      "Organization",
+      "Person",
+      "SiteNavigationElement",
+      "WPFooter",
+      "WPHeader"
+    ],
+    "microdata_count": 9,
+    "jsonld": [],
+    "breadcrumb_markup": false
+  }
+}

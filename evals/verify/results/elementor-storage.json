@@ -1,0 +1,18 @@
+{
+    "id": 22,
+    "meta": {
+        "_elementor_data": "[{\"id\":\"a1b2c3d\",\"elType\":\"container\",\"settings\":[],\"elements\":[{\"id\":\"h1aaaaa\",\"elType\":\"widget\",\"settings\":{\"title\":\"E\u2026",
+        "_elementor_page_assets": "a:2:{s:6:\"styles\";a:3:{i:0;s:14:\"widget-heading\";i:1;s:12:\"widget-image\";i:2;s:16:\"widget-accordion\";}s:7:\"scripts\";a:1:\u2026",
+        "_elementor_template_type": "wp-page",
+        "_elementor_version": "4.3.5",
+        "_elementor_global_class_usage_indexed": "1",
+        "_elementor_global_class_usage_indexed_preview": "1"
+    },
+    "post_content_excerpt": "<h1>Elementor Main Heading</h1>\t\t\t\t\t<h3>Looks big but is H3</h3>\t\t<p>Elementor body text with a <a href=\"/probe-post/\">link</a>.</p>\t\t\t\t\t\t\t\t\t\t\t\t\t<img src=\"https://example.com/x.jpg\" title=\"\" alt=\"Alt from widget\" loading=\"lazy\" />\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<svg viewBox=\"0 0 448 512\" xmlns=\"ht",
+    "elementor_data_is_slashed_json": true
+}
+PHP: 2026-10-15 14:49:30 [notice X 0][/Users/marcperel/Sites/wp-seo/evals/sites/probe/wp-content/plugins/elementor/modules/global-classes/atomic-global-styles.php::410] Elementor\Modules\GlobalClasses\Atomic_Global_Styles::get_cache_root_key(): Implicitly marking parameter $key as nullable is deprecated, the explicit nullable type must be used instead [array (
+  'trace' => '
+#0: Elementor\Core\Logger\Manager -> shutdown()
+',
+)]

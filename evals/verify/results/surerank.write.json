@@ -1,0 +1,42 @@
+{
+  "/probe-post/": {
+    "status": 200,
+    "content_type": "text/html",
+    "titles": 1,
+    "title": "Probe Post - Probe",
+    "description": [
+      "First section Probe body text about blue widgets."
+    ],
+    "robots": [
+      "noindex, follow"
+    ],
+    "canonical": [
+      "http://127.0.0.1:8881/probe-post/"
+    ],
+    "og_title": [
+      "Probe Post - Probe"
+    ],
+    "x_robots_tag": null,
+    "jsonld": [
+      {
+        "class": null,
+        "id": "surerank-schema",
+        "types": [
+          "Article",
+          "BreadcrumbList",
+          "ListItem",
+          "Organization",
+          "Person",
+          "SearchAction",
+          "WebPage",
+          "WebPageElement",
+          "WebSite"
+        ]
+      }
+    ],
+    "generator_comments": [
+      "SureRank Meta Data",
+      "/SureRank Meta Data"
+    ]
+  }
+}

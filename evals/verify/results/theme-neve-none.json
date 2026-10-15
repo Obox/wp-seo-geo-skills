@@ -1,0 +1,20 @@
+{
+  "http://127.0.0.1:8881/probe-post/": {
+    "h1": [
+      "Probe Post"
+    ],
+    "microdata_itemtypes": [],
+    "microdata_count": 0,
+    "jsonld": [],
+    "breadcrumb_markup": false
+  },
+  "http://127.0.0.1:8881/category/probe-cat/": {
+    "h1": [
+      "Probe Cat"
+    ],
+    "microdata_itemtypes": [],
+    "microdata_count": 0,
+    "jsonld": [],
+    "breadcrumb_markup": false
+  }
+}

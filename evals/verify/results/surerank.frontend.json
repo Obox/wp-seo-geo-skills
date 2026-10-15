@@ -1,0 +1,183 @@
+{
+  "/": {
+    "status": 200,
+    "content_type": "text/html",
+    "titles": 1,
+    "title": "Probe -",
+    "description": [],
+    "robots": [
+      "index, follow"
+    ],
+    "canonical": [
+      "http://127.0.0.1:8881"
+    ],
+    "og_title": [
+      "Probe - "
+    ],
+    "x_robots_tag": null,
+    "jsonld": [
+      {
+        "class": null,
+        "id": "surerank-schema",
+        "types": [
+          "Organization",
+          "SearchAction",
+          "WebPage",
+          "WebSite"
+        ]
+      }
+    ],
+    "generator_comments": [
+      "SureRank Meta Data",
+      "/SureRank Meta Data"
+    ]
+  },
+  "/probe-post/": {
+    "status": 200,
+    "content_type": "text/html",
+    "titles": 1,
+    "title": "Probe Post - Probe",
+    "description": [
+      "First section Probe body text about blue widgets."
+    ],
+    "robots": [
+      "index, follow"
+    ],
+    "canonical": [
+      "http://127.0.0.1:8881/probe-post/"
+    ],
+    "og_title": [
+      "Probe Post - Probe"
+    ],
+    "x_robots_tag": null,
+    "jsonld": [
+      {
+        "class": null,
+        "id": "surerank-schema",
+        "types": [
+          "Article",
+          "BreadcrumbList",
+          "ListItem",
+          "Organization",
+          "Person",
+          "SearchAction",
+          "WebPage",
+          "WebPageElement",
+          "WebSite"
+        ]
+      }
+    ],
+    "generator_comments": [
+      "SureRank Meta Data",
+      "/SureRank Meta Data"
+    ]
+  },
+  "/probe-page/": {
+    "status": 200,
+    "content_type": "text/html",
+    "titles": 1,
+    "title": "Probe Page - Probe",
+    "description": [],
+    "robots": [
+      "index, follow"
+    ],
+    "canonical": [
+      "http://127.0.0.1:8881/probe-page/"
+    ],
+    "og_title": [
+      "Probe Page - Probe"
+    ],
+    "x_robots_tag": null,
+    "jsonld": [
+      {
+        "class": null,
+        "id": "surerank-schema",
+        "types": [
+          "BreadcrumbList",
+          "ListItem",
+          "Organization",
+          "SearchAction",
+          "WebPage",
+          "WebSite"
+        ]
+      }
+    ],
+    "generator_comments": [
+      "SureRank Meta Data",
+      "/SureRank Meta Data"
+    ]
+  },
+  "/category/probe-cat/": {
+    "status": 200,
+    "content_type": "text/html",
+    "titles": 1,
+    "title": "Probe Cat - Probe",
+    "description": [],
+    "robots": [
+      "index, follow"
+    ],
+    "canonical": [
+      "http://127.0.0.1:8881/category/probe-cat/"
+    ],
+    "og_title": [
+      "Probe Cat - Probe"
+    ],
+    "x_robots_tag": null,
+    "jsonld": [
+      {
+        "class": null,
+        "id": "surerank-schema",
+        "types": [
+          "BreadcrumbList",
+          "ListItem",
+          "Organization",
+          "SearchAction",
+          "WebPage",
+          "WebSite"
+        ]
+      }
+    ],
+    "generator_comments": [
+      "SureRank Meta Data",
+      "/SureRank Meta Data"
+    ]
+  },
+  "/robots.txt": {
+    "status": 200,
+    "content_type": "text/plain",
+    "body": [
+      "User-agent: *",
+      "Disallow: /wp-admin/",
+      "Allow: /wp-admin/admin-ajax.php",
+      "",
+      "Sitemap: http://127.0.0.1:8881/sitemap_index.xml"
+    ]
+  },
+  "/sitemap.xml": {
+    "status": 200,
+    "content_type": "application/xml",
+    "locs": [
+      "http://127.0.0.1:8881/post-type-page-sitemap-1.xml",
+      "http://127.0.0.1:8881/post-type-post-sitemap-1.xml",
+      "http://127.0.0.1:8881/taxonomy-type-category-sitemap-1.xml"
+    ]
+  },
+  "/sitemap_index.xml": {
+    "status": 200,
+    "content_type": "application/xml",
+    "locs": [
+      "http://127.0.0.1:8881/post-type-page-sitemap-1.xml",
+      "http://127.0.0.1:8881/post-type-post-sitemap-1.xml",
+      "http://127.0.0.1:8881/taxonomy-type-category-sitemap-1.xml"
+    ]
+  },
+  "/wp-sitemap.xml": {
+    "status": 200,
+    "content_type": "application/xml",
+    "locs": [
+      "http://127.0.0.1:8881/post-type-page-sitemap-1.xml",
+      "http://127.0.0.1:8881/post-type-post-sitemap-1.xml",
+      "http://127.0.0.1:8881/taxonomy-type-category-sitemap-1.xml"
+    ]
+  }
+}
