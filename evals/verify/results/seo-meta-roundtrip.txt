@@ -1,0 +1,84 @@
+== yoast
+  dry-run: dry-run 2 rows 
+  apply: applied ['verified', 'verified', 'verified']  
+  rendered post: <title>WSG yoast title | <meta name='robots' content='noindex, follow
+  reset post: ['verified', 'verified', 'verified'] 
+  social apply: ['verified', 'verified'] 
+  rendered og: <meta property="og:title" content="WSG OG yoast
+  social reset: ['verified', 'verified'] 
+  term apply: applied ['verified', 'verified'] 
+  rendered term: <title>WSG yoast cat
+  reset term: ['verified', 'verified'] 
+  after reset post: <title>Probe Post - Probe
+== rankmath
+  dry-run: dry-run 2 rows 
+  apply: applied ['verified', 'verified', 'verified']  
+  rendered post: <title>WSG rankmath title | <meta name="robots" content="follow, noindex
+  reset post: ['verified', 'verified', 'verified'] 
+  kw+nofollow apply: ['verified', 'verified'] 
+  rendered robots: <meta name="robots" content="index, nofollow, max-snippet:-1, max-video-preview:-1, max-image-preview:large
+  kw+nofollow reset: ['verified', 'verified'] 
+  term apply: applied ['verified', 'verified'] 
+  rendered term: <title>WSG rankmath cat
+  reset term: ['verified', 'verified'] 
+  after reset post: <title>Probe Post - Probe
+== aioseo
+  dry-run: dry-run 2 rows 
+  apply: applied ['verified', 'verified', 'verified']  
+  rendered post: <title>WSG aioseo title | <meta name="robots" content="noindex, max-image-preview:large
+  reset post: ['verified', 'verified', 'verified'] 
+  social apply: ['verified', 'verified'] 
+  rendered og: <meta property="og:title" content="WSG OG aioseo
+  social reset: ['verified', 'verified'] 
+  term apply: None [] aioseo cannot store title, description on a term through this path. Writable: none.
+  rendered term: <title>Probe Widgets - Probe
+  reset term: [] aioseo cannot store title, description on a term through this path. Writable: none.
+  after reset post: <title>Probe Post - Probe
+== siteseo
+  dry-run: dry-run 2 rows 
+  apply: applied ['verified', 'verified', 'verified']  
+  rendered post: <title>WSG siteseo title | <meta name='robots' content='noindex, follow
+  reset post: ['verified', 'verified', 'verified'] 
+  term apply: applied ['verified', 'verified'] 
+  rendered term: <title>WSG siteseo cat
+  reset term: ['verified', 'verified'] 
+  after reset post: <title>Probe Post - Probe
+== surerank
+  dry-run: dry-run 2 rows 
+  apply: applied ['verified', 'verified', 'verified']  
+  rendered post: <title>WSG surerank title | <meta name="robots" content="noindex, follow
+  reset post: ['verified', 'verified', 'verified'] 
+  term apply: applied ['verified', 'verified'] 
+  rendered term: <title>WSG surerank cat
+  reset term: ['verified', 'verified'] 
+  after reset post: <title>Probe Post - Probe
+== seopress
+  dry-run: dry-run 2 rows 
+  apply: applied ['verified', 'verified', 'verified']  
+  rendered post: <title>WSG seopress title | <meta name="robots" content="follow, noindex
+  reset post: ['verified', 'verified', 'verified'] 
+  social apply: ['verified', 'verified'] 
+  rendered og: <meta property="og:title" content="WSG OG seopress
+  social reset: ['verified', 'verified'] 
+  term apply: applied ['verified', 'verified'] 
+  rendered term: <title>WSG seopress cat
+  reset term: ['verified', 'verified'] 
+  after reset post: <title>Probe Post - Probe
+== seo-framework
+  dry-run: dry-run 2 rows 
+  apply: applied ['verified', 'verified', 'verified']  
+  rendered post: <title>WSG seo-framework title - Probe | <meta name="robots" content="noindex,max-snippet:-1,max-image-preview:large,max-video-preview:-1
+  reset post: ['verified', 'verified', 'verified'] 
+  term apply: applied ['verified', 'verified'] 
+  rendered term: <title>WSG seo-framework cat - Probe
+  reset term: ['verified', 'verified'] 
+  after reset post: <title>Probe Post - Probe
+== slim-seo
+  dry-run: dry-run 2 rows 
+  apply: applied ['verified', 'verified', 'verified']  
+  rendered post: <title>WSG slim-seo title | <meta name='robots' content='max-image-preview:large, noindex, follow
+  reset post: ['verified', 'verified', 'verified'] 
+  term apply: applied ['verified', 'verified'] 
+  rendered term: <title>WSG slim-seo cat
+  reset term: ['verified', 'verified'] 
+  after reset post: <title>Probe Post &#8211; Probe

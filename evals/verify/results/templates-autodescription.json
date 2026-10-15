@@ -1,0 +1,48 @@
+{
+    "autodescription-site-settings": {
+        "site_title": "",
+        "title_separator": "hyphen",
+        "title_location": "right",
+        "title_rem_additions": 0,
+        "title_rem_prefixes": 0,
+        "title_strip_tags": 1,
+        "auto_description": 1,
+        "auto_description_html_method": "fast",
+        "author_noindex": 0,
+        "date_noindex": 1,
+        "search_noindex": 1,
+        "site_noindex": 0,
+        "noindex_post_types": {
+            "attachment": 1
+        },
+        "noindex_taxonomies": {
+            "post_format": 1
+        },
+        "paged_noindex": 0,
+        "home_paged_noindex": 0,
+        "homepage_noindex": 0,
+        "homepage_title": "",
+        "homepage_description": "",
+        "homepage_title_tagline": "",
+        "home_title_location": "right",
+        "homepage_og_title": "",
+        "homepage_og_description": "",
+        "homepage_twitter_title": "",
+        "homepage_twitter_description": "",
+        "oembed_use_og_title": 0,
+        "social_title_rem_additions": 1,
+        "breadcrumb_use_meta_title": 0,
+        "sitemaps_output": 1,
+        "sitemap_query_limit": 250,
+        "cache_sitemap": 1,
+        "sitemap_cron_prerender": 0,
+        "sitemaps_modified": 1,
+        "sitemaps_robots": 1,
+        "sitemap_styles": 1,
+        "sitemap_logo": 1,
+        "sitemap_logo_url": "",
+        "sitemap_logo_id": 0,
+        "sitemap_color_main": "222222",
+        "sitemap_color_accent": "00a0d2"
+    }
+}

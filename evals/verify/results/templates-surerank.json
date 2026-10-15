@@ -1,0 +1,8 @@
+{
+    "surerank_option_names": [
+        "surerank_sitemap_cache_schema_version",
+        "surerank_author_email_cleanup_version",
+        "surerank_sitemap_queue_cleanup_version"
+    ],
+    "surerank_settings": false
+}

@@ -1,0 +1,57 @@
+{
+    "aioseo_options.searchAppearance.global": {
+        "separator": "&#45;",
+        "siteTitle": "#site_title #separator_sa #tagline",
+        "metaDescription": "#tagline"
+    },
+    "aioseo_options_dynamic.postTypes.post": {
+        "show": true,
+        "advanced": {
+            "robotsMeta": {
+                "default": true,
+                "noindex": false,
+                "nofollow": false,
+                "noarchive": false,
+                "noimageindex": false,
+                "notranslate": false,
+                "nosnippet": false,
+                "noodp": false,
+                "maxSnippet": -1,
+                "maxVideoPreview": -1,
+                "maxImagePreview": "large"
+            },
+            "showDateInGooglePreview": true,
+            "showPostThumbnailInSearch": true,
+            "showMetaBox": true,
+            "bulkEditing": "enabled"
+        },
+        "title": "#post_title #separator_sa #site_title",
+        "metaDescription": "#post_excerpt"
+    },
+    "aioseo_options_dynamic.postTypes.page": {
+        "show": true,
+        "advanced": {
+            "robotsMeta": {
+                "default": true,
+                "noindex": false,
+                "nofollow": false,
+                "noarchive": false,
+                "noimageindex": false,
+                "notranslate": false,
+                "nosnippet": false,
+                "noodp": false,
+                "maxSnippet": -1,
+                "maxVideoPreview": -1,
+                "maxImagePreview": "large"
+            },
+            "showDateInGooglePreview": true,
+            "showPostThumbnailInSearch": true,
+            "showMetaBox": true,
+            "bulkEditing": "enabled"
+        },
+        "title": "#post_title #separator_sa #site_title",
+        "metaDescription": "#post_content"
+    },
+    "aioseo_options_dynamic.postTypes.product": null,
+    "aioseo_options_dynamic.taxonomies.product_cat": null
+}

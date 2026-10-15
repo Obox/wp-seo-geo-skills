@@ -242,6 +242,15 @@ if ( $found ) {
 		$seo['state'] = 'not-configured';
 		$add( 'seo-suite-not-configured', 'high', array( 'seo-writes' ), 'Rank Math is active but the setup wizard was not completed or skipped, so it prints no frontend output.' );
 	}
+	if ( 'yoast' === $seo['adapter'] && function_exists( 'YoastSEO' ) ) {
+		try {
+			if ( ! YoastSEO()->helpers->indexable->should_index_indexables() ) {
+				$add( 'yoast-indexables-off', 'medium', array(), 'Yoast does not save indexables on this ' . $env . ' environment. SEO meta writes are stored but pages with an existing indexable keep rendering old values; verify rendered output after every write.' );
+			}
+		} catch ( \Throwable $e ) {
+			$fp['unknown'][] = 'yoast indexable state';
+		}
+	}
 }
 
 // Sitemap.

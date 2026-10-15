@@ -1,0 +1,49 @@
+{
+    "rank-math-options-titles": {
+        "noindex_empty_taxonomies": "on",
+        "title_separator": "-",
+        "homepage_title": "%sitename% %page% %sep% %sitedesc%",
+        "pt_post_title": "%title% %sep% %sitename%",
+        "pt_post_description": "%excerpt%",
+        "pt_post_robots": [
+            "index"
+        ],
+        "pt_post_custom_robots": "off",
+        "pt_post_default_rich_snippet": "article",
+        "pt_page_title": "%title% %sep% %sitename%",
+        "pt_page_description": "%excerpt%",
+        "pt_page_robots": [
+            "index"
+        ],
+        "pt_page_custom_robots": "off",
+        "pt_page_default_rich_snippet": "article",
+        "pt_product_title": "%title% %sep% %sitename%",
+        "pt_product_description": "%excerpt%",
+        "pt_product_robots": [
+            "index"
+        ],
+        "pt_product_custom_robots": "off",
+        "pt_product_default_rich_snippet": "product",
+        "tax_category_title": "%term% %sep% %sitename%",
+        "tax_category_robots": [
+            "index"
+        ],
+        "tax_category_custom_robots": "off",
+        "tax_category_description": "%term_description%"
+    },
+    "rank_math_modules": [
+        "link-counter",
+        "analytics",
+        "seo-analysis",
+        "sitemap",
+        "rich-snippet",
+        "woocommerce",
+        "buddypress",
+        "bbpress",
+        "acf",
+        "web-stories",
+        "content-ai",
+        "instant-indexing",
+        "ai-visibility"
+    ]
+}

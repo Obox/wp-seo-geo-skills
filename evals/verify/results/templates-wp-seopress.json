@@ -1,0 +1,32 @@
+{
+    "seopress_titles_option_name": {
+        "seopress_titles_home_site_title": "%%sitetitle%%",
+        "seopress_titles_home_site_desc": "%%tagline%%",
+        "seopress_titles_sep": "-",
+        "seopress_titles_single_titles": {
+            "post": {
+                "title": "%%post_title%% %%sep%% %%sitetitle%%",
+                "description": "%%post_excerpt%%"
+            },
+            "page": {
+                "title": "%%post_title%% %%sep%% %%sitetitle%%",
+                "description": "%%post_excerpt%%"
+            }
+        },
+        "seopress_titles_tax_titles": {
+            "category": {
+                "title": "%%_category_title%% %%current_pagination%% %%sep%% %%sitetitle%%",
+                "description": "%%_category_description%%"
+            },
+            "post_tag": {
+                "title": "%%tag_title%% %%current_pagination%% %%sep%% %%sitetitle%%",
+                "description": "%%tag_description%%",
+                "noindex": "1"
+            },
+            "post_format": {
+                "title": "%%term_title%% %%current_pagination%% %%sep%% %%sitetitle%%",
+                "description": "%%term_description%%"
+            }
+        }
+    }
+}

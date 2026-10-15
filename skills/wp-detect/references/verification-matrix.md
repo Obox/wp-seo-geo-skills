@@ -64,7 +64,7 @@ A "direct write honored" means `update_post_meta` with the key below changed the
 |---|---|---|---|---|---|
 | Yoast | `_yoast_wpseo_title`, `_yoast_wpseo_metadesc` | `_yoast_wpseo_canonical`, `_yoast_wpseo_meta-robots-noindex` (`1` = noindex), `_yoast_wpseo_meta-robots-nofollow`, `_yoast_wpseo_meta-robots-adv` | `_yoast_wpseo_focuskw` | Yes (posts) | Read-only `yoast_head` and `yoast_head_json` on every post type. Meta `title`, `metadesc`, `focuskw` registered on `post` only |
 | Rank Math | `rank_math_title`, `rank_math_description` | `rank_math_canonical_url`, `rank_math_robots` (array, e.g. `['noindex','follow']`) | `rank_math_focus_keyword` | Yes | None in `wp/v2`. `rankmath/v1/updateMeta` (POST, auth). `rankmath/v1/getHead` exists only when Headless CMS Support is enabled |
-| AIOSEO | Table `wp_aioseo_posts`: `title`, `description` | Same table: `canonical_url`, `robots_default`, `robots_noindex`, ... | Same table: `keyphrases` (JSON) | **No** for `_aioseo_*` postmeta. Use the model (see section 2) | Read-only `aioseo_head`, `aioseo_head_json`, `aioseo_meta_data`, `aioseo_breadcrumb*` fields |
+| AIOSEO | Table `wp_aioseo_posts`: `title`, `description` | Same table: `canonical_url`, `robots_default`, `robots_noindex`, ... | Same table: `focus_keyword` (5.x; legacy rows in `keyphrases` JSON are copied across on load) | **No** for `_aioseo_*` postmeta. Use the model (see section 2) | Read-only `aioseo_head`, `aioseo_head_json`, `aioseo_meta_data`, `aioseo_breadcrumb*` fields |
 | SiteSEO | `_siteseo_titles_title`, `_siteseo_titles_desc` | `_siteseo_robots_canonical`, `_siteseo_robots_index` (`yes` = noindex), `_siteseo_robots_follow` | None in free | Yes | None |
 | SureRank | Array `surerank_settings_general` (`page_title`, `page_description`, `canonical_url`, ...) | `surerank_settings_post_no_index` (`yes`), `_post_no_follow`, `_post_no_archive` | None in free | **No** for the general fields (noindex key is honored). Use `\SureRank\Inc\API\Post::update_post_meta_common()` | `surerank/v1/post/seo-settings` (auth) |
 | SEOPress | `_seopress_titles_title`, `_seopress_titles_desc` | `_seopress_robots_canonical`, `_seopress_robots_index` (`yes` = noindex), `_seopress_robots_follow` | `_seopress_analysis_target_kw` | Yes | All `_seopress_*` meta registered on every post type. Also `seopress/v1/posts/{id}`, `seopress/v1/posts/by-url` |
@@ -134,6 +134,25 @@ A plain (unmarked) JSON-LD block that contains `Product` is attributed to WooCom
 
 Yoast `wpseo`, `wpseo_titles`, `wpseo_social`, `wpseo_llmstxt`. Rank Math `rank-math-options-general`, `-titles`, `-sitemap`, `rank_math_modules`. AIOSEO `aioseo_options`. SiteSEO `siteseo_{titles,social,advanced,xml_sitemap}_option_name`, `siteseo_toggle`. SEOPress `seopress_{titles,xml_sitemap,social,advanced}_option_name`, `seopress_toggle`. TSF `autodescription-site-settings`. Slim SEO `slim_seo`. SureRank uses its own settings (`surerank/v1/admin/global-settings`).
 
+### Title templates and defaults — Confirmed
+
+Evidence: `results/templates-<slug>.json` (`evals/verify/probe-templates.php`).
+
+| Suite | Template store | Post / product keys | Term / product_cat keys | Notable defaults |
+|---|---|---|---|---|
+| Yoast | `wpseo_titles` | `title-<pt>`, `metadesc-<pt>`, `noindex-<pt>`, `title-ptarchive-<pt>` | `title-tax-<tax>`, `metadesc-tax-<tax>`, `noindex-tax-<tax>` | `%%title%% %%page%% %%sep%% %%sitename%%`, separator `sc-dash`, `post_format` noindexed |
+| Rank Math | `rank-math-options-titles` | `pt_<pt>_title`, `pt_<pt>_description` (`%excerpt%`), `pt_<pt>_robots`, `pt_product_default_rich_snippet` = `product` | `tax_<tax>_title` (`%term% %sep% %sitename%`), `tax_<tax>_description` (`%term_description%`) | `noindex_empty_taxonomies` = `on`. No `tax_product_cat_*` keys stored until settings are saved. `rank_math_modules` has `sitemap`, `rich-snippet`, `woocommerce`; **`redirections` is off by default** |
+| AIOSEO | `aioseo_options_dynamic` (JSON) | `searchAppearance.postTypes.<pt>.title` (`#post_title #separator_sa #site_title`), `.metaDescription` | `searchAppearance.taxonomies.<tax>.*` | Separator `&#45;` in `aioseo_options`. Product entries null until settings are saved |
+| SiteSEO | `siteseo_titles_option_name` | `titles_single_titles[<pt>][title]` (`%%post_title%% %%sep%% %%sitetitle%%`) and `[description]` (`%%post_excerpt%%`) | `titles_tax_titles[<tax>]` (`%%_category_title%%`) | `titles_sep` |
+| SEOPress | `seopress_titles_option_name` | `seopress_titles_single_titles[<pt>]` | `seopress_titles_tax_titles[<tax>]` | **`post_tag` noindexed by default**. Pagination variable `%%current_pagination%%` |
+| SureRank | `surerank_settings` (absent until saved) | built-in `%title% - %site_name%` | built-in `%term_title% - %site_name%` | Clearing a per-post field through the API stores the template text instead |
+| TSF | `autodescription-site-settings` | none (automatic) | none | `title_separator` hyphen, `title_location` right; date, search, attachment, post-format archives noindexed |
+| Slim SEO | `slim_seo` (empty = defaults) | `{{ post.title }} {{ sep }} {{ page }} {{ sep }} {{ site.title }}` | `{{ term.name }} …` | Filters `slim_seo_meta_title`, `slim_seo_meta_description` |
+
+### Unified read/write round trip — Confirmed
+
+`scripts/seo_meta.php` was run against all eight suites on post 5 and `product_cat` term 17: dry run, apply, read-back, rendered `<title>` and robots check, reset. All stored values verified and rendered. Yoast, AIOSEO, and SEOPress og:title and focus keyword verified and rendered; Rank Math nofollow rendered. AIOSEO term writes refused (Pro). Evidence: `results/seo-meta-roundtrip.txt` (`evals/verify/seo-meta-test.sh`).
+
 **Rank Math "not configured" state** — Confirmed: until the setup wizard is completed or skipped, Rank Math prints **no** frontend output (`is_invalid_registration()`). Option `rank_math_registration_skip=1` or constant `RANK_MATH_REGISTRATION_SKIP` releases it. `wp-detect` must report "Rank Math active but not configured" instead of "no SEO output".
 
 **Leftover tables** — Confirmed: plugin tables stay after deactivation (Yoast `wp_yoast_*`, Rank Math `wp_rank_math_*`, AIOSEO `wp_aioseo_*`, SEOPress `wp_seopress_content_analysis`). `wp-detect` must use active plugins, never table presence.
@@ -144,7 +163,8 @@ Yoast `wpseo`, `wpseo_titles`, `wpseo_social`, `wpseo_llmstxt`. Rank Math `rank-
 
 | Suite | Quirk | Safe write path |
 |---|---|---|
-| Yoast (posts) | With Yoast **active**, direct `_yoast_wpseo_*` post meta updates and deletes sync to `wp_yoast_indexable` immediately and show on the frontend. Meta changed while Yoast was **inactive** (another suite's migration, a deactivated test) leaves the indexable stale: a canonical deleted while Yoast was off was still served after reactivation. | `update_post_meta` with Yoast active, then re-read the frontend. After any change made with Yoast inactive, run `wp yoast index --reindex` (rebuilds all indexables) |
+| Yoast (environment) | Indexables are only saved when `wp_get_environment_type()` is `production` (`Indexable_Helper::should_index_indexables()`, filter `Yoast\WP\SEO\should_index_indexables`). On `local`/`staging`/`development`, meta writes are stored but a page with an existing indexable row keeps rendering old values, and `wp yoast index` refuses to run. Observed 2026-10-15 with `WP_ENVIRONMENT_TYPE=local`: title and noindex stored, render unchanged; with the filter returning true, both rendered. | Verify rendered output after every Yoast write on non-production sites. `seo_meta.php` warns. The probe site keeps an mu-plugin that returns true so Yoast tests reflect production |
+| Yoast (posts) | With Yoast **active** on production, direct `_yoast_wpseo_*` post meta updates and deletes sync to `wp_yoast_indexable` at the end of the request (post-meta watcher) and show on the frontend. Meta changed while Yoast was **inactive** (another suite's migration, a deactivated test) leaves the indexable stale: a canonical deleted while Yoast was off was still served after reactivation. | `update_post_meta` with Yoast active, then re-read the frontend. After any change made with Yoast inactive, run `wp yoast index --reindex` (rebuilds all indexables) |
 | Yoast (terms) | Term SEO lives in option `wpseo_taxonomy_meta[taxonomy][term_id]` (`wpseo_title`, `wpseo_desc`, ...). The frontend reads `wp_yoast_indexable`; a direct option write **did not** show until the indexable was rebuilt. `WPSEO_Taxonomy_Meta::set_values()` alone also did not refresh it. | Write the option, then `wp_update_term( $id, $taxonomy )` to fire the indexable rebuild. Evidence: `results/term-writes.jsonl` plus the follow-up run recorded below |
 | AIOSEO | `_aioseo_*` postmeta is ignored. The row in `wp_aioseo_posts` does not exist until AIOSEO saves the post. Rows persist after AIOSEO is deactivated and come back into effect on reactivation. | `\AIOSEO\Plugin\Common\Models\Post::getPost( $id )`, set fields, `->save()`. A direct table UPDATE works once the row exists |
 | SureRank | Individual keys inside the grouped meta are ignored when written raw. | `\SureRank\Inc\API\Post::update_post_meta_common( $id, $data )` and `\SureRank\Inc\API\Term::update_term_meta_common( $id, $data )` |
@@ -304,7 +324,7 @@ Evidence: `results/shop-*.json`.
 | Plan matrix row | Status |
 |---|---|
 | SEO plugin contract | Confirmed for all 8 suites (free). Pro features Docs-only. AIOSEO default sitemap contents Unresolved |
-| SEO storage quirks | Confirmed |
+| SEO storage quirks | Confirmed, including Yoast's production-only indexables |
 | Schema extension points | Confirmed |
 | Elementor storage | Confirmed (Pro Theme Builder Docs-only) |
 | Bricks storage | Docs-only. Bricks adapter writes stay dry-run only until confirmed |

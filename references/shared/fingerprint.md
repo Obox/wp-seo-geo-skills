@@ -97,6 +97,7 @@ Producers:
 | `multiple-seo-suites` | critical | seo-writes, schema-writes | More than one SEO suite active |
 | `unknown-seo-suite` | high | seo-writes, schema-writes | `seo.adapter = generic` |
 | `seo-suite-not-configured` | high | seo-writes | Rank Math active but not configured |
+| `yoast-indexables-off` | medium | none | Yoast active and its indexables are not saved (non-production environment). Writes still work; skills must re-fetch the page before calling a write rendered |
 | `search-engines-discouraged` | critical | none | `blog_public = 0` and environment is not local/development/staging |
 | `woocommerce-coming-soon` | critical | none | WooCommerce coming soon mode on, environment not local |
 | `multiple-product-schema` | high | schema-writes | More than one JSON-LD block contains Product, or theme microdata Product next to JSON-LD Product |

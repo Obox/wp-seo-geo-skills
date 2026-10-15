@@ -1,0 +1,31 @@
+{
+    "siteseo_titles_option_name": {
+        "titles_sep": "-",
+        "titles_home_site_title": "%%sitetitle%%",
+        "titles_home_site_desc": "%%tagline%%",
+        "titles_single_titles": {
+            "post": {
+                "title": "%%post_title%% %%sep%% %%sitetitle%%",
+                "description": "%%post_excerpt%% "
+            },
+            "page": {
+                "title": "%%post_title%% %%sep%% %%sitetitle%%",
+                "description": "%%post_excerpt%% "
+            }
+        },
+        "titles_tax_titles": {
+            "category": {
+                "title": "%%_category_title%% %%sep%% %%sitetitle%%",
+                "description": "%%_category_description%%"
+            },
+            "post_tag": {
+                "title": "%%_category_title%% %%sep%% %%sitetitle%%",
+                "description": "%%_category_description%%"
+            },
+            "post_format": {
+                "title": "%%_category_title%% %%sep%% %%sitetitle%%",
+                "description": "%%_category_description%%"
+            }
+        }
+    }
+}
