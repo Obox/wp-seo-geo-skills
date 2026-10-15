@@ -1,0 +1,10 @@
+.DS_Store
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+
+# Local WordPress test sites built by evals/fixtures/build.sh
+evals/sites/
+# Baselines and reports a user generates against a real site
+.wp-seo-geo/
