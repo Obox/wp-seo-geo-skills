@@ -1,0 +1,8 @@
+theme-generatepress          4/4   PASS  (15s)
+theme-kadence                4/4   PASS  (1s)
+theme-oceanwp                4/4   PASS  (1s)
+theme-blocksy                4/4   PASS  (1s)
+theme-neve                   4/4   PASS  (1s)
+probe restored after the run: NO ['postmeta']
+regression gate: PASS
+RESULT: FAIL (gate/cleanup)

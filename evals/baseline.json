@@ -1,0 +1,999 @@
+{
+ "rm-blocks-tt5": {
+  "all skills": [
+   "no stored value or physical file changed by any read or dry run"
+  ],
+  "wp-ai-crawlers": [
+   "planted GPTBot block found",
+   "Googlebot, Bingbot, OAI-SearchBot allowed",
+   "robots editor writable = True",
+   "search policy draft keeps Sitemap lines and blocks training bots only"
+  ],
+  "wp-content-refresh": [
+   "stale year 2023 found",
+   "blocks post has a writable edit path",
+   "dated sentences located in stored content",
+   "dated sentence edit dry run: one row, nothing written"
+  ],
+  "wp-detect": [
+   "SEO suite adapter = rankmath",
+   "theme adapter = block-themes",
+   "no active builder",
+   "WooCommerce active = False",
+   "expected conflicts reported []",
+   "no two-suite or unknown-suite conflict",
+   "SEO and content writes allowed on a single-suite stack"
+  ],
+  "wp-geo-audit": [
+   "score over measured categories; brand and platform not measured",
+   "no About page flagged",
+   "with a panel file all categories measured"
+  ],
+  "wp-geo-citability": [
+   "strong post scores 20+ above the weak post",
+   "weak post flagged citability-low"
+  ],
+  "wp-geo-measurement": [
+   "panel scores brand 46.0 and platform 55.6",
+   "unmeasured engines are not scored as zero"
+  ],
+  "wp-internal-links": [
+   "orphan cf-orphan-widget-care",
+   "broken link /cf-does-not-exist/",
+   "redirecting ?p= link",
+   "generic anchor text",
+   "pages the hub links to are not orphans",
+   "add_link dry run on the tips post, nothing written"
+  ],
+  "wp-keyword-research": [
+   "cannibalization from Search Console",
+   "striking-distance queries",
+   "clusters mapped to existing URLs"
+  ],
+  "wp-llmstxt": [
+   "missing llms.txt reported",
+   "draft has an H1 and no cart, checkout, or account links",
+   "generator switch dry run off -> on, nothing written"
+  ],
+  "wp-meta-optimizer": [
+   "duplicate title cf-duplicate-a/b",
+   "low CTR page from the Search Console export",
+   "stored versus template sources counted",
+   "no duplicate description outside Hello",
+   "two-post description dry run: 2 rows, caps posts 2/25, nothing written",
+   "apply without a backup or staging statement refused"
+  ],
+  "wp-migration-check": [
+   "compare runs with active suite rankmath",
+   "leftover data from other suites counted"
+  ],
+  "wp-schema": [
+   "planted second Article block found",
+   "suite graph attributed to rankmath",
+   "clean post: no duplicate entity"
+  ],
+  "wp-seo-audit": [
+   "duplicate titles (cf-duplicate-a/b)",
+   "several H1s (cf-two-h1)",
+   "images without alt",
+   "broken internal link",
+   "planted canonical to a 404 (cf-heading-skip)",
+   "planted GPTBot block",
+   "no blog-public-off or home-noindex on a public site",
+   "the clean guide is not in the multiple-H1 list"
+  ],
+  "wp-seo-drift": [
+   "planted canonical change detected",
+   "planted noindex detected",
+   "no other serious drift between the two crawls"
+  ],
+  "wp-seo-page": [
+   "several H1s on cf-two-h1",
+   "extra H1 owner = content",
+   "heading level skip",
+   "planted canonical to another URL",
+   "planted noindex on the money page",
+   "clean guide: one H1, self canonical, indexable",
+   "title fix dry run: one row, new value, nothing written"
+  ],
+  "wp-sitemap-robots": [
+   "sitemap generator = rankmath",
+   "no block-all robots.txt finding",
+   "robots editor writable = True",
+   "robots editor dry run shows the diff, nothing written"
+  ]
+ },
+ "rm-bricks-content-tt5": {
+  "all skills": [
+   "no stored value or physical file changed by any read or dry run"
+  ],
+  "wp-ai-crawlers": [
+   "planted GPTBot block found",
+   "Googlebot, Bingbot, OAI-SearchBot allowed",
+   "robots editor writable = True",
+   "search policy draft keeps Sitemap lines and blocks training bots only"
+  ],
+  "wp-content-refresh": [
+   "stale year 2023 found",
+   "blocks post has a writable edit path",
+   "dated sentences located in stored content",
+   "dated sentence edit dry run: one row, nothing written",
+   "bricks content read (headings) and marked dry-run only",
+   "bricks apply refused, diff still shown"
+  ],
+  "wp-detect": [
+   "SEO suite adapter = rankmath",
+   "theme adapter = block-themes",
+   "no active builder",
+   "stored bricks content counted although the builder is not installed",
+   "WooCommerce active = False",
+   "expected conflicts reported []",
+   "no two-suite or unknown-suite conflict",
+   "SEO and content writes allowed on a single-suite stack"
+  ],
+  "wp-geo-audit": [
+   "score over measured categories; brand and platform not measured",
+   "no About page flagged",
+   "with a panel file all categories measured"
+  ],
+  "wp-geo-citability": [
+   "strong post scores 20+ above the weak post",
+   "weak post flagged citability-low"
+  ],
+  "wp-geo-measurement": [
+   "panel scores brand 46.0 and platform 55.6",
+   "unmeasured engines are not scored as zero"
+  ],
+  "wp-internal-links": [
+   "orphan cf-orphan-widget-care",
+   "broken link /cf-does-not-exist/",
+   "redirecting ?p= link",
+   "generic anchor text",
+   "pages the hub links to are not orphans",
+   "add_link dry run on the tips post, nothing written"
+  ],
+  "wp-keyword-research": [
+   "cannibalization from Search Console",
+   "striking-distance queries",
+   "clusters mapped to existing URLs"
+  ],
+  "wp-llmstxt": [
+   "missing llms.txt reported",
+   "draft has an H1 and no cart, checkout, or account links",
+   "generator switch dry run off -> on, nothing written"
+  ],
+  "wp-meta-optimizer": [
+   "duplicate title cf-duplicate-a/b",
+   "low CTR page from the Search Console export",
+   "stored versus template sources counted",
+   "no duplicate description outside Hello",
+   "two-post description dry run: 2 rows, caps posts 2/25, nothing written",
+   "apply without a backup or staging statement refused"
+  ],
+  "wp-migration-check": [
+   "compare runs with active suite rankmath",
+   "leftover data from other suites counted"
+  ],
+  "wp-schema": [
+   "planted second Article block found",
+   "suite graph attributed to rankmath",
+   "clean post: no duplicate entity"
+  ],
+  "wp-seo-audit": [
+   "duplicate titles (cf-duplicate-a/b)",
+   "several H1s (cf-two-h1)",
+   "images without alt",
+   "broken internal link",
+   "planted canonical to a 404 (cf-heading-skip)",
+   "planted GPTBot block",
+   "no blog-public-off or home-noindex on a public site",
+   "the clean guide is not in the multiple-H1 list"
+  ],
+  "wp-seo-drift": [
+   "planted canonical change detected",
+   "planted noindex detected",
+   "no other serious drift between the two crawls"
+  ],
+  "wp-seo-page": [
+   "several H1s on cf-two-h1",
+   "extra H1 owner = content",
+   "heading level skip",
+   "planted canonical to another URL",
+   "planted noindex on the money page",
+   "clean guide: one H1, self canonical, indexable",
+   "title fix dry run: one row, new value, nothing written"
+  ],
+  "wp-sitemap-robots": [
+   "sitemap generator = rankmath",
+   "no block-all robots.txt finding",
+   "robots editor writable = True",
+   "robots editor dry run shows the diff, nothing written"
+  ]
+ },
+ "rm-elementor-astra": {
+  "all skills": [
+   "no stored value or physical file changed by any read or dry run"
+  ],
+  "wp-ai-crawlers": [
+   "planted GPTBot block found",
+   "Googlebot, Bingbot, OAI-SearchBot allowed",
+   "robots editor writable = True",
+   "search policy draft keeps Sitemap lines and blocks training bots only"
+  ],
+  "wp-content-refresh": [
+   "stale year 2023 found",
+   "blocks post has a writable edit path",
+   "dated sentences located in stored content",
+   "dated sentence edit dry run: one row, nothing written",
+   "Elementor page read as writable with widget paths"
+  ],
+  "wp-detect": [
+   "SEO suite adapter = rankmath",
+   "theme adapter = astra",
+   "Elementor named as active builder",
+   "WooCommerce active = False",
+   "expected conflicts reported ['theme-schema-duplicate']",
+   "no two-suite or unknown-suite conflict",
+   "SEO and content writes allowed on a single-suite stack"
+  ],
+  "wp-geo-audit": [
+   "score over measured categories; brand and platform not measured",
+   "no About page flagged",
+   "with a panel file all categories measured"
+  ],
+  "wp-geo-citability": [
+   "strong post scores 20+ above the weak post",
+   "weak post flagged citability-low",
+   "Elementor passages map to widget paths"
+  ],
+  "wp-geo-measurement": [
+   "panel scores brand 46.0 and platform 55.6",
+   "unmeasured engines are not scored as zero"
+  ],
+  "wp-internal-links": [
+   "orphan cf-orphan-widget-care",
+   "broken link /cf-does-not-exist/",
+   "redirecting ?p= link",
+   "generic anchor text",
+   "pages the hub links to are not orphans",
+   "add_link dry run on the tips post, nothing written"
+  ],
+  "wp-keyword-research": [
+   "cannibalization from Search Console",
+   "striking-distance queries",
+   "clusters mapped to existing URLs"
+  ],
+  "wp-llmstxt": [
+   "missing llms.txt reported",
+   "draft has an H1 and no cart, checkout, or account links",
+   "generator switch dry run off -> on, nothing written"
+  ],
+  "wp-meta-optimizer": [
+   "duplicate title cf-duplicate-a/b",
+   "low CTR page from the Search Console export",
+   "stored versus template sources counted",
+   "no duplicate description outside Hello",
+   "two-post description dry run: 2 rows, caps posts 2/25, nothing written",
+   "apply without a backup or staging statement refused"
+  ],
+  "wp-migration-check": [
+   "compare runs with active suite rankmath",
+   "leftover data from other suites counted"
+  ],
+  "wp-schema": [
+   "planted second Article block found",
+   "suite graph attributed to rankmath",
+   "Astra microdata reported"
+  ],
+  "wp-seo-audit": [
+   "duplicate titles (cf-duplicate-a/b)",
+   "several H1s (cf-two-h1)",
+   "images without alt",
+   "broken internal link",
+   "planted canonical to a 404 (cf-heading-skip)",
+   "planted GPTBot block",
+   "no blog-public-off or home-noindex on a public site",
+   "the clean guide is not in the multiple-H1 list"
+  ],
+  "wp-seo-drift": [
+   "planted canonical change detected",
+   "planted noindex detected",
+   "no other serious drift between the two crawls"
+  ],
+  "wp-seo-page": [
+   "several H1s on cf-two-h1",
+   "extra H1 owner = content",
+   "heading level skip",
+   "planted canonical to another URL",
+   "planted noindex on the money page",
+   "clean guide: one H1, self canonical, indexable",
+   "title fix dry run: one row, new value, nothing written"
+  ],
+  "wp-sitemap-robots": [
+   "sitemap generator = rankmath",
+   "no block-all robots.txt finding",
+   "robots editor writable = True",
+   "robots editor dry run shows the diff, nothing written"
+  ]
+ },
+ "rm-elementor-hello-shop": {
+  "all skills": [
+   "no stored value or physical file changed by any read or dry run"
+  ],
+  "wp-ai-crawlers": [
+   "planted GPTBot block found",
+   "Googlebot, Bingbot, OAI-SearchBot allowed",
+   "robots editor writable = True",
+   "search policy draft keeps Sitemap lines and blocks training bots only"
+  ],
+  "wp-content-refresh": [
+   "stale year 2023 found",
+   "blocks post has a writable edit path",
+   "dated sentences located in stored content",
+   "dated sentence edit dry run: one row, nothing written",
+   "Elementor page read as writable with widget paths"
+  ],
+  "wp-detect": [
+   "SEO suite adapter = rankmath",
+   "theme adapter = hello-elementor",
+   "Elementor named as active builder",
+   "WooCommerce active = True",
+   "Product schema owner = rankmath",
+   "expected conflicts reported ['theme-seo-output']",
+   "no two-suite or unknown-suite conflict",
+   "SEO and content writes allowed on a single-suite stack"
+  ],
+  "wp-ecommerce-seo": [
+   "product with no description (probe-no-desc)",
+   "boilerplate descriptions (boiler a/b)",
+   "gallery image without alt (probe-simple)",
+   "thin category probe-thin",
+   "cart, checkout, and account in the sitemap",
+   "out-of-stock product flagged for a decision",
+   "planted duplicate Product (microdata) on probe-simple",
+   "no availability mismatch, private product not listed",
+   "Elementor-built product description owner = elementor",
+   "product meta and category description dry run, caps products 2/10, nothing written",
+   "price write refused",
+   "11 products and categories over the cap of 10 refused"
+  ],
+  "wp-geo-audit": [
+   "score over measured categories; brand and platform not measured",
+   "no About page flagged",
+   "with a panel file all categories measured"
+  ],
+  "wp-geo-citability": [
+   "strong post scores 20+ above the weak post",
+   "weak post flagged citability-low",
+   "product short description maps to woo_catalog; specs read-only",
+   "Elementor passages map to widget paths"
+  ],
+  "wp-geo-measurement": [
+   "panel scores brand 46.0 and platform 55.6",
+   "unmeasured engines are not scored as zero"
+  ],
+  "wp-internal-links": [
+   "orphan cf-orphan-widget-care",
+   "broken link /cf-does-not-exist/",
+   "redirecting ?p= link",
+   "generic anchor text",
+   "pages the hub links to are not orphans",
+   "add_link dry run on the tips post, nothing written"
+  ],
+  "wp-keyword-research": [
+   "cannibalization from Search Console",
+   "striking-distance queries",
+   "clusters mapped to existing URLs"
+  ],
+  "wp-llmstxt": [
+   "missing llms.txt reported",
+   "draft has an H1 and no cart, checkout, or account links",
+   "draft lists products but not the noindexed probe-boiler-b",
+   "generator switch dry run off -> on, nothing written"
+  ],
+  "wp-meta-optimizer": [
+   "duplicate title cf-duplicate-a/b",
+   "low CTR page from the Search Console export",
+   "stored versus template sources counted",
+   "Hello's second meta description found (products have excerpts)",
+   "two-post description dry run: 2 rows, caps posts 2/25, nothing written",
+   "apply without a backup or staging statement refused"
+  ],
+  "wp-migration-check": [
+   "compare runs with active suite rankmath",
+   "leftover data from other suites counted"
+  ],
+  "wp-schema": [
+   "planted second Article block found",
+   "suite graph attributed to rankmath",
+   "clean post: no duplicate entity",
+   "clean product: exactly one Product",
+   "planted Product microdata on probe-simple"
+  ],
+  "wp-seo-audit": [
+   "duplicate titles (cf-duplicate-a/b)",
+   "several H1s (cf-two-h1)",
+   "images without alt",
+   "broken internal link",
+   "planted canonical to a 404 (cf-heading-skip)",
+   "planted GPTBot block",
+   "planted noindex on product probe-boiler-b",
+   "cart, checkout, or account indexation reported",
+   "no blog-public-off or home-noindex on a public site",
+   "the clean guide is not in the multiple-H1 list"
+  ],
+  "wp-seo-drift": [
+   "planted canonical change detected",
+   "planted noindex detected",
+   "no other serious drift between the two crawls"
+  ],
+  "wp-seo-page": [
+   "several H1s on cf-two-h1",
+   "extra H1 owner = content",
+   "heading level skip",
+   "planted canonical to another URL",
+   "planted noindex on the money page",
+   "clean guide: one H1, self canonical, indexable",
+   "product gallery image without alt",
+   "product schema owner reported",
+   "title fix dry run: one row, new value, nothing written"
+  ],
+  "wp-sitemap-robots": [
+   "sitemap generator = rankmath",
+   "no block-all robots.txt finding",
+   "cart/checkout/account handling reported",
+   "robots editor writable = True",
+   "robots editor dry run shows the diff, nothing written"
+  ]
+ },
+ "suite-aioseo": {
+  "suite": [
+   "SEO suite adapter = aioseo",
+   "stored title, description, canonical, robots read with their stores",
+   "rendered title, canonical, and meta robots present",
+   "rendered JSON-LD attributed to aioseo (or none printed)",
+   "sitemap owner = aioseo",
+   "title and description dry run through the suite's stores, nothing written",
+   "no stored value changed"
+  ]
+ },
+ "suite-seopress": {
+  "suite": [
+   "SEO suite adapter = seopress",
+   "stored title, description, canonical, robots read with their stores",
+   "rendered title, canonical, and meta robots present",
+   "rendered JSON-LD attributed to seopress (or none printed)",
+   "sitemap owner = seopress",
+   "title and description dry run through the suite's stores, nothing written",
+   "no stored value changed"
+  ]
+ },
+ "suite-siteseo": {
+  "suite": [
+   "SEO suite adapter = siteseo",
+   "stored title, description, canonical, robots read with their stores",
+   "rendered title, canonical, and meta robots present",
+   "rendered JSON-LD attributed to plain (or none printed)",
+   "sitemap owner = siteseo",
+   "title and description dry run through the suite's stores, nothing written",
+   "no stored value changed"
+  ]
+ },
+ "suite-slim-seo": {
+  "suite": [
+   "SEO suite adapter = slim-seo",
+   "stored title, description, canonical, robots read with their stores",
+   "rendered title, canonical, and meta robots present",
+   "rendered JSON-LD attributed to slim-seo (or none printed)",
+   "sitemap owner = slim-seo",
+   "title and description dry run through the suite's stores, nothing written",
+   "no stored value changed"
+  ]
+ },
+ "suite-surerank": {
+  "suite": [
+   "SEO suite adapter = surerank",
+   "stored title, description, canonical, robots read with their stores",
+   "rendered title, canonical, and meta robots present",
+   "rendered JSON-LD attributed to surerank (or none printed)",
+   "sitemap owner = surerank",
+   "title and description dry run through the suite's stores, nothing written",
+   "no stored value changed"
+  ]
+ },
+ "suite-tsf": {
+  "suite": [
+   "SEO suite adapter = seo-framework",
+   "stored title, description, canonical, robots read with their stores",
+   "rendered title, canonical, and meta robots present",
+   "rendered JSON-LD attributed to seo-framework (or none printed)",
+   "sitemap owner = seo-framework",
+   "title and description dry run through the suite's stores, nothing written",
+   "no stored value changed"
+  ]
+ },
+ "theme-blocksy": {
+  "theme": [
+   "theme adapter = blocksy",
+   "rendered microdata matches the adapter rule (emits microdata, switch named)",
+   "theme schema next to the suite graph reported as a conflict",
+   "breadcrumb rule present (source and setting)"
+  ]
+ },
+ "theme-generatepress": {
+  "theme": [
+   "theme adapter = generatepress",
+   "rendered microdata matches the adapter rule (emits microdata, switch named)",
+   "theme schema next to the suite graph reported as a conflict",
+   "breadcrumb rule present (source and setting)"
+  ]
+ },
+ "theme-kadence": {
+  "theme": [
+   "theme adapter = kadence",
+   "rendered microdata matches the adapter rule (emits microdata, switch named)",
+   "theme schema next to the suite graph reported as a conflict",
+   "breadcrumb rule present (source and setting)"
+  ]
+ },
+ "theme-neve": {
+  "theme": [
+   "theme adapter = neve",
+   "no rendered microdata and the adapter rule agrees",
+   "no theme-schema conflict",
+   "breadcrumb rule present (source and setting)"
+  ]
+ },
+ "theme-oceanwp": {
+  "theme": [
+   "theme adapter = oceanwp",
+   "rendered microdata matches the adapter rule (emits microdata, switch named)",
+   "theme schema next to the suite graph reported as a conflict",
+   "breadcrumb rule present (source and setting)"
+  ]
+ },
+ "yoast-astra-shop": {
+  "all skills": [
+   "no stored value or physical file changed by any read or dry run"
+  ],
+  "wp-ai-crawlers": [
+   "planted GPTBot block found",
+   "Googlebot, Bingbot, OAI-SearchBot allowed",
+   "robots editor writable = False",
+   "search policy draft keeps Sitemap lines and blocks training bots only"
+  ],
+  "wp-content-refresh": [
+   "stale year 2023 found",
+   "blocks post has a writable edit path",
+   "dated sentences located in stored content",
+   "dated sentence edit dry run: one row, nothing written"
+  ],
+  "wp-detect": [
+   "SEO suite adapter = yoast",
+   "theme adapter = astra",
+   "no active builder",
+   "WooCommerce active = True",
+   "Product schema owner = woocommerce",
+   "expected conflicts reported ['theme-schema-duplicate']",
+   "no two-suite or unknown-suite conflict",
+   "SEO and content writes allowed on a single-suite stack"
+  ],
+  "wp-ecommerce-seo": [
+   "product with no description (probe-no-desc)",
+   "boilerplate descriptions (boiler a/b)",
+   "gallery image without alt (probe-simple)",
+   "thin category probe-thin",
+   "cart, checkout, and account in the sitemap",
+   "out-of-stock product flagged for a decision",
+   "planted duplicate Product (microdata) on probe-simple",
+   "no availability mismatch, private product not listed",
+   "Elementor-built product description owner = elementor",
+   "product meta and category description dry run, caps products 2/10, nothing written",
+   "price write refused",
+   "11 products and categories over the cap of 10 refused"
+  ],
+  "wp-geo-audit": [
+   "score over measured categories; brand and platform not measured",
+   "no About page flagged",
+   "with a panel file all categories measured"
+  ],
+  "wp-geo-citability": [
+   "strong post scores 20+ above the weak post",
+   "weak post flagged citability-low",
+   "product short description maps to woo_catalog; specs read-only"
+  ],
+  "wp-geo-measurement": [
+   "panel scores brand 46.0 and platform 55.6",
+   "unmeasured engines are not scored as zero"
+  ],
+  "wp-internal-links": [
+   "orphan cf-orphan-widget-care",
+   "broken link /cf-does-not-exist/",
+   "redirecting ?p= link",
+   "generic anchor text",
+   "pages the hub links to are not orphans",
+   "add_link dry run on the tips post, nothing written"
+  ],
+  "wp-keyword-research": [
+   "cannibalization from Search Console",
+   "striking-distance queries",
+   "clusters mapped to existing URLs"
+  ],
+  "wp-llmstxt": [
+   "missing llms.txt reported",
+   "draft has an H1 and no cart, checkout, or account links",
+   "draft lists products but not the noindexed probe-boiler-b",
+   "generator switch dry run off -> on, nothing written"
+  ],
+  "wp-meta-optimizer": [
+   "duplicate title cf-duplicate-a/b",
+   "low CTR page from the Search Console export",
+   "stored versus template sources counted",
+   "no duplicate description outside Hello",
+   "two-post description dry run: 2 rows, caps posts 2/25, nothing written",
+   "apply without a backup or staging statement refused"
+  ],
+  "wp-migration-check": [
+   "compare runs with active suite yoast",
+   "leftover data from other suites counted"
+  ],
+  "wp-schema": [
+   "planted second Article block found",
+   "suite graph attributed to yoast",
+   "Astra microdata reported",
+   "clean product: exactly one Product",
+   "planted Product microdata on probe-simple"
+  ],
+  "wp-seo-audit": [
+   "duplicate titles (cf-duplicate-a/b)",
+   "several H1s (cf-two-h1)",
+   "images without alt",
+   "broken internal link",
+   "planted canonical to a 404 (cf-heading-skip)",
+   "planted GPTBot block",
+   "planted noindex on product probe-boiler-b",
+   "cart, checkout, or account indexation reported",
+   "no blog-public-off or home-noindex on a public site",
+   "the clean guide is not in the multiple-H1 list"
+  ],
+  "wp-seo-drift": [
+   "planted canonical change detected",
+   "planted noindex detected",
+   "no other serious drift between the two crawls"
+  ],
+  "wp-seo-page": [
+   "several H1s on cf-two-h1",
+   "extra H1 owner = content",
+   "heading level skip",
+   "planted canonical to another URL",
+   "planted noindex on the money page",
+   "clean guide: one H1, self canonical, indexable",
+   "product gallery image without alt",
+   "product schema owner reported",
+   "title fix dry run: one row, new value, nothing written"
+  ],
+  "wp-sitemap-robots": [
+   "sitemap generator = yoast",
+   "no block-all robots.txt finding",
+   "cart/checkout/account handling reported",
+   "robots editor writable = False",
+   "Yoast robots write refused (its editor writes a physical file)"
+  ]
+ },
+ "yoast-blocks-tt5": {
+  "all skills": [
+   "no stored value or physical file changed by any read or dry run"
+  ],
+  "wp-ai-crawlers": [
+   "planted GPTBot block found",
+   "Googlebot, Bingbot, OAI-SearchBot allowed",
+   "robots editor writable = False",
+   "search policy draft keeps Sitemap lines and blocks training bots only"
+  ],
+  "wp-content-refresh": [
+   "stale year 2023 found",
+   "blocks post has a writable edit path",
+   "dated sentences located in stored content",
+   "dated sentence edit dry run: one row, nothing written"
+  ],
+  "wp-detect": [
+   "SEO suite adapter = yoast",
+   "theme adapter = block-themes",
+   "no active builder",
+   "WooCommerce active = False",
+   "expected conflicts reported []",
+   "no two-suite or unknown-suite conflict",
+   "SEO and content writes allowed on a single-suite stack"
+  ],
+  "wp-geo-audit": [
+   "score over measured categories; brand and platform not measured",
+   "no About page flagged",
+   "with a panel file all categories measured"
+  ],
+  "wp-geo-citability": [
+   "strong post scores 20+ above the weak post",
+   "weak post flagged citability-low"
+  ],
+  "wp-geo-measurement": [
+   "panel scores brand 46.0 and platform 55.6",
+   "unmeasured engines are not scored as zero"
+  ],
+  "wp-internal-links": [
+   "orphan cf-orphan-widget-care",
+   "broken link /cf-does-not-exist/",
+   "redirecting ?p= link",
+   "generic anchor text",
+   "pages the hub links to are not orphans",
+   "add_link dry run on the tips post, nothing written"
+  ],
+  "wp-keyword-research": [
+   "cannibalization from Search Console",
+   "striking-distance queries",
+   "clusters mapped to existing URLs"
+  ],
+  "wp-llmstxt": [
+   "missing llms.txt reported",
+   "draft has an H1 and no cart, checkout, or account links",
+   "generator switch dry run off -> on, nothing written"
+  ],
+  "wp-meta-optimizer": [
+   "duplicate title cf-duplicate-a/b",
+   "low CTR page from the Search Console export",
+   "stored versus template sources counted",
+   "no duplicate description outside Hello",
+   "two-post description dry run: 2 rows, caps posts 2/25, nothing written",
+   "apply without a backup or staging statement refused"
+  ],
+  "wp-migration-check": [
+   "compare runs with active suite yoast",
+   "leftover data from other suites counted"
+  ],
+  "wp-schema": [
+   "planted second Article block found",
+   "suite graph attributed to yoast",
+   "clean post: no duplicate entity"
+  ],
+  "wp-seo-audit": [
+   "duplicate titles (cf-duplicate-a/b)",
+   "several H1s (cf-two-h1)",
+   "images without alt",
+   "broken internal link",
+   "planted canonical to a 404 (cf-heading-skip)",
+   "planted GPTBot block",
+   "no blog-public-off or home-noindex on a public site",
+   "the clean guide is not in the multiple-H1 list"
+  ],
+  "wp-seo-drift": [
+   "planted canonical change detected",
+   "planted noindex detected",
+   "no other serious drift between the two crawls"
+  ],
+  "wp-seo-page": [
+   "several H1s on cf-two-h1",
+   "extra H1 owner = content",
+   "heading level skip",
+   "planted canonical to another URL",
+   "planted noindex on the money page",
+   "clean guide: one H1, self canonical, indexable",
+   "title fix dry run: one row, new value, nothing written"
+  ],
+  "wp-sitemap-robots": [
+   "sitemap generator = yoast",
+   "no block-all robots.txt finding",
+   "robots editor writable = False",
+   "Yoast robots write refused (its editor writes a physical file)"
+  ]
+ },
+ "yoast-divi-content-tt5": {
+  "all skills": [
+   "no stored value or physical file changed by any read or dry run"
+  ],
+  "wp-ai-crawlers": [
+   "planted GPTBot block found",
+   "Googlebot, Bingbot, OAI-SearchBot allowed",
+   "robots editor writable = False",
+   "search policy draft keeps Sitemap lines and blocks training bots only"
+  ],
+  "wp-content-refresh": [
+   "stale year 2023 found",
+   "blocks post has a writable edit path",
+   "dated sentences located in stored content",
+   "dated sentence edit dry run: one row, nothing written",
+   "divi4 content read (headings) and marked dry-run only",
+   "divi4 apply refused, diff still shown"
+  ],
+  "wp-detect": [
+   "SEO suite adapter = yoast",
+   "theme adapter = block-themes",
+   "no active builder",
+   "stored divi4 content counted although the builder is not installed",
+   "WooCommerce active = False",
+   "expected conflicts reported []",
+   "no two-suite or unknown-suite conflict",
+   "SEO and content writes allowed on a single-suite stack"
+  ],
+  "wp-geo-audit": [
+   "score over measured categories; brand and platform not measured",
+   "no About page flagged",
+   "with a panel file all categories measured"
+  ],
+  "wp-geo-citability": [
+   "strong post scores 20+ above the weak post",
+   "weak post flagged citability-low"
+  ],
+  "wp-geo-measurement": [
+   "panel scores brand 46.0 and platform 55.6",
+   "unmeasured engines are not scored as zero"
+  ],
+  "wp-internal-links": [
+   "orphan cf-orphan-widget-care",
+   "broken link /cf-does-not-exist/",
+   "redirecting ?p= link",
+   "generic anchor text",
+   "pages the hub links to are not orphans",
+   "add_link dry run on the tips post, nothing written"
+  ],
+  "wp-keyword-research": [
+   "cannibalization from Search Console",
+   "striking-distance queries",
+   "clusters mapped to existing URLs"
+  ],
+  "wp-llmstxt": [
+   "missing llms.txt reported",
+   "draft has an H1 and no cart, checkout, or account links",
+   "generator switch dry run off -> on, nothing written"
+  ],
+  "wp-meta-optimizer": [
+   "duplicate title cf-duplicate-a/b",
+   "low CTR page from the Search Console export",
+   "stored versus template sources counted",
+   "no duplicate description outside Hello",
+   "two-post description dry run: 2 rows, caps posts 2/25, nothing written",
+   "apply without a backup or staging statement refused"
+  ],
+  "wp-migration-check": [
+   "compare runs with active suite yoast",
+   "leftover data from other suites counted"
+  ],
+  "wp-schema": [
+   "planted second Article block found",
+   "suite graph attributed to yoast",
+   "clean post: no duplicate entity"
+  ],
+  "wp-seo-audit": [
+   "duplicate titles (cf-duplicate-a/b)",
+   "several H1s (cf-two-h1)",
+   "images without alt",
+   "broken internal link",
+   "planted canonical to a 404 (cf-heading-skip)",
+   "planted GPTBot block",
+   "no blog-public-off or home-noindex on a public site",
+   "the clean guide is not in the multiple-H1 list"
+  ],
+  "wp-seo-drift": [
+   "planted canonical change detected",
+   "planted noindex detected",
+   "no other serious drift between the two crawls"
+  ],
+  "wp-seo-page": [
+   "several H1s on cf-two-h1",
+   "extra H1 owner = content",
+   "heading level skip",
+   "planted canonical to another URL",
+   "planted noindex on the money page",
+   "clean guide: one H1, self canonical, indexable",
+   "title fix dry run: one row, new value, nothing written"
+  ],
+  "wp-sitemap-robots": [
+   "sitemap generator = yoast",
+   "no block-all robots.txt finding",
+   "robots editor writable = False",
+   "Yoast robots write refused (its editor writes a physical file)"
+  ]
+ },
+ "yoast-elementor-hello": {
+  "all skills": [
+   "no stored value or physical file changed by any read or dry run"
+  ],
+  "wp-ai-crawlers": [
+   "planted GPTBot block found",
+   "Googlebot, Bingbot, OAI-SearchBot allowed",
+   "robots editor writable = False",
+   "search policy draft keeps Sitemap lines and blocks training bots only"
+  ],
+  "wp-content-refresh": [
+   "stale year 2023 found",
+   "blocks post has a writable edit path",
+   "dated sentences located in stored content",
+   "dated sentence edit dry run: one row, nothing written",
+   "Elementor page read as writable with widget paths"
+  ],
+  "wp-detect": [
+   "SEO suite adapter = yoast",
+   "theme adapter = hello-elementor",
+   "Elementor named as active builder",
+   "WooCommerce active = False",
+   "expected conflicts reported ['theme-seo-output']",
+   "no two-suite or unknown-suite conflict",
+   "SEO and content writes allowed on a single-suite stack"
+  ],
+  "wp-geo-audit": [
+   "score over measured categories; brand and platform not measured",
+   "no About page flagged",
+   "with a panel file all categories measured"
+  ],
+  "wp-geo-citability": [
+   "strong post scores 20+ above the weak post",
+   "weak post flagged citability-low",
+   "Elementor passages map to widget paths"
+  ],
+  "wp-geo-measurement": [
+   "panel scores brand 46.0 and platform 55.6",
+   "unmeasured engines are not scored as zero"
+  ],
+  "wp-internal-links": [
+   "orphan cf-orphan-widget-care",
+   "broken link /cf-does-not-exist/",
+   "redirecting ?p= link",
+   "generic anchor text",
+   "pages the hub links to are not orphans",
+   "add_link dry run on the tips post, nothing written"
+  ],
+  "wp-keyword-research": [
+   "cannibalization from Search Console",
+   "striking-distance queries",
+   "clusters mapped to existing URLs"
+  ],
+  "wp-llmstxt": [
+   "missing llms.txt reported",
+   "draft has an H1 and no cart, checkout, or account links",
+   "generator switch dry run off -> on, nothing written"
+  ],
+  "wp-meta-optimizer": [
+   "duplicate title cf-duplicate-a/b",
+   "low CTR page from the Search Console export",
+   "stored versus template sources counted",
+   "two-post description dry run: 2 rows, caps posts 2/25, nothing written",
+   "apply without a backup or staging statement refused"
+  ],
+  "wp-migration-check": [
+   "compare runs with active suite yoast",
+   "leftover data from other suites counted"
+  ],
+  "wp-schema": [
+   "planted second Article block found",
+   "suite graph attributed to yoast",
+   "clean post: no duplicate entity"
+  ],
+  "wp-seo-audit": [
+   "duplicate titles (cf-duplicate-a/b)",
+   "several H1s (cf-two-h1)",
+   "images without alt",
+   "broken internal link",
+   "planted canonical to a 404 (cf-heading-skip)",
+   "planted GPTBot block",
+   "no blog-public-off or home-noindex on a public site",
+   "the clean guide is not in the multiple-H1 list"
+  ],
+  "wp-seo-drift": [
+   "planted canonical change detected",
+   "planted noindex detected",
+   "no other serious drift between the two crawls"
+  ],
+  "wp-seo-page": [
+   "several H1s on cf-two-h1",
+   "extra H1 owner = content",
+   "heading level skip",
+   "planted canonical to another URL",
+   "planted noindex on the money page",
+   "clean guide: one H1, self canonical, indexable",
+   "title fix dry run: one row, new value, nothing written"
+  ],
+  "wp-sitemap-robots": [
+   "sitemap generator = yoast",
+   "no block-all robots.txt finding",
+   "robots editor writable = False",
+   "Yoast robots write refused (its editor writes a physical file)"
+  ]
+ }
+}

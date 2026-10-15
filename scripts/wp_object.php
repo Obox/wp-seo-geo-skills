@@ -194,6 +194,9 @@ switch ( $cmd ) {
 				if ( in_array( $p->ID, $skip, true ) ) {
 					continue;
 				}
+				if ( 'page' === $p->post_type && preg_match( '#wp:woocommerce/(cart|checkout|customer-account)|\[woocommerce_(cart|checkout|my_account)#', $p->post_content ) ) {
+					continue; // Cart, checkout, and account pages, including ones left behind after WooCommerce was turned off.
+				}
 				$items[] = array(
 					'id'       => $p->ID,
 					'url'      => get_permalink( $p ),

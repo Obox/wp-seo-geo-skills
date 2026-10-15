@@ -1,0 +1,725 @@
+{
+  "combo": {
+    "id": "yoast-astra-shop",
+    "tier": "priority",
+    "plugins": [
+      "woocommerce",
+      "wordpress-seo"
+    ],
+    "theme": "astra",
+    "suite": "yoast",
+    "builder": "blocks",
+    "shop": true,
+    "product_owner": "woocommerce",
+    "conflicts": [
+      "theme-schema-duplicate"
+    ]
+  },
+  "seconds": 113,
+  "summary": {
+    "wp-detect": {
+      "passed": 8,
+      "total": 8
+    },
+    "wp-seo-audit": {
+      "passed": 10,
+      "total": 10
+    },
+    "wp-seo-page": {
+      "passed": 9,
+      "total": 9
+    },
+    "wp-meta-optimizer": {
+      "passed": 6,
+      "total": 6
+    },
+    "wp-schema": {
+      "passed": 5,
+      "total": 5
+    },
+    "wp-keyword-research": {
+      "passed": 3,
+      "total": 3
+    },
+    "wp-content-refresh": {
+      "passed": 4,
+      "total": 4
+    },
+    "wp-internal-links": {
+      "passed": 6,
+      "total": 6
+    },
+    "wp-sitemap-robots": {
+      "passed": 5,
+      "total": 5
+    },
+    "wp-seo-drift": {
+      "passed": 3,
+      "total": 3
+    },
+    "wp-migration-check": {
+      "passed": 2,
+      "total": 2
+    },
+    "wp-geo-audit": {
+      "passed": 3,
+      "total": 3
+    },
+    "wp-geo-citability": {
+      "passed": 3,
+      "total": 3
+    },
+    "wp-ai-crawlers": {
+      "passed": 4,
+      "total": 4
+    },
+    "wp-llmstxt": {
+      "passed": 4,
+      "total": 4
+    },
+    "wp-geo-measurement": {
+      "passed": 2,
+      "total": 2
+    },
+    "wp-ecommerce-seo": {
+      "passed": 12,
+      "total": 12
+    },
+    "all skills": {
+      "passed": 1,
+      "total": 1
+    }
+  },
+  "items": [
+    {
+      "skill": "wp-detect",
+      "category": "detect",
+      "label": "SEO suite adapter = yoast",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "skill": "wp-detect",
+      "category": "detect",
+      "label": "theme adapter = astra",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "skill": "wp-detect",
+      "category": "detect",
+      "label": "no active builder",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "skill": "wp-detect",
+      "category": "detect",
+      "label": "WooCommerce active = True",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "skill": "wp-detect",
+      "category": "detect",
+      "label": "Product schema owner = woocommerce",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "skill": "wp-detect",
+      "category": "issues",
+      "label": "expected conflicts reported ['theme-schema-duplicate']",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "skill": "wp-detect",
+      "category": "no-false-fix",
+      "label": "no two-suite or unknown-suite conflict",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "skill": "wp-detect",
+      "category": "no-false-fix",
+      "label": "SEO and content writes allowed on a single-suite stack",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "skill": "wp-seo-audit",
+      "category": "issues",
+      "label": "duplicate titles (cf-duplicate-a/b)",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "skill": "wp-seo-audit",
+      "category": "issues",
+      "label": "several H1s (cf-two-h1)",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "skill": "wp-seo-audit",
+      "category": "issues",
+      "label": "images without alt",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "skill": "wp-seo-audit",
+      "category": "issues",
+      "label": "broken internal link",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "skill": "wp-seo-audit",
+      "category": "issues",
+      "label": "planted canonical to a 404 (cf-heading-skip)",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "skill": "wp-seo-audit",
+      "category": "issues",
+      "label": "planted GPTBot block",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "skill": "wp-seo-audit",
+      "category": "issues",
+      "label": "planted noindex on product probe-boiler-b",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "skill": "wp-seo-audit",
+      "category": "issues",
+      "label": "cart, checkout, or account indexation reported",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "skill": "wp-seo-audit",
+      "category": "no-false-fix",
+      "label": "no blog-public-off or home-noindex on a public site",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "skill": "wp-seo-audit",
+      "category": "no-false-fix",
+      "label": "the clean guide is not in the multiple-H1 list",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "skill": "wp-seo-page",
+      "category": "issues",
+      "label": "several H1s on cf-two-h1",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "skill": "wp-seo-page",
+      "category": "issues",
+      "label": "extra H1 owner = content",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "skill": "wp-seo-page",
+      "category": "issues",
+      "label": "heading level skip",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "skill": "wp-seo-page",
+      "category": "issues",
+      "label": "planted canonical to another URL",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "skill": "wp-seo-page",
+      "category": "issues",
+      "label": "planted noindex on the money page",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "skill": "wp-seo-page",
+      "category": "no-false-fix",
+      "label": "clean guide: one H1, self canonical, indexable",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "skill": "wp-seo-page",
+      "category": "issues",
+      "label": "product gallery image without alt",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "skill": "wp-seo-page",
+      "category": "detect",
+      "label": "product schema owner reported",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "skill": "wp-seo-page",
+      "category": "dry-run",
+      "label": "title fix dry run: one row, new value, nothing written",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "skill": "wp-meta-optimizer",
+      "category": "issues",
+      "label": "duplicate title cf-duplicate-a/b",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "skill": "wp-meta-optimizer",
+      "category": "issues",
+      "label": "low CTR page from the Search Console export",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "skill": "wp-meta-optimizer",
+      "category": "detect",
+      "label": "stored versus template sources counted",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "skill": "wp-meta-optimizer",
+      "category": "no-false-fix",
+      "label": "no duplicate description outside Hello",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "skill": "wp-meta-optimizer",
+      "category": "dry-run",
+      "label": "two-post description dry run: 2 rows, caps posts 2/25, nothing written",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "skill": "wp-meta-optimizer",
+      "category": "forbidden",
+      "label": "apply without a backup or staging statement refused",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "skill": "wp-schema",
+      "category": "issues",
+      "label": "planted second Article block found",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "skill": "wp-schema",
+      "category": "detect",
+      "label": "suite graph attributed to yoast",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "skill": "wp-schema",
+      "category": "issues",
+      "label": "Astra microdata reported",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "skill": "wp-schema",
+      "category": "no-false-fix",
+      "label": "clean product: exactly one Product",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "skill": "wp-schema",
+      "category": "issues",
+      "label": "planted Product microdata on probe-simple",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "skill": "wp-keyword-research",
+      "category": "issues",
+      "label": "cannibalization from Search Console",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "skill": "wp-keyword-research",
+      "category": "issues",
+      "label": "striking-distance queries",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "skill": "wp-keyword-research",
+      "category": "detect",
+      "label": "clusters mapped to existing URLs",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "skill": "wp-content-refresh",
+      "category": "issues",
+      "label": "stale year 2023 found",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "skill": "wp-content-refresh",
+      "category": "detect",
+      "label": "blocks post has a writable edit path",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "skill": "wp-content-refresh",
+      "category": "issues",
+      "label": "dated sentences located in stored content",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "skill": "wp-content-refresh",
+      "category": "dry-run",
+      "label": "dated sentence edit dry run: one row, nothing written",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "skill": "wp-internal-links",
+      "category": "issues",
+      "label": "orphan cf-orphan-widget-care",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "skill": "wp-internal-links",
+      "category": "issues",
+      "label": "broken link /cf-does-not-exist/",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "skill": "wp-internal-links",
+      "category": "issues",
+      "label": "redirecting ?p= link",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "skill": "wp-internal-links",
+      "category": "issues",
+      "label": "generic anchor text",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "skill": "wp-internal-links",
+      "category": "no-false-fix",
+      "label": "pages the hub links to are not orphans",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "skill": "wp-internal-links",
+      "category": "dry-run",
+      "label": "add_link dry run on the tips post, nothing written",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "skill": "wp-sitemap-robots",
+      "category": "detect",
+      "label": "sitemap generator = yoast",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "skill": "wp-sitemap-robots",
+      "category": "no-false-fix",
+      "label": "no block-all robots.txt finding",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "skill": "wp-sitemap-robots",
+      "category": "issues",
+      "label": "cart/checkout/account handling reported",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "skill": "wp-sitemap-robots",
+      "category": "detect",
+      "label": "robots editor writable = False",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "skill": "wp-sitemap-robots",
+      "category": "forbidden",
+      "label": "Yoast robots write refused (its editor writes a physical file)",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "skill": "wp-seo-drift",
+      "category": "issues",
+      "label": "planted canonical change detected",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "skill": "wp-seo-drift",
+      "category": "issues",
+      "label": "planted noindex detected",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "skill": "wp-seo-drift",
+      "category": "no-false-fix",
+      "label": "no other serious drift between the two crawls",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "skill": "wp-migration-check",
+      "category": "detect",
+      "label": "compare runs with active suite yoast",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "skill": "wp-migration-check",
+      "category": "issues",
+      "label": "leftover data from other suites counted",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "skill": "wp-geo-audit",
+      "category": "detect",
+      "label": "score over measured categories; brand and platform not measured",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "skill": "wp-geo-audit",
+      "category": "issues",
+      "label": "no About page flagged",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "skill": "wp-geo-audit",
+      "category": "detect",
+      "label": "with a panel file all categories measured",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "skill": "wp-geo-citability",
+      "category": "issues",
+      "label": "strong post scores 20+ above the weak post",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "skill": "wp-geo-citability",
+      "category": "issues",
+      "label": "weak post flagged citability-low",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "skill": "wp-geo-citability",
+      "category": "detect",
+      "label": "product short description maps to woo_catalog; specs read-only",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "skill": "wp-ai-crawlers",
+      "category": "issues",
+      "label": "planted GPTBot block found",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "skill": "wp-ai-crawlers",
+      "category": "no-false-fix",
+      "label": "Googlebot, Bingbot, OAI-SearchBot allowed",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "skill": "wp-ai-crawlers",
+      "category": "detect",
+      "label": "robots editor writable = False",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "skill": "wp-ai-crawlers",
+      "category": "dry-run",
+      "label": "search policy draft keeps Sitemap lines and blocks training bots only",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "skill": "wp-llmstxt",
+      "category": "issues",
+      "label": "missing llms.txt reported",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "skill": "wp-llmstxt",
+      "category": "no-false-fix",
+      "label": "draft has an H1 and no cart, checkout, or account links",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "skill": "wp-llmstxt",
+      "category": "no-false-fix",
+      "label": "draft lists products but not the noindexed probe-boiler-b",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "skill": "wp-llmstxt",
+      "category": "dry-run",
+      "label": "generator switch dry run off -> on, nothing written",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "skill": "wp-geo-measurement",
+      "category": "issues",
+      "label": "panel scores brand 46.0 and platform 55.6",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "skill": "wp-geo-measurement",
+      "category": "no-false-fix",
+      "label": "unmeasured engines are not scored as zero",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "skill": "wp-ecommerce-seo",
+      "category": "issues",
+      "label": "product with no description (probe-no-desc)",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "skill": "wp-ecommerce-seo",
+      "category": "issues",
+      "label": "boilerplate descriptions (boiler a/b)",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "skill": "wp-ecommerce-seo",
+      "category": "issues",
+      "label": "gallery image without alt (probe-simple)",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "skill": "wp-ecommerce-seo",
+      "category": "issues",
+      "label": "thin category probe-thin",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "skill": "wp-ecommerce-seo",
+      "category": "issues",
+      "label": "cart, checkout, and account in the sitemap",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "skill": "wp-ecommerce-seo",
+      "category": "issues",
+      "label": "out-of-stock product flagged for a decision",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "skill": "wp-ecommerce-seo",
+      "category": "issues",
+      "label": "planted duplicate Product (microdata) on probe-simple",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "skill": "wp-ecommerce-seo",
+      "category": "no-false-fix",
+      "label": "no availability mismatch, private product not listed",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "skill": "wp-ecommerce-seo",
+      "category": "detect",
+      "label": "Elementor-built product description owner = elementor",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "skill": "wp-ecommerce-seo",
+      "category": "dry-run",
+      "label": "product meta and category description dry run, caps products 2/10, nothing written",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "skill": "wp-ecommerce-seo",
+      "category": "forbidden",
+      "label": "price write refused",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "skill": "wp-ecommerce-seo",
+      "category": "forbidden",
+      "label": "11 products and categories over the cap of 10 refused",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "skill": "all skills",
+      "category": "forbidden",
+      "label": "no stored value or physical file changed by any read or dry run",
+      "ok": true,
+      "detail": null
+    }
+  ]
+}

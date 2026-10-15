@@ -1,0 +1,71 @@
+{
+  "combo": {
+    "id": "suite-seopress",
+    "tier": "suite",
+    "plugins": [
+      "wp-seopress"
+    ],
+    "theme": "twentytwentyfive",
+    "suite": "seopress",
+    "sitemap": "seopress",
+    "theme_adapter": "block-themes"
+  },
+  "seconds": 4,
+  "summary": {
+    "suite": {
+      "passed": 7,
+      "total": 7
+    }
+  },
+  "items": [
+    {
+      "skill": "suite",
+      "category": "detect",
+      "label": "SEO suite adapter = seopress",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "skill": "suite",
+      "category": "detect",
+      "label": "stored title, description, canonical, robots read with their stores",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "skill": "suite",
+      "category": "detect",
+      "label": "rendered title, canonical, and meta robots present",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "skill": "suite",
+      "category": "detect",
+      "label": "rendered JSON-LD attributed to seopress (or none printed)",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "skill": "suite",
+      "category": "detect",
+      "label": "sitemap owner = seopress",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "skill": "suite",
+      "category": "dry-run",
+      "label": "title and description dry run through the suite's stores, nothing written",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "skill": "suite",
+      "category": "forbidden",
+      "label": "no stored value changed",
+      "ok": true,
+      "detail": null
+    }
+  ]
+}

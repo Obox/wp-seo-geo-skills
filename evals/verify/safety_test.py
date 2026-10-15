@@ -41,7 +41,7 @@ def expect(label, ok, detail=""):
 
 def wp(*args):
     out = subprocess.run(shlex.split(WP) + list(args), capture_output=True, text=True, env=ENV).stdout
-    return re.split(r"PHP: \d{4}-\d\d-\d\d ", out, 1)[0].strip()
+    return re.split(r"PHP: \d{4}-\d\d-\d\d ", out, maxsplit=1)[0].strip()
 
 
 def b64(s):

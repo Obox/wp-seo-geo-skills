@@ -1,0 +1,23 @@
+rm-elementor-hello-shop     92/92  PASS  (131s)
+yoast-astra-shop            90/90  PASS  (113s)
+rm-blocks-tt5               68/68  PASS  (39s)
+yoast-blocks-tt5            68/68  PASS  (38s)
+yoast-elementor-hello       69/69  PASS  (49s)
+rm-elementor-astra          70/70  PASS  (58s)
+rm-bricks-content-tt5       71/71  PASS  (41s)
+yoast-divi-content-tt5      71/71  PASS  (40s)
+suite-aioseo                 7/7   PASS  (5s)
+suite-siteseo                7/7   PASS  (4s)
+suite-surerank               7/7   PASS  (5s)
+suite-seopress               7/7   PASS  (4s)
+suite-tsf                    7/7   PASS  (3s)
+suite-slim-seo               7/7   PASS  (4s)
+theme-generatepress          4/4   PASS  (1s)
+theme-kadence                4/4   PASS  (1s)
+theme-oceanwp                4/4   PASS  (1s)
+theme-blocksy                4/4   PASS  (1s)
+theme-neve                   4/4   PASS  (1s)
+probe restored after the run: yes
+baseline updated for 19 combo(s)
+regression gate: PASS
+RESULT: ALL PASS

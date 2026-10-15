@@ -1,0 +1,10 @@
+suite-aioseo                 7/7   PASS  (19s)
+suite-siteseo                7/7   PASS  (4s)
+suite-surerank               7/7   PASS  (5s)
+suite-seopress               7/7   PASS  (4s)
+suite-tsf                    6/7   FAIL  (3s)
+    suite: 6/7  rendered JSON-LD attributed to seo-framework (or none printed)
+suite-slim-seo               7/7   PASS  (4s)
+probe restored after the run: yes
+regression gate: PASS
+RESULT: FAIL (suite-tsf)

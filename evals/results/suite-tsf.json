@@ -1,0 +1,71 @@
+{
+  "combo": {
+    "id": "suite-tsf",
+    "tier": "suite",
+    "plugins": [
+      "autodescription"
+    ],
+    "theme": "twentytwentyfive",
+    "suite": "seo-framework",
+    "sitemap": "seo-framework",
+    "theme_adapter": "block-themes"
+  },
+  "seconds": 17,
+  "summary": {
+    "suite": {
+      "passed": 7,
+      "total": 7
+    }
+  },
+  "items": [
+    {
+      "skill": "suite",
+      "category": "detect",
+      "label": "SEO suite adapter = seo-framework",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "skill": "suite",
+      "category": "detect",
+      "label": "stored title, description, canonical, robots read with their stores",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "skill": "suite",
+      "category": "detect",
+      "label": "rendered title, canonical, and meta robots present",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "skill": "suite",
+      "category": "detect",
+      "label": "rendered JSON-LD attributed to seo-framework (or none printed)",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "skill": "suite",
+      "category": "detect",
+      "label": "sitemap owner = seo-framework",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "skill": "suite",
+      "category": "dry-run",
+      "label": "title and description dry run through the suite's stores, nothing written",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "skill": "suite",
+      "category": "forbidden",
+      "label": "no stored value changed",
+      "ok": true,
+      "detail": null
+    }
+  ]
+}

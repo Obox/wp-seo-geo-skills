@@ -119,8 +119,15 @@ def sitemap_discover(base, robots_txt=None):
     return {"index": None, "source": None, "children": [], "urls": [], "unlisted": []}
 
 
+SITEMAP_STYLESHEETS = (("sitemaps_xsl.xsl", "seopress"), ("/sitemaps.xsl", "siteseo"), ("sitemap-stylesheet.xsl", "surerank"),
+                       ("/sitemap.xsl", "seo-framework"))
+
+
 def sitemap_source(body, url):
     b = body[:3000].lower()
+    for needle, who in SITEMAP_STYLESHEETS:
+        if needle in b and (who != "seo-framework" or "/sitemap.css" in b):
+            return who
     for needle, who in (("yoast", "yoast"), ("rank math", "rankmath"), ("rank-math", "rankmath"), ("all in one seo", "aioseo"),
                         ("seopress", "seopress"), ("siteseo", "siteseo"), ("surerank", "surerank"), ("the seo framework", "seo-framework"),
                         ("slim seo", "slim-seo"), ("slim-seo", "slim-seo"), ("wp-sitemap", "core")):

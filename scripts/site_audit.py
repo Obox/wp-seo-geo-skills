@@ -141,6 +141,17 @@ def main():
             if c and wsg.norm(c) != wsg.norm(p["final_url"]):
                 F.append(wsg.finding("medium", "Sitemap URL canonicalizes elsewhere", p["url"], f"canonical {c}", "seo-suite", code="sitemap-noncanonical"))
 
+    money = []
+    for p in pages:
+        o = p.get("object") or {}
+        if p.get("status") != 200 or not noindexed(p) or re.search(r"/(cart|checkout|my-account|basket|account)(/|$)", p.get("final_url") or p["url"]):
+            continue
+        if o.get("type") in ("product", "product_cat") or o.get("shop") or o.get("front"):
+            money.append(p["final_url"])
+    if money:
+        F.append(wsg.finding("high", "Products, product categories, the shop page, or the front page are noindex", money[:25],
+                             f"{len(money)} URL(s). Confirm each is meant to stay out of search; a noindexed money page loses its rankings", "seo-suite", code="money-noindex"))
+
     # ---------------------------------------------------------------- page-level rollups
     ok = [p for p in pages if p.get("status") == 200 and "title" in p and not noindexed(p)]
     for p in pages:
@@ -158,6 +169,29 @@ def main():
     multi_canon = [p["final_url"] for p in ok if len(set(p.get("canonical") or [])) > 1]
     if multi_canon:
         F.append(wsg.finding("high", "More than one canonical printed", multi_canon[:25], owner="seo-suite", code="canonical-multiple"))
+    crawled = {wsg.norm(p["url"]): p for p in pages}
+    crawled.update({wsg.norm(p.get("final_url") or p["url"]): p for p in pages})
+    broken, elsewhere, probed = [], [], 0
+    for p in ok:
+        c = (p.get("canonical") or [None])[0]
+        if not c or wsg.norm(urllib.parse.urljoin(p["final_url"], c)) == wsg.norm(p["final_url"]):
+            continue
+        c = urllib.parse.urljoin(p["final_url"], c)
+        t = crawled.get(wsg.norm(c))
+        if t is None and probed < 15:
+            probed += 1
+            r = fetch(c, follow=False)
+            t = {"status": r["status"], "redirects": r["status"] in (301, 302, 307, 308), "robots": analyze(r["body"]).get("robots") if r["status"] == 200 else []}
+        if t is not None and (t.get("status") != 200 or t.get("redirects") or noindexed(t)):
+            why = f"HTTP {t.get('status')}" if t.get("status") != 200 else "redirects" if t.get("redirects") else "noindex"
+            broken.append(f"{p['final_url']} -> {c} ({why})")
+        else:
+            elsewhere.append(f"{p['final_url']} -> {c}")
+    if broken:
+        F.append(wsg.finding("high", "Canonical points to a URL that errors, redirects, or is noindex", broken[:25], f"{len(broken)} page(s); the page drops out of the index and the target cannot take its place",
+                             "seo-suite", "Set the canonical to the page itself, or to a live indexable URL, in the SEO suite field", "canonical-broken"))
+    if elsewhere:
+        F.append(wsg.finding("review", "Canonical points to another URL", elsewhere[:25], f"{len(elsewhere)} page(s). Fine for deliberate duplicates; otherwise this page will not rank itself", "seo-suite", code="canonical-elsewhere"))
     thin = [f"{p['final_url']} ({p.get('word_count')} words)" for p in ok if (p.get("object") or {}).get("type") in ("post", None) and (p.get("word_count") or 0) < 200 and "/category/" not in p["url"] and wsg.norm(p["url"]) != wsg.norm(home)]
     if thin:
         F.append(wsg.finding("review", "Thin indexable pages (under 200 words of readable text)", thin[:25], f"{len(thin)} page(s). Archives and utility pages are excluded", "content", code="thin-pages"))

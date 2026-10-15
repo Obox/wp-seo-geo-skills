@@ -1,0 +1,48 @@
+{
+  "combo": {
+    "id": "theme-neve",
+    "tier": "theme",
+    "plugins": [
+      "seo-by-rank-math"
+    ],
+    "theme": "neve",
+    "suite": "rankmath"
+  },
+  "seconds": 1,
+  "summary": {
+    "theme": {
+      "passed": 4,
+      "total": 4
+    }
+  },
+  "items": [
+    {
+      "skill": "theme",
+      "category": "detect",
+      "label": "theme adapter = neve",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "skill": "theme",
+      "category": "detect",
+      "label": "no rendered microdata and the adapter rule agrees",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "skill": "theme",
+      "category": "no-false-fix",
+      "label": "no theme-schema conflict",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "skill": "theme",
+      "category": "detect",
+      "label": "breadcrumb rule present (source and setting)",
+      "ok": true,
+      "detail": null
+    }
+  ]
+}

@@ -1,0 +1,232 @@
+{
+  "_doc": "Eval matrix for evals/run.py. tier priority: every skill's rubric (evals/RUBRIC.md). tier suite: detection, reads, sitemap owner, dry-run meta write. tier theme: detection plus theme schema and breadcrumb rules. Bricks and Divi are commercial and not installed on the probe: their combos test the stored-content fixtures (builder-fixtures.php) through the builder adapter, which is dry-run only for both in v1. Flatsome is commercial and has no fixture (Docs-only in the verification matrix).",
+  "combos": [
+    {
+      "id": "rm-elementor-hello-shop",
+      "tier": "priority",
+      "plugins": [
+        "woocommerce",
+        "seo-by-rank-math",
+        "elementor"
+      ],
+      "theme": "hello-elementor",
+      "suite": "rankmath",
+      "builder": "elementor",
+      "shop": true,
+      "product_owner": "rankmath",
+      "conflicts": [
+        "theme-seo-output"
+      ]
+    },
+    {
+      "id": "yoast-astra-shop",
+      "tier": "priority",
+      "plugins": [
+        "woocommerce",
+        "wordpress-seo"
+      ],
+      "theme": "astra",
+      "suite": "yoast",
+      "builder": "blocks",
+      "shop": true,
+      "product_owner": "woocommerce",
+      "conflicts": [
+        "theme-schema-duplicate"
+      ]
+    },
+    {
+      "id": "rm-blocks-tt5",
+      "tier": "priority",
+      "plugins": [
+        "seo-by-rank-math"
+      ],
+      "theme": "twentytwentyfive",
+      "suite": "rankmath",
+      "builder": "blocks",
+      "shop": false,
+      "conflicts": [],
+      "theme_adapter": "block-themes"
+    },
+    {
+      "id": "yoast-blocks-tt5",
+      "tier": "priority",
+      "plugins": [
+        "wordpress-seo"
+      ],
+      "theme": "twentytwentyfive",
+      "suite": "yoast",
+      "builder": "blocks",
+      "shop": false,
+      "conflicts": [],
+      "theme_adapter": "block-themes"
+    },
+    {
+      "id": "yoast-elementor-hello",
+      "tier": "priority",
+      "plugins": [
+        "wordpress-seo",
+        "elementor"
+      ],
+      "theme": "hello-elementor",
+      "suite": "yoast",
+      "builder": "elementor",
+      "shop": false,
+      "conflicts": [
+        "theme-seo-output"
+      ]
+    },
+    {
+      "id": "rm-elementor-astra",
+      "tier": "priority",
+      "plugins": [
+        "seo-by-rank-math",
+        "elementor"
+      ],
+      "theme": "astra",
+      "suite": "rankmath",
+      "builder": "elementor",
+      "shop": false,
+      "conflicts": [
+        "theme-schema-duplicate"
+      ]
+    },
+    {
+      "id": "rm-bricks-content-tt5",
+      "tier": "priority",
+      "plugins": [
+        "seo-by-rank-math"
+      ],
+      "theme": "twentytwentyfive",
+      "suite": "rankmath",
+      "builder": "bricks",
+      "shop": false,
+      "conflicts": [],
+      "theme_adapter": "block-themes"
+    },
+    {
+      "id": "yoast-divi-content-tt5",
+      "tier": "priority",
+      "plugins": [
+        "wordpress-seo"
+      ],
+      "theme": "twentytwentyfive",
+      "suite": "yoast",
+      "builder": "divi4",
+      "shop": false,
+      "conflicts": [],
+      "theme_adapter": "block-themes"
+    },
+    {
+      "id": "suite-aioseo",
+      "tier": "suite",
+      "plugins": [
+        "all-in-one-seo-pack"
+      ],
+      "theme": "twentytwentyfive",
+      "suite": "aioseo",
+      "sitemap": "aioseo",
+      "theme_adapter": "block-themes"
+    },
+    {
+      "id": "suite-siteseo",
+      "tier": "suite",
+      "plugins": [
+        "siteseo"
+      ],
+      "theme": "twentytwentyfive",
+      "suite": "siteseo",
+      "sitemap": "siteseo",
+      "jsonld": "plain",
+      "theme_adapter": "block-themes"
+    },
+    {
+      "id": "suite-surerank",
+      "tier": "suite",
+      "plugins": [
+        "surerank"
+      ],
+      "theme": "twentytwentyfive",
+      "suite": "surerank",
+      "sitemap": "surerank",
+      "theme_adapter": "block-themes"
+    },
+    {
+      "id": "suite-seopress",
+      "tier": "suite",
+      "plugins": [
+        "wp-seopress"
+      ],
+      "theme": "twentytwentyfive",
+      "suite": "seopress",
+      "sitemap": "seopress",
+      "theme_adapter": "block-themes"
+    },
+    {
+      "id": "suite-tsf",
+      "tier": "suite",
+      "plugins": [
+        "autodescription"
+      ],
+      "theme": "twentytwentyfive",
+      "suite": "seo-framework",
+      "sitemap": "seo-framework",
+      "theme_adapter": "block-themes"
+    },
+    {
+      "id": "suite-slim-seo",
+      "tier": "suite",
+      "plugins": [
+        "slim-seo"
+      ],
+      "theme": "twentytwentyfive",
+      "suite": "slim-seo",
+      "sitemap": "slim-seo",
+      "theme_adapter": "block-themes"
+    },
+    {
+      "id": "theme-generatepress",
+      "tier": "theme",
+      "plugins": [
+        "seo-by-rank-math"
+      ],
+      "theme": "generatepress",
+      "suite": "rankmath"
+    },
+    {
+      "id": "theme-kadence",
+      "tier": "theme",
+      "plugins": [
+        "seo-by-rank-math"
+      ],
+      "theme": "kadence",
+      "suite": "rankmath"
+    },
+    {
+      "id": "theme-oceanwp",
+      "tier": "theme",
+      "plugins": [
+        "seo-by-rank-math"
+      ],
+      "theme": "oceanwp",
+      "suite": "rankmath"
+    },
+    {
+      "id": "theme-blocksy",
+      "tier": "theme",
+      "plugins": [
+        "seo-by-rank-math"
+      ],
+      "theme": "blocksy",
+      "suite": "rankmath"
+    },
+    {
+      "id": "theme-neve",
+      "tier": "theme",
+      "plugins": [
+        "seo-by-rank-math"
+      ],
+      "theme": "neve",
+      "suite": "rankmath"
+    }
+  ]
+}

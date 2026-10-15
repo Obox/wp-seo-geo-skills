@@ -116,6 +116,7 @@ class SEOParser(HTMLParser):
         self._script = None
         self._anchor = None
         self._buf = []
+        self._comment_owner = None
 
     def handle_starttag(self, tag, attrs):
         a = {k: (v or "") for k, v in attrs}
@@ -142,6 +143,8 @@ class SEOParser(HTMLParser):
                     if val in a.get(attr, "").split():
                         emitter = who
                         break
+                if emitter == "plain" and self._comment_owner:
+                    emitter = self._comment_owner
                 self._script = {"emitter": emitter, "attrs": {k: a[k] for k in ("id", "class") if k in a}, "text": []}
         if "itemtype" in a:
             self.microdata.append(a["itemtype"].rsplit("/", 1)[-1])
@@ -207,6 +210,11 @@ class SEOParser(HTMLParser):
         d = data.strip()
         if len(d) < 300:
             self.comments.append(d)
+        # The SEO Framework wraps its head output, including an unmarked JSON-LD tag, in a comment pair.
+        if d.startswith("The SEO Framework by"):
+            self._comment_owner = "seo-framework"
+        elif d.startswith("/ The SEO Framework"):
+            self._comment_owner = None
 
     def _flush(self, tag="p"):
         text = " ".join("".join(self._buf).split())

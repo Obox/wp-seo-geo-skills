@@ -1,0 +1,22 @@
+rm-elementor-hello-shop     92/92  PASS  (132s)
+yoast-astra-shop            90/90  PASS  (113s)
+rm-blocks-tt5               66/68  FAIL  (40s)
+    wp-detect: 6/7  theme adapter = twentytwentyfive
+    wp-llmstxt: 2/3  draft has an H1 and no cart, checkout, or account links
+yoast-blocks-tt5            66/68  FAIL  (38s)
+    wp-detect: 6/7  theme adapter = twentytwentyfive
+    wp-llmstxt: 2/3  draft has an H1 and no cart, checkout, or account links
+yoast-elementor-hello       68/70  FAIL  (49s)
+    wp-meta-optimizer: 5/6  Hello's second meta description found
+    wp-llmstxt: 2/3  draft has an H1 and no cart, checkout, or account links
+rm-elementor-astra          69/70  FAIL  (57s)
+    wp-llmstxt: 2/3  draft has an H1 and no cart, checkout, or account links
+rm-bricks-content-tt5       69/71  FAIL  (42s)
+    wp-detect: 7/8  theme adapter = twentytwentyfive
+    wp-llmstxt: 2/3  draft has an H1 and no cart, checkout, or account links
+yoast-divi-content-tt5      69/71  FAIL  (40s)
+    wp-detect: 7/8  theme adapter = twentytwentyfive
+    wp-llmstxt: 2/3  draft has an H1 and no cart, checkout, or account links
+probe restored after the run: yes
+regression gate: PASS
+RESULT: FAIL (rm-blocks-tt5, yoast-blocks-tt5, yoast-elementor-hello, rm-elementor-astra, rm-bricks-content-tt5, yoast-divi-content-tt5)

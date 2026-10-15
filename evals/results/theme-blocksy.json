@@ -1,0 +1,48 @@
+{
+  "combo": {
+    "id": "theme-blocksy",
+    "tier": "theme",
+    "plugins": [
+      "seo-by-rank-math"
+    ],
+    "theme": "blocksy",
+    "suite": "rankmath"
+  },
+  "seconds": 1,
+  "summary": {
+    "theme": {
+      "passed": 4,
+      "total": 4
+    }
+  },
+  "items": [
+    {
+      "skill": "theme",
+      "category": "detect",
+      "label": "theme adapter = blocksy",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "skill": "theme",
+      "category": "detect",
+      "label": "rendered microdata matches the adapter rule (emits microdata, switch named)",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "skill": "theme",
+      "category": "issues",
+      "label": "theme schema next to the suite graph reported as a conflict",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "skill": "theme",
+      "category": "detect",
+      "label": "breadcrumb rule present (source and setting)",
+      "ok": true,
+      "detail": null
+    }
+  ]
+}

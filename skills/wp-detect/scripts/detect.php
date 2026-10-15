@@ -114,6 +114,11 @@ function wsg_jsonld( $html ) {
 			continue;
 		}
 		$emitter = 'plain';
+		$before  = substr( $html, 0, strpos( $html, $s[0] ) );
+		$open    = strrpos( $before, '<!-- The SEO Framework by' );
+		if ( false !== $open && false === strpos( substr( $before, $open ), '<!-- / The SEO Framework' ) ) {
+			$emitter = 'seo-framework';
+		}
 		foreach ( $markers as $marker => $who ) {
 			list( $attr, $val ) = explode( ':', $marker, 2 );
 			if ( preg_match( '#\b' . $attr . '=["\'][^"\']*\b' . preg_quote( $val, '#' ) . '\b#i', $s[1] ) ) {
