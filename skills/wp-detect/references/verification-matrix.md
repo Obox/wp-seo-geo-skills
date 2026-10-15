@@ -99,6 +99,24 @@ Post types registered after the suite saved its settings can be missing from the
 
 **Unresolved:** AIOSEO 5.0.3 on a fresh install listed only `addl`, `category`, and `product_cat` sitemaps; post and product sitemaps were missing. Adapters must not claim AIOSEO's default sitemap contents.
 
+### URL-only signatures — Confirmed
+
+What a public fetch can see for each suite (single post and product page, 2026-10-15). Used by `scripts/detect_url.py`.
+
+| Suite | HTML comment / generator | JSON-LD script tag | REST / other |
+|---|---|---|---|
+| Yoast | `<!-- This site is optimized with the Yoast SEO plugin v28.7 ... -->` | `class="yoast-schema-graph"` | `yoast_head_json` field, `yoast/v1` namespace |
+| Rank Math | `<!-- Search Engine Optimization by Rank Math - https://rankmath.com/ -->` | `class="rank-math-schema"` | `rankmath/v1` namespace |
+| AIOSEO | `<!-- All in One SEO 5.0.3 - aioseo.com -->`, `<meta name="generator" content="All in One SEO (AIOSEO) 5.0.3">` | `class="aioseo-schema"` | `aioseo_head_json` field, `aioseo/v1` namespace |
+| SiteSEO | none | plain tag (Organization + ImageObject) | `/sitemaps.xml` with stylesheet `/sitemaps.xsl`; no REST namespace |
+| SureRank | `<!-- SureRank Meta Data -->`, body class `surerank-<version>` | `id="surerank-schema"` | `surerank/v1` namespace |
+| SEOPress | none | `id="website-schema"` on the home page only | `seopress/v1` namespace; `/sitemaps.xml` with stylesheet `/sitemaps_xsl.xsl` |
+| The SEO Framework | `<!-- The SEO Framework by Sybre Waaijer -->` | plain tag | none |
+| Slim SEO | none | `id="slim-seo-schema"` | `slim-seo` namespace; sitemap stylesheet under `/wp-content/plugins/slim-seo/` |
+| WooCommerce core | `<meta name="generator" content="WooCommerce 11.2.1">` | plain tag in the footer, `@context` `https://schema.org/` with `@graph` holding Product | `wc/store/v1` namespace |
+
+A plain (unmarked) JSON-LD block that contains `Product` is attributed to WooCommerce core unless the active suite's adapter says it emits Product in a plain tag. No free first-class suite does.
+
 ### Redirects
 
 | Suite | Module | Status |
@@ -126,9 +144,9 @@ Yoast `wpseo`, `wpseo_titles`, `wpseo_social`, `wpseo_llmstxt`. Rank Math `rank-
 
 | Suite | Quirk | Safe write path |
 |---|---|---|
-| Yoast (posts) | Direct `_yoast_wpseo_*` post meta writes showed on the frontend without an indexable rebuild. | `update_post_meta`, then re-read the frontend |
+| Yoast (posts) | With Yoast **active**, direct `_yoast_wpseo_*` post meta updates and deletes sync to `wp_yoast_indexable` immediately and show on the frontend. Meta changed while Yoast was **inactive** (another suite's migration, a deactivated test) leaves the indexable stale: a canonical deleted while Yoast was off was still served after reactivation. | `update_post_meta` with Yoast active, then re-read the frontend. After any change made with Yoast inactive, run `wp yoast index --reindex` (rebuilds all indexables) |
 | Yoast (terms) | Term SEO lives in option `wpseo_taxonomy_meta[taxonomy][term_id]` (`wpseo_title`, `wpseo_desc`, ...). The frontend reads `wp_yoast_indexable`; a direct option write **did not** show until the indexable was rebuilt. `WPSEO_Taxonomy_Meta::set_values()` alone also did not refresh it. | Write the option, then `wp_update_term( $id, $taxonomy )` to fire the indexable rebuild. Evidence: `results/term-writes.jsonl` plus the follow-up run recorded below |
-| AIOSEO | `_aioseo_*` postmeta is ignored. The row in `wp_aioseo_posts` does not exist until AIOSEO saves the post. | `\AIOSEO\Plugin\Common\Models\Post::getPost( $id )`, set fields, `->save()`. A direct table UPDATE works once the row exists |
+| AIOSEO | `_aioseo_*` postmeta is ignored. The row in `wp_aioseo_posts` does not exist until AIOSEO saves the post. Rows persist after AIOSEO is deactivated and come back into effect on reactivation. | `\AIOSEO\Plugin\Common\Models\Post::getPost( $id )`, set fields, `->save()`. A direct table UPDATE works once the row exists |
 | SureRank | Individual keys inside the grouped meta are ignored when written raw. | `\SureRank\Inc\API\Post::update_post_meta_common( $id, $data )` and `\SureRank\Inc\API\Term::update_term_meta_common( $id, $data )` |
 | Rank Math | No custom table on the meta read path. Sitemap file cache. | `update_post_meta`; clear `uploads/rank-math/rank_math_*.xml` before re-reading sitemaps |
 | TSF | Sitemap transient cache. | `update_post_meta`; delete transients before re-reading the sitemap |
@@ -266,6 +284,7 @@ REST: WooCommerce `wc/v3` requires auth (anonymous = 401). The Store API `wc/sto
 Evidence: `results/shop-*.json`.
 
 - WooCommerce core noindexes cart, checkout, my-account, and product search.
+- **WooCommerce "Coming soon" mode** (`woocommerce_coming_soon = yes`, with `woocommerce_store_pages_only = yes` limiting it to store pages) serves logged-out visitors and crawlers a placeholder: the product page kept its `<title>` but printed no Product JSON-LD. The option was found switched on in the probe site mid-session without being set by the probes; cause not identified (**Unresolved**). `wp-detect` reports it as a critical conflict on any non-local environment, and shop probes must check it before trusting a missing Product block.
 - **SEOPress free sets cart, checkout, and my-account to `index, follow`**, overriding WooCommerce. **SiteSEO** set product search to `index`.
 - Hidden (`exclude-from-catalog`, `exclude-from-search` in `product_visibility`) and out-of-stock (`outofstock`) products are indexable and in the sitemap under every suite except Slim SEO, which excludes hidden products.
 - Rank Math: `pt_product_sitemap=on`; `product_cat` sitemap off by default (`tax_product_cat_sitemap` unset).
