@@ -1,0 +1,70 @@
+fixtures: {'strong': 103, 'weak': 104, 'product': 105, 'elementor': 108}
+== measurement
+  [PASS] geo_panel: init writes 10 prompts  (10)
+  [PASS] geo_panel: import adds 7 rows, skips the unknown prompt
+  [PASS] geo_panel: mention 0.5, citation 0.571, share 0.4  ({'answers': 7, 'engines_checked': ['chatgpt', 'google-aio', 'perplexity'], 'dates': ['2026-10-15'], 'unbranded_mention_rate': 0.5, 'citation_rate': 0.571, 'share_of_citation': 0.4, 'citations_by_domain': {'probe.example': 4, 'rival.example': 4, 'other.example': 2}, 'average_citation_position': 1.0})
+  [PASS] geo_panel: brand 46.0, platform 55.6  ({'brand': 46.0, 'platform': 55.6})
+  [PASS] geo_panel: competitor gap found
+== A: Rank Math + Elementor + Hello
+  [PASS] citability: strong post scores 20+ above weak  (65.7 vs 30.0)
+  [PASS] citability: weak post flagged citability-low
+  [PASS] citability: product zones scored separately  (['comparison', 'description', 'faq', 'short_description', 'specs'])
+  [PASS] citability: short description edit path is woo_catalog  (woo_catalog.php set short)
+  [PASS] citability: specs are read-only
+  [PASS] citability: Elementor passages map to widget paths  (['/gfc0001/gft0001:editor', '/gfc0001/gft0002:editor'])
+  [PASS] citability: --text draft mode scores the same passages  (65.7 vs 65.7)
+  [PASS] ai_crawlers: editor writable = True  (rankmath)
+  [PASS] ai_crawlers: all AI search bots allowed at start
+  [PASS] ai_crawlers: search policy blocks GPTBot, keeps Sitemap
+  [PASS] rankmath robots dry run shows diff, not applied  (26)
+  [PASS] rankmath robots applied with rollback
+  [PASS] rankmath served robots.txt blocks GPTBot
+  [PASS] rankmath after write: GPTBot blocked, OAI-SearchBot and Googlebot allowed
+  [PASS] rankmath rollback restores the served robots.txt  (319 vs 319 bytes)
+  [PASS] llms.txt off at start  (404)
+  [PASS] llmstxt: missing reported as info
+  [PASS] llmstxt draft: H1, products, posts, no cart/checkout/account
+  [PASS] llmstxt draft: publish advice names the suite generator
+  [PASS] llms on applied  (virtual (rewrite ^llms\.txt$))
+  [PASS] llms.txt served after enabling  (200)
+  [PASS] rankmath llms: virtual, noindex header, preamble and noindex links flagged  (['llms-link-noindex', 'llms-preamble', 'llms-no-summary', 'llms-link-redirect', 'llms-noindex-header'])
+  [PASS] llms off: 404 again and no file left  (404)
+  [PASS] geo_audit: score over measured categories, brand/platform not measured  (score=52 weight=70)
+  [PASS] geo_audit: no About page flagged
+  [PASS] geo_audit --measurement: all 100 weight measured  (100)
+== B: Yoast + Elementor + Astra
+  [PASS] citability: strong post scores 20+ above weak  (65.7 vs 30.0)
+  [PASS] citability: weak post flagged citability-low
+  [PASS] citability: product zones scored separately  (['comparison', 'description', 'faq', 'short_description', 'specs'])
+  [PASS] citability: short description edit path is woo_catalog  (woo_catalog.php set short)
+  [PASS] citability: specs are read-only
+  [PASS] citability: Elementor passages map to widget paths  (['/gfc0001/gft0001:editor', '/gfc0001/gft0002:editor'])
+  [PASS] citability: --text draft mode scores the same passages  (65.7 vs 65.7)
+  [PASS] ai_crawlers: editor writable = False  (yoast)
+  [PASS] ai_crawlers: all AI search bots allowed at start
+  [PASS] ai_crawlers: search policy blocks GPTBot, keeps Sitemap
+  [PASS] yoast robots write refused with hand-over reason  (Yoast's file editor writes a physical robots.txt. Hand the lines to th)
+  [PASS] llms.txt off at start  (404)
+  [PASS] llmstxt: missing reported as info
+  [PASS] llmstxt draft: H1, products, posts, no cart/checkout/account
+  [PASS] llmstxt draft: publish advice names the suite generator
+  [PASS] llms on applied  (physical file written by Yoast at the home path when enabled (then weekly), removed when disabled)
+  [PASS] llms.txt served after enabling  (200)
+  [PASS] yoast llms: physical file written at the home path  ([{'path': '/Users/marcperel/Sites/wp-seo/evals/sites/probe/llms.txt', 'bytes': 1830, 'modified': '2026-10-15T16:28:39+00:00'}])
+  [PASS] yoast llms: format valid (H1, links)  (['llms-link-noindex', 'llms-no-summary', 'llms-bom'])
+  [PASS] llms off: 404 again and no file left  (404)
+  [PASS] geo_audit: score over measured categories, brand/platform not measured  (score=49 weight=70)
+  [PASS] geo_audit: no About page flagged
+  [PASS] geo_audit --measurement: all 100 weight measured  (100)
+== C: AIOSEO + Hello
+  [PASS] ai_crawlers: editor writable = True  (aioseo)
+  [PASS] ai_crawlers: all AI search bots allowed at start
+  [PASS] ai_crawlers: search policy blocks GPTBot, keeps Sitemap
+  [PASS] aioseo robots dry run shows diff, not applied  (24)
+  [PASS] aioseo robots applied with rollback
+  [PASS] aioseo served robots.txt blocks GPTBot
+  [PASS] aioseo after write: GPTBot blocked, OAI-SearchBot and Googlebot allowed
+  [PASS] aioseo rollback restores the served robots.txt  (366 vs 366 bytes)
+  [PASS] aioseo llms dry run warns about the physical file  (physical file written by AIOSEO (Action Scheduler) next to wp-content, removed when disabled)
+
+ALL PASS

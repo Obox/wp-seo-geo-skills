@@ -59,6 +59,18 @@ wp eval-file $S/seo_meta.php set post 42 noindex=default apply                  
 
 `seo_meta.php` picks the active suite's keys and write path (AIOSEO's model, SureRank's API, Yoast's term option) and refuses when no suite, an unknown suite, or two suites are active. Do not write suite meta with `wp post meta update`; several suites need their own save path to refresh caches and tables.
 
+## Suite robots.txt editor and llms.txt generator
+
+```bash
+wp eval-file $S/suite_settings.php get                                     # editor and generator state, physical robots.txt / llms.txt
+wp eval-file $S/suite_settings.php robots b64:$(base64 < proposed.txt)    # dry run: before, after, diff
+wp eval-file $S/suite_settings.php robots b64:... apply                    # write, prints the rollback command
+wp eval-file $S/suite_settings.php llms on                                 # dry run; add apply. Rollback: llms off apply
+wp eval-file $S/wp_object.php llms 50                                      # site identity and catalog-visible items for an llms.txt draft
+```
+
+One change set per run. Refuses robots writes when a physical `robots.txt` exists or the suite has no safe editor (Yoast, SEOPress free, SiteSEO, TSF).
+
 ## Content (builders)
 
 ```bash

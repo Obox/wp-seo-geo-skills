@@ -1,5 +1,5 @@
 == A: Rank Math + Elementor + Hello
-  shop_audit --wp: {'high': 1, 'medium': 8, 'low': 1, 'review': 6, 'info': 1} stats={'products_read': 8, 'published': 7, 'by_type': {'simple': 6, 'variable': 1}, 'out_of_stock': 1, 'hidden_or_search_only': 1, 'categories': 3, 'empty_categories': 1}
+  shop_audit --wp: {'high': 2, 'medium': 8, 'low': 1, 'review': 6, 'info': 1} stats={'products_read': 9, 'published': 8, 'by_type': {'simple': 7, 'variable': 1}, 'out_of_stock': 1, 'hidden_or_search_only': 1, 'categories': 3, 'empty_categories': 1}
   [PASS] wp-cli: no description (probe-no-desc)
   [PASS] wp-cli: duplicate long description (boiler a/b)
   [PASS] wp-cli: duplicate short description (boiler a/b)
@@ -14,7 +14,7 @@
   [PASS] wp-cli: private product not in the catalog sample
   [PASS] wp-cli: variation URL canonical ok
   [PASS] wp-cli: single Product owner (rankmath)  (['rankmath'])
-  [PASS] wp-cli: meta sources counted  ({'product title: template': 7, 'product description: template': 7, 'product_cat title: template': 3, 'product_cat description: template': 3})
+  [PASS] wp-cli: meta sources counted  ({'product title: template': 8, 'product description: template': 8, 'product_cat title: template': 3, 'product_cat description: template': 3})
   shop_audit URL-only: {'high': 1, 'medium': 6, 'low': 1, 'review': 3}
   [PASS] url-only: no description (probe-no-desc)
   [PASS] url-only: duplicate long description (boiler a/b)
@@ -28,7 +28,7 @@
   [PASS] url-only: private product not listed (Store API)
   [PASS] url-only: gaps listed in not_checked  (7)
 == B: Yoast + Astra
-  shop_audit --wp: {'high': 1, 'medium': 6, 'low': 1, 'review': 6, 'info': 1} stats={'products_read': 8, 'published': 7, 'by_type': {'simple': 6, 'variable': 1}, 'out_of_stock': 1, 'hidden_or_search_only': 1, 'categories': 3, 'empty_categories': 1}
+  shop_audit --wp: {'high': 2, 'medium': 6, 'low': 1, 'review': 6, 'info': 1} stats={'products_read': 9, 'published': 8, 'by_type': {'simple': 7, 'variable': 1}, 'out_of_stock': 1, 'hidden_or_search_only': 1, 'categories': 3, 'empty_categories': 1}
   [PASS] wp-cli: no description (probe-no-desc)
   [PASS] wp-cli: duplicate long description (boiler a/b)
   [PASS] wp-cli: duplicate short description (boiler a/b)
@@ -43,7 +43,7 @@
   [PASS] wp-cli: private product not in the catalog sample
   [PASS] wp-cli: variation URL canonical ok
   [PASS] wp-cli: single Product owner (woocommerce)  (['woocommerce'])
-  [PASS] wp-cli: meta sources counted  ({'product title: template': 7, 'product description: template': 7, 'product_cat title: template': 3, 'product_cat description: template': 3})
+  [PASS] wp-cli: meta sources counted  ({'product title: template': 8, 'product description: template': 8, 'product_cat title: template': 3, 'product_cat description: template': 3})
   shop_audit URL-only: {'high': 1, 'medium': 6, 'low': 1, 'review': 3}
   [PASS] url-only: no description (probe-no-desc)
   [PASS] url-only: duplicate long description (boiler a/b)

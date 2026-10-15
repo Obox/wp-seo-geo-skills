@@ -5,6 +5,7 @@
  *   wp eval-file wp_object.php resolve <url>[,<url>...]   # or resolve b64:<newline-separated urls>
  *   wp eval-file wp_object.php inventory [limit]          # published posts, pages, products, CPTs, and terms
  *   wp eval-file wp_object.php settings                   # core options that matter for SEO
+ *   wp eval-file wp_object.php llms [limit]               # site identity and catalog-visible items for an llms.txt draft
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -163,9 +164,84 @@ switch ( $cmd ) {
 		wwo_out( array( 'home' => home_url( '/' ), 'total_posts' => (int) $q->found_posts, 'truncated' => $q->found_posts > count( $q->posts ), 'rows' => $rows ) );
 		return;
 
+	case 'llms':
+		// Source data for an llms.txt draft: site identity plus published, catalog-visible items per public type and
+		// non-empty public terms. Indexability (noindex, sitemap exclusion) is filtered by the caller against the sitemap.
+		$limit   = isset( $a[1] ) && is_numeric( $a[1] ) ? (int) $a[1] : 50;
+		$summary = function ( $text ) {
+			$text = preg_replace( '#<h[1-6][^>]*>.*?</h[1-6]>#is', ' ', strip_shortcodes( (string) $text ) );
+			$text = trim( preg_replace( '/\s+/', ' ', wp_strip_all_tags( $text ) ) );
+			return wp_trim_words( $text, 30, '...' );
+		};
+		$skip    = array();
+		if ( function_exists( 'wc_get_page_id' ) ) {
+			foreach ( array( 'cart', 'checkout', 'myaccount' ) as $pg ) {
+				$skip[] = wc_get_page_id( $pg );
+			}
+		}
+		$hide_oos = 'yes' === get_option( 'woocommerce_hide_out_of_stock_items' );
+		$types    = array();
+		foreach ( wwo_public_types() as $type ) {
+			$obj  = get_post_type_object( $type );
+			$args = array( 'post_type' => $type, 'post_status' => 'publish', 'posts_per_page' => $limit, 'has_password' => false, 'no_found_rows' => false );
+			$args = 'page' === $type ? $args + array( 'orderby' => array( 'menu_order' => 'ASC', 'title' => 'ASC' ) ) : $args + array( 'orderby' => 'modified', 'order' => 'DESC' );
+			if ( 'product' === $type ) {
+				$args['tax_query'] = array( array( 'taxonomy' => 'product_visibility', 'field' => 'name', 'terms' => array_merge( array( 'exclude-from-catalog' ), $hide_oos ? array( 'outofstock' ) : array() ), 'operator' => 'NOT IN' ) );
+			}
+			$q     = new WP_Query( $args );
+			$items = array();
+			foreach ( $q->posts as $p ) {
+				if ( in_array( $p->ID, $skip, true ) ) {
+					continue;
+				}
+				$items[] = array(
+					'id'       => $p->ID,
+					'url'      => get_permalink( $p ),
+					'title'    => html_entity_decode( get_the_title( $p ), ENT_QUOTES ),
+					'summary'  => $summary( '' !== trim( $p->post_excerpt ) ? $p->post_excerpt : $p->post_content ),
+					'modified' => $p->post_modified_gmt,
+					'front'    => (int) get_option( 'page_on_front' ) === $p->ID,
+				);
+			}
+			if ( $items ) {
+				$types[] = array( 'type' => $type, 'label' => $obj->labels->name, 'total' => (int) $q->found_posts, 'items' => $items );
+			}
+		}
+		$taxes = array();
+		foreach ( array_diff( get_taxonomies( array( 'public' => true ) ), array( 'post_format', 'product_shipping_class' ) ) as $tax ) {
+			$terms = get_terms( array( 'taxonomy' => $tax, 'hide_empty' => true, 'number' => $limit, 'orderby' => 'count', 'order' => 'DESC' ) );
+			if ( is_wp_error( $terms ) || ! $terms ) {
+				continue;
+			}
+			$taxes[] = array(
+				'taxonomy' => $tax,
+				'label'    => get_taxonomy( $tax )->labels->name,
+				'items'    => array_map( function ( $t ) use ( $summary ) {
+					return array( 'id' => $t->term_id, 'url' => get_term_link( $t ), 'title' => html_entity_decode( $t->name, ENT_QUOTES ), 'summary' => $summary( $t->description ), 'count' => (int) $t->count );
+				}, $terms ),
+			);
+		}
+		wwo_out(
+			array(
+				'site'       => array( 'name' => html_entity_decode( get_bloginfo( 'name' ), ENT_QUOTES ), 'tagline' => html_entity_decode( get_bloginfo( 'description' ), ENT_QUOTES ), 'home' => home_url( '/' ), 'language' => get_bloginfo( 'language' ) ),
+				'shop'       => function_exists( 'wc_get_page_id' ) && wc_get_page_id( 'shop' ) > 0 ? get_permalink( wc_get_page_id( 'shop' ) ) : null,
+				'types'      => $types,
+				'taxonomies' => $taxes,
+			)
+		);
+		return;
+
 	case 'settings':
-		$robots_file = file_exists( ABSPATH . 'robots.txt' );
-		$llms_file   = file_exists( ABSPATH . 'llms.txt' );
+		if ( ! function_exists( 'get_home_path' ) ) {
+			require_once ABSPATH . 'wp-admin/includes/file.php';
+		}
+		$roots       = array_unique( array( trailingslashit( ABSPATH ), trailingslashit( get_home_path() ) ) );
+		$robots_file = (bool) array_filter( $roots, function ( $d ) {
+			return file_exists( $d . 'robots.txt' );
+		} );
+		$llms_file   = (bool) array_filter( array_merge( $roots, array( trailingslashit( dirname( WP_CONTENT_DIR ) ) ) ), function ( $d ) {
+			return file_exists( $d . 'llms.txt' );
+		} );
 		wwo_out(
 			array(
 				'home'                => home_url( '/' ),
@@ -198,4 +274,4 @@ switch ( $cmd ) {
 		return;
 }
 
-wwo_out( array( 'error' => 'usage: resolve <url,...|b64:> | inventory [limit] | settings' ), 1 );
+wwo_out( array( 'error' => 'usage: resolve <url,...|b64:> | inventory [limit] | settings | llms [limit]' ), 1 );

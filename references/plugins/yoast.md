@@ -69,7 +69,7 @@ Premium only (Docs-only). With free Yoast, the redirect owner is whatever standa
 
 ## llms.txt
 
-Yoast has an llms.txt feature with settings in option `wpseo_llmstxt` (Confirmed option exists). `wp-llmstxt` must check it before proposing a physical file.
+Options `wpseo[enable_llms_txt]` and `wpseo[llms_txt_selection_mode]` (plus `wpseo_llmstxt`). Yoast writes a **physical** `llms.txt` at the home path as soon as the option turns on (its `update_option_wpseo` watcher), refreshes it weekly by cron (`wpseo_llms_txt_population`), and removes it when the option turns off (Confirmed). Toggle with `suite_settings.php llms on|off` after the user accepts that Yoast will manage a file in the web root; check for a hand-made file first.
 
 ## Free versus paid
 

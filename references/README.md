@@ -67,6 +67,12 @@ Mirrored to `skills/wp-detect/scripts/`. PHP scripts run with `wp eval-file` (lo
 | `drift.py` | Baseline, check, and compare snapshots (`wp-seo-drift`) |
 | `shop_audit.py` | WooCommerce catalog content, product and category meta sources, Product schema sample, catalog indexation, facets, pagination, shop versus category (`wp-ecommerce-seo`) |
 | `migration_check.php` | Leftover data from every SEO suite compared with the active one (`wp-migration-check`) |
+| `suite_settings.php` | Read and change the active suite's robots.txt editor and llms.txt generator: one change set, dry run, read-back, rollback (`wp-ai-crawlers`, `wp-sitemap-robots`, `wp-llmstxt`) |
+| `ai_crawlers.py` | AI crawler access per bot: robots.txt group (RFC 9309), page directives, user-agent probe, Cloudflare managed robots, policy drafts (`wp-ai-crawlers`) |
+| `citability.py` | Passage citability scores on rendered, builder-aware content with edit paths; product zones scored separately; draft mode (`wp-geo-citability`) |
+| `llmstxt.py` | llms.txt check (format, serving, links, generator ownership) and a draft from WordPress data or the sitemap (`wp-llmstxt`) |
+| `geo_audit.py` | Weighted GEO readiness score over measured categories, orchestrating the GEO scripts (`wp-geo-audit`) |
+| `geo_panel.py` | Prompt panel, CSV import of observed answers, share of citation, trend, AI-referral classification (`wp-geo-measurement`) |
 | `sync_references.py` | Mirror `references/` and `scripts/` into `skills/wp-detect/` |
 
 Every factual claim about a plugin, builder, or theme links to its section in [`verification-matrix.md`](verification-matrix.md). A claim marked Docs-only there stays Docs-only in the adapter.

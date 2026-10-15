@@ -55,7 +55,11 @@ Tags: `#post_title`, `#separator_sa`, `#site_title`, `#tagline`, `#post_excerpt`
 
 ## robots.txt
 
-Rules in `aioseo_options` `tools.robots.rules` (virtual). Confirmed. AIOSEO can import a physical file; skills do not trigger that.
+Rules in `aioseo_options` `tools.robots.rules` (virtual). Confirmed. AIOSEO can import a physical file; skills do not trigger that. Each rule is a JSON string `{"userAgent":"GPTBot","directive":"disallow","fieldValue":"/"}`; `tools.robots.enable` turns them on, and AIOSEO merges them per user agent with the core output (Confirmed in code). `suite_settings.php robots` converts a proposed file into these rules (Allow and Disallow only).
+
+## llms.txt
+
+`aioseo_options` `sitemap.llms.enable` (default false) and `sitemap.llms.advancedSettings` (title `#site_title`, description `#tagline`, `linksPerPostTax` 1000, post types, taxonomies). AIOSEO writes a **physical** `llms.txt` next to `wp-content` through Action Scheduler (daily) and deletes it when disabled (Confirmed in code). Toggle with `suite_settings.php llms on|off` after the user accepts that AIOSEO will manage a file in the web root.
 
 ## Redirects
 

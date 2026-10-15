@@ -1,0 +1,9 @@
+prompt_id,engine,date,mentioned,cited_domains,answer_excerpt
+widget-cleaning-best,chatgpt,2026-10-15,yes,probe.example;rival.example,Test fixture row
+widget-cleaning-best,perplexity,2026-10-15,no,rival.example;other.example,Test fixture row
+widget-cleaning-how,chatgpt,2026-10-15,no,rival.example,Test fixture row
+widget-cleaning-how,perplexity,2026-10-15,yes,www.probe.example,Test fixture row
+widget-bearings-what,google-aio,2026-10-15,no,other.example,Test fixture row
+widget-bearings-vs,google-aio,2026-10-15,yes,blog.probe.example;rival.example,Test fixture row
+brand-review,chatgpt,2026-10-15,yes,probe.example,Test fixture row
+not-a-prompt,chatgpt,2026-10-15,yes,probe.example,Should be skipped

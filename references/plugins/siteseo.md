@@ -55,6 +55,10 @@ Option `siteseo_titles_option_name`. Confirmed keys: `titles_sep`, `titles_singl
 
 Virtual, and SiteSEO prints **no `Sitemap:` line** (Confirmed). Recommend adding one through SiteSEO's robots.txt setting if the user wants it. Editor storage is Docs-only; hand the user the lines instead of writing the option.
 
+## llms.txt
+
+Mentioned in the dashboard only (Pro / Docs-only). No generator to toggle: draft with `llmstxt.py --generate` and hand it over.
+
 ## Redirects
 
 Per-post redirect meta `_siteseo_redirections_*` (free, Confirmed keys). A redirect manager and 404 log are Pro (Docs-only).

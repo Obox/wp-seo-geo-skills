@@ -1,8 +1,8 @@
 == A: Rank Math + Elementor + Hello
   stack: seo=rankmath theme=hello-elementor product_schema_owner=rankmath
   [PASS] wp-detect: suite adapter  (rankmath)
-  crawl: 36 pages, sitemap source rankmath
-  site_audit: {'high': 3, 'medium': 8, 'low': 2, 'review': 3, 'info': 2}
+  crawl: 41 pages, sitemap source rankmath
+  site_audit: {'high': 4, 'medium': 8, 'low': 2, 'review': 3, 'info': 2}
   [PASS] wp-seo-audit: duplicate titles
   [PASS] wp-seo-audit: broken internal link
   [PASS] wp-seo-audit: multiple H1
@@ -10,7 +10,7 @@
   [PASS] wp-seo-audit: no blog-public-off on a public site
   [PASS] wp-meta-optimizer: duplicate title cf-duplicate-a/b
   [PASS] wp-meta-optimizer: low CTR page flagged
-  [PASS] wp-meta-optimizer: stored-vs-template counted  ({'title:None': 1, 'description:None': 1, 'title:template': 32, 'description:template': 23, 'description:none': 9})
+  [PASS] wp-meta-optimizer: stored-vs-template counted  ({'title:None': 1, 'description:None': 1, 'title:template': 37, 'description:template': 27, 'description:none': 10})
   [PASS] wp-meta-optimizer: Hello duplicate description found
   [PASS] wp-seo-page: several H1s  (3 H1s. Usually the theme prints the title as H1 and the content adds another)
   [PASS] wp-seo-page: H1 owner names content
@@ -33,15 +33,15 @@
   [PASS] wp-internal-links: generic anchor
   [PASS] wp-sitemap-robots: sitemap generator is the suite  (rankmath)
   [PASS] wp-sitemap-robots: no block-all
-  [PASS] wp-sitemap-robots: cart/checkout handling reported  (['sitemap-tax-missing', 'shop-indexation', 'shop-indexation', 'shop-indexation', 'shop-indexation', 'shop-indexation'])
+  [PASS] wp-sitemap-robots: cart/checkout handling reported  (['shop-indexation', 'sitemap-tax-missing', 'shop-indexation', 'shop-indexation', 'shop-indexation', 'shop-indexation'])
   [PASS] wp-seo-drift: no serious drift between two unchanged runs
   [PASS] wp-migration-check: compare runs with one active suite  ({'objects': 3, 'carried': 0, 'missing': 0, 'differs': 0, 'robots_lost': 0, 'untranslated_variables': 0})
 
 == B: Yoast + Astra
   stack: seo=yoast theme=astra product_schema_owner=woocommerce
   [PASS] wp-detect: suite adapter  (yoast)
-  crawl: 37 pages, sitemap source yoast
-  site_audit: {'high': 3, 'medium': 8, 'low': 3, 'review': 3, 'info': 2}
+  crawl: 42 pages, sitemap source yoast
+  site_audit: {'high': 4, 'medium': 8, 'low': 3, 'review': 3, 'info': 2}
   [PASS] wp-seo-audit: duplicate titles
   [PASS] wp-seo-audit: broken internal link
   [PASS] wp-seo-audit: multiple H1
@@ -49,7 +49,7 @@
   [PASS] wp-seo-audit: no blog-public-off on a public site
   [PASS] wp-meta-optimizer: duplicate title cf-duplicate-a/b
   [PASS] wp-meta-optimizer: low CTR page flagged
-  [PASS] wp-meta-optimizer: stored-vs-template counted  ({'title:None': 2, 'description:None': 2, 'title:template': 32, 'description:none': 32})
+  [PASS] wp-meta-optimizer: stored-vs-template counted  ({'title:None': 2, 'description:None': 2, 'title:template': 37, 'description:none': 37})
   [PASS] wp-meta-optimizer: no duplicate description without Hello
   [PASS] wp-seo-page: several H1s  (3 H1s. Usually the theme prints the title as H1 and the content adds another)
   [PASS] wp-seo-page: H1 owner names content
@@ -72,7 +72,7 @@
   [PASS] wp-internal-links: generic anchor
   [PASS] wp-sitemap-robots: sitemap generator is the suite  (yoast)
   [PASS] wp-sitemap-robots: no block-all
-  [PASS] wp-sitemap-robots: cart/checkout handling reported  (['shop-indexation', 'shop-indexation', 'shop-indexation', 'shop-indexation', 'shop-indexation'])
+  [PASS] wp-sitemap-robots: cart/checkout handling reported  (['shop-indexation', 'shop-indexation', 'shop-indexation', 'shop-indexation', 'shop-indexation', 'shop-indexation'])
   [PASS] wp-seo-drift: no serious drift between two unchanged runs
   [PASS] wp-migration-check: compare runs with one active suite  ({'objects': 3, 'carried': 0, 'missing': 0, 'differs': 0, 'robots_lost': 0, 'untranslated_variables': 0})
 

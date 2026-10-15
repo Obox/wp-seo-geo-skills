@@ -61,11 +61,17 @@ One change set per approval (`shared/safety.md`):
 
 1. Preflight with backup or staging confirmation.
 2. Dry run: the full current `robots.txt` as served, the full proposed text, and a diff.
-3. Apply through the owner named in the adapter:
-   - Rank Math: **General Settings → Edit robots.txt** (`rank-math-options-general[robots_txt_content]`, Confirmed).
-   - Slim SEO: its robots.txt editor (`slim_seo[robots_txt_editable]`, `[robots_txt_content]`, Confirmed).
-   - SureRank: its robots.txt setting or REST `surerank/v1/robots-txt` (Confirmed).
-   - AIOSEO: **Tools → Robots.txt Editor** (rules in `aioseo_options`; use the UI, the option is JSON).
+3. Apply through the owner named in the adapter. For Rank Math, Slim SEO, SureRank, and AIOSEO, `suite_settings.php` does steps 2-5 in one guarded call:
+
+   ```bash
+   wp eval-file $S/suite_settings.php robots b64:<base64 of the full proposed robots.txt>          # dry run: before, after, diff
+   wp eval-file $S/suite_settings.php robots b64:<...> apply                                       # write; prints the rollback command
+   ```
+
+   - Rank Math: `rank-math-options-general[robots_txt_content]` (Confirmed). The editor text replaces the whole virtual file.
+   - Slim SEO: `slim_seo[robots_txt_editable]`, `[robots_txt_content]` (Confirmed).
+   - SureRank: `surerank_robots_txt_content` (Confirmed).
+   - AIOSEO: Allow and Disallow rules per user agent in `aioseo_options` `tools.robots` (Confirmed); AIOSEO merges them with the core output, and Sitemap lines come from AIOSEO itself.
    - Yoast: its file editor creates a **physical** file. Hand the user the lines and say so; do not create it.
    - TSF, SiteSEO, free SEOPress: no editor. Hand over the lines for a `robots_txt` filter in a child theme or must-use plugin the user creates.
    - Physical file present: the user edits the file. The pack never writes files in the web root.

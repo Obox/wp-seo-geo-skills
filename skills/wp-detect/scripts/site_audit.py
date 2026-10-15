@@ -16,9 +16,10 @@ from collections import Counter
 from pathlib import Path
 
 import wsg
+from ai_crawlers import BOTS
 from fetch import analyze, fetch
 
-AI_BOTS = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "PerplexityBot", "Google-Extended", "CCBot", "Applebot-Extended", "Bytespider", "meta-externalagent"]
+AI_BOTS = [b["token"] for b in BOTS if b["purpose"] != "engine"]
 
 
 def robots_groups(body):

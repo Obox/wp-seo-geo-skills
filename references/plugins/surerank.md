@@ -52,7 +52,11 @@ Option `surerank_settings` (constant `SURERANK_SETTINGS`). **Absent until the se
 
 ## robots.txt
 
-Setting `robots_txt_content`, REST `surerank/v1/robots-txt` (virtual). Confirmed.
+Setting `robots_txt_content`, REST `surerank/v1/robots-txt` (virtual). Confirmed. Option `surerank_robots_txt_content` (Confirmed in code). Write with `suite_settings.php robots b64:<full text>`.
+
+## llms.txt
+
+No llms.txt generator. Draft with `llmstxt.py --generate` and hand it over.
 
 ## Redirects
 

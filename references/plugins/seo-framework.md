@@ -57,6 +57,10 @@ A "missing title" on TSF usually means "auto-generated title the user does not l
 
 No editor. TSF adds its lines through WordPress's `robots_txt` filter. Changes need a filter in a site plugin or child theme, or a physical file the user creates. Skills hand over the lines; they do not create the file.
 
+## llms.txt
+
+No llms.txt generator. Draft with `llmstxt.py --generate` and hand it over.
+
 ## Redirects
 
 Per-post `redirect` meta (free, Confirmed). No redirect manager.

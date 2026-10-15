@@ -57,6 +57,10 @@ Variables: `%%post_title%%`, `%%sep%%`, `%%sitetitle%%`, `%%tagline%%`, `%%post_
 
 Virtual; points to `/sitemaps.xml`. The robots.txt editor is **Pro** (Docs-only). With free SEOPress, leave the virtual file in place and report what it serves.
 
+## llms.txt
+
+No llms.txt generator verified in the free plugin. Draft with `llmstxt.py --generate` and hand it over.
+
 ## Redirects
 
 Per-post redirect meta (free, Confirmed keys). Redirect manager, 404 monitoring, and imports are Pro (Docs-only).

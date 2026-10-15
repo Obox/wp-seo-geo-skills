@@ -50,7 +50,11 @@ Feature switches live in `slim_seo[features]`: `meta_title`, `meta_description`,
 
 ## robots.txt
 
-Slim SEO adds search-result disallows to the virtual file. Optional editor in the `slim_seo` option: `robots_txt_editable`, `robots_txt_content`. Confirmed.
+Slim SEO adds search-result disallows to the virtual file. Optional editor in the `slim_seo` option: `robots_txt_editable`, `robots_txt_content`. Confirmed. Write with `suite_settings.php robots b64:<full text>`.
+
+## llms.txt
+
+No llms.txt generator. Draft with `llmstxt.py --generate` and hand it over.
 
 ## Redirects
 
