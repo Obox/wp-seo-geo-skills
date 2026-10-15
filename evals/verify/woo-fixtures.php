@@ -1,0 +1,50 @@
+<?php
+/**
+ * Adds the shop fixtures the WooCommerce adapter needs on top of the probe products
+ * (13 simple, 15 hidden, 16 variable): an out-of-stock product, a private product,
+ * a gallery image with no alt, and a thin category. Idempotent.
+ *
+ *   wp eval-file evals/verify/woo-fixtures.php --user=admin
+ */
+
+if ( ! class_exists( 'WooCommerce' ) ) {
+	echo "WooCommerce inactive\n";
+	return;
+}
+
+function wwf_product( $slug, $name, $args ) {
+	$existing = get_page_by_path( $slug, OBJECT, 'product' );
+	$p        = $existing ? wc_get_product( $existing->ID ) : new WC_Product_Simple();
+	$p->set_name( $name );
+	$p->set_slug( $slug );
+	$p->set_regular_price( '19.00' );
+	foreach ( $args as $k => $v ) {
+		$p->{"set_$k"}( $v );
+	}
+	return $p->save();
+}
+
+$thin = term_exists( 'probe-thin', 'product_cat' );
+$thin = $thin ? (int) $thin['term_id'] : (int) wp_insert_term( 'Probe Thin', 'product_cat', array( 'slug' => 'probe-thin' ) )['term_id'];
+
+$img = get_page_by_path( 'wwf-gallery', OBJECT, 'attachment' );
+$img = $img ? $img->ID : wp_insert_attachment(
+	array(
+		'post_title'     => 'WWF gallery',
+		'post_name'      => 'wwf-gallery',
+		'post_mime_type' => 'image/jpeg',
+		'guid'           => home_url( '/wp-content/uploads/wwf-gallery.jpg' ),
+	)
+);
+update_post_meta( $img, '_wp_attachment_image_alt', '' );
+
+$oos = wwf_product( 'probe-out-of-stock', 'Probe Out of Stock', array( 'stock_status' => 'outofstock', 'short_description' => 'Out of stock probe.', 'category_ids' => array( $thin ), 'gallery_image_ids' => array( $img ) ) );
+$prv = wwf_product( 'probe-private', 'Probe Private', array( 'status' => 'private' ) );
+
+$simple = wc_get_product( 13 );
+if ( $simple ) {
+	$simple->set_gallery_image_ids( array( $img ) );
+	$simple->save();
+}
+
+echo wp_json_encode( array( 'out_of_stock' => $oos, 'private' => $prv, 'thin_cat' => $thin, 'gallery_image' => $img ) ), "\n";

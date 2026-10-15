@@ -317,6 +317,15 @@ Evidence: `results/shop-*.json`.
 - Rank Math: `pt_product_sitemap=on`; `product_cat` sitemap off by default (`tax_product_cat_sitemap` unset).
 - SEOPress and SiteSEO: `product` missing from the sitemap post-type list when WooCommerce was activated after the suite.
 
+Re-run with `scripts/woo_catalog.php indexation` (evidence `results/woo-catalog.txt`, `evals/verify/woo-catalog-test.sh`; fixtures `evals/verify/woo-fixtures.php` add out-of-stock product, private product, thin category, gallery image without alt):
+
+- **Noindexed cart, checkout, and my-account pages are still listed in the sitemap** with no suite (core `wp-sitemap.xml`) and under Yoast, Rank Math, AIOSEO, SiteSEO, SureRank, and Slim SEO. TSF leaves them out. SEOPress lists them and indexes them.
+- Hidden products are left out of the sitemap by AIOSEO and Slim SEO; every other suite that lists products includes them. Out-of-stock products are listed by every suite that lists products.
+- **TSF caches its sitemap** in a transient: the first run showed no products and no store pages until `wp transient delete --all`.
+- **AIOSEO's sitemap index** (`/sitemap.xml`, `<loc>` wrapped in CDATA) listed only `addl`, `category`, and `product_cat` child sitemaps; `page-sitemap.xml` and `product-sitemap.xml` served normally when requested directly. Persisted after `aioseo()->core->cache->clear()`. Cause not identified, possibly the SQLite drop-in (**Unresolved**). `woo_catalog.php` reports such children as `unlisted_children`.
+- Faceted URLs (evidence `results/woo-facets.txt`): `?orderby=price` on shop and category, and `?filter_size=s` on shop, print a canonical to the clean archive and stay `index` under all eight suites. With no suite there is no canonical on archives.
+- `woo_catalog.php set short` and `set catdesc` round trip with read-back and rollback. Term descriptions pass through kses: `<p>` was stripped on save, `<strong>` kept. Gallery alt via `builder_content.php set_alt` on product 13 verified.
+
 ## 13. Product content storage — Confirmed (classic), Docs-only (builder templates)
 
 - Long description: `post_content`. Short description: `post_excerpt`. Category description: term `description`.

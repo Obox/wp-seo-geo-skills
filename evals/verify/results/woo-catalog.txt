@@ -1,0 +1,133 @@
+== none
+  sitemap: {'index': 'http://127.0.0.1:8881/sitemap.xml', 'urls': 24, 'unlisted_children': []} coming_soon: False
+  shop            noindex=False in_sitemap=True
+  cart            noindex=True  in_sitemap=True
+  checkout        noindex=True  in_sitemap=True
+  myaccount       noindex=True  in_sitemap=True
+  sample_product  noindex=False in_sitemap=True
+  sample_category noindex=False in_sitemap=True
+  product_search  noindex=True  in_sitemap=False
+  out_of_stock    noindex=False in_sitemap=True  canonical=http://127.0.0.1:8881/product/probe-out-of-stock/
+  hidden          noindex=False in_sitemap=True  canonical=http://127.0.0.1:8881/product/probe-hidden/
+  variation_url   noindex=False in_sitemap=False canonical=http://127.0.0.1:8881/product/probe-variable/
+== yoast
+  sitemap: {'index': 'http://127.0.0.1:8881/sitemap_index.xml', 'urls': 26, 'unlisted_children': []} coming_soon: False
+  shop            noindex=False in_sitemap=True
+  cart            noindex=True  in_sitemap=True
+  checkout        noindex=True  in_sitemap=True
+  myaccount       noindex=True  in_sitemap=True
+  sample_product  noindex=False in_sitemap=True
+  sample_category noindex=False in_sitemap=True
+  product_search  noindex=True  in_sitemap=False
+  out_of_stock    noindex=False in_sitemap=True  canonical=http://127.0.0.1:8881/product/probe-out-of-stock/
+  hidden          noindex=False in_sitemap=True  canonical=http://127.0.0.1:8881/product/probe-hidden/
+  variation_url   noindex=False in_sitemap=False canonical=http://127.0.0.1:8881/product/probe-variable/
+== rankmath
+  sitemap: {'index': 'http://127.0.0.1:8881/sitemap_index.xml', 'urls': 23, 'unlisted_children': []} coming_soon: False
+  shop            noindex=False in_sitemap=True
+  cart            noindex=True  in_sitemap=True
+  checkout        noindex=True  in_sitemap=True
+  myaccount       noindex=True  in_sitemap=True
+  sample_product  noindex=False in_sitemap=True
+  sample_category noindex=False in_sitemap=False
+  product_search  noindex=True  in_sitemap=False
+  out_of_stock    noindex=False in_sitemap=True  canonical=http://127.0.0.1:8881/product/probe-out-of-stock/
+  hidden          noindex=False in_sitemap=True  canonical=http://127.0.0.1:8881/product/probe-hidden/
+  variation_url   noindex=False in_sitemap=False canonical=http://127.0.0.1:8881/product/probe-variable/
+== aioseo
+  sitemap: {'index': 'http://127.0.0.1:8881/sitemap_index.xml', 'urls': 20, 'unlisted_children': ['http://127.0.0.1:8881/page-sitemap.xml', 'http://127.0.0.1:8881/product-sitemap.xml']} coming_soon: False
+  shop            noindex=False in_sitemap=True
+  cart            noindex=True  in_sitemap=True
+  checkout        noindex=True  in_sitemap=True
+  myaccount       noindex=True  in_sitemap=True
+  sample_product  noindex=False in_sitemap=True
+  sample_category noindex=False in_sitemap=True
+  product_search  noindex=True  in_sitemap=False
+  out_of_stock    noindex=False in_sitemap=True  canonical=http://127.0.0.1:8881/product/probe-out-of-stock/
+  hidden          noindex=False in_sitemap=False canonical=http://127.0.0.1:8881/product/probe-hidden/
+  variation_url   noindex=False in_sitemap=False canonical=http://127.0.0.1:8881/product/probe-variable/
+== siteseo
+  sitemap: {'index': 'http://127.0.0.1:8881/sitemap_index.xml', 'urls': 18, 'unlisted_children': []} coming_soon: False
+  shop            noindex=False in_sitemap=True
+  cart            noindex=True  in_sitemap=True
+  checkout        noindex=True  in_sitemap=True
+  myaccount       noindex=True  in_sitemap=True
+  sample_product  noindex=False in_sitemap=False
+  sample_category noindex=False in_sitemap=False
+  product_search  noindex=False in_sitemap=False
+  out_of_stock    noindex=False in_sitemap=False canonical=http://127.0.0.1:8881/product/probe-out-of-stock/
+  hidden          noindex=False in_sitemap=False canonical=http://127.0.0.1:8881/product/probe-hidden/
+  variation_url   noindex=False in_sitemap=False canonical=http://127.0.0.1:8881/product/probe-variable/
+== surerank
+  sitemap: {'index': 'http://127.0.0.1:8881/sitemap_index.xml', 'urls': 23, 'unlisted_children': []} coming_soon: False
+  shop            noindex=False in_sitemap=True
+  cart            noindex=True  in_sitemap=True
+  checkout        noindex=True  in_sitemap=True
+  myaccount       noindex=True  in_sitemap=True
+  sample_product  noindex=False in_sitemap=True
+  sample_category noindex=False in_sitemap=True
+  product_search  noindex=True  in_sitemap=False
+  out_of_stock    noindex=False in_sitemap=True  canonical=http://127.0.0.1:8881/product/probe-out-of-stock/
+  hidden          noindex=False in_sitemap=True  canonical=http://127.0.0.1:8881/product/probe-hidden/
+  variation_url   noindex=False in_sitemap=False canonical=http://127.0.0.1:8881/product/probe-variable/
+== seopress
+  sitemap: {'index': 'http://127.0.0.1:8881/sitemap_index.xml', 'urls': 17, 'unlisted_children': []} coming_soon: False
+  shop            noindex=False in_sitemap=True
+  cart            noindex=False in_sitemap=True
+  checkout        noindex=False in_sitemap=True
+  myaccount       noindex=False in_sitemap=True
+  sample_product  noindex=False in_sitemap=False
+  sample_category noindex=False in_sitemap=False
+  product_search  noindex=True  in_sitemap=False
+  out_of_stock    noindex=False in_sitemap=False canonical=http://127.0.0.1:8881/product/probe-out-of-stock/
+  hidden          noindex=False in_sitemap=False canonical=http://127.0.0.1:8881/product/probe-hidden/
+  variation_url   noindex=False in_sitemap=False canonical=http://127.0.0.1:8881/product/probe-variable/
+== seo-framework
+  sitemap: {'index': 'http://127.0.0.1:8881/sitemap_index.xml', 'urls': 16, 'unlisted_children': []} coming_soon: False
+  shop            noindex=False in_sitemap=True
+  cart            noindex=True  in_sitemap=False
+  checkout        noindex=True  in_sitemap=False
+  myaccount       noindex=True  in_sitemap=False
+  sample_product  noindex=False in_sitemap=True
+  sample_category noindex=False in_sitemap=False
+  product_search  noindex=True  in_sitemap=False
+  out_of_stock    noindex=False in_sitemap=True  canonical=http://127.0.0.1:8881/product/probe-out-of-stock/
+  hidden          noindex=False in_sitemap=True  canonical=http://127.0.0.1:8881/product/probe-hidden/
+  variation_url   noindex=False in_sitemap=False canonical=http://127.0.0.1:8881/product/probe-variable/
+== slim-seo
+  sitemap: {'index': 'http://127.0.0.1:8881/sitemap.xml', 'urls': 22, 'unlisted_children': []} coming_soon: False
+  shop            noindex=False in_sitemap=True
+  cart            noindex=True  in_sitemap=True
+  checkout        noindex=True  in_sitemap=True
+  myaccount       noindex=True  in_sitemap=True
+  sample_product  noindex=False in_sitemap=True
+  sample_category noindex=False in_sitemap=True
+  product_search  noindex=True  in_sitemap=False
+  out_of_stock    noindex=False in_sitemap=True  canonical=http://127.0.0.1:8881/product/probe-out-of-stock/
+  hidden          noindex=False in_sitemap=False canonical=http://127.0.0.1:8881/product/probe-hidden/
+  variation_url   noindex=False in_sitemap=False canonical=http://127.0.0.1:8881/product/probe-variable/
+== reads
+  13 simple publish vis=visible stock=instock short=5 long=5 owner=classic noalt=[77] var=0
+  15 simple publish vis=hidden stock=instock short=5 long=5 owner=classic noalt=[] var=0
+  16 variable publish vis=visible stock=instock short=0 long=0 owner=classic noalt=[] var=2
+  78 simple publish vis=visible stock=outofstock short=4 long=0 owner=classic noalt=[77] var=0
+  79 simple private vis=visible stock=instock short=0 long=0 owner=classic noalt=[] var=0
+  product 13: Short description for Probe Simple. [{'attachment_id': 77, 'role': 'gallery', 'url': 'http://127.0.0.1:8881/wp-content/uploads/wwf-gallery.jpg', 'alt': ''}] ['attributes', 'brand', 'gtin', 'note', 'price', 'regular_price', 'sale_price', 'sku', 'stock_status']
+  variation 17: product not found (variations are read through their parent)
+  cat 19 Probe Thin products=1 desc_words=0 thin=True
+  cat 17 Probe Widgets products=3 desc_words=5 thin=True
+  cat 16 Uncategorized products=0 desc_words=0 thin=True
+== writes
+  short dry-run: dry-run Short description for Probe Simple. -> WSG short description for the probe.
+  short apply: applied verified
+  rendered: 6
+  short rollback: verified Short description for Probe Simple.
+  catdesc apply: applied verified (text matches; markup filtered on save, see stored)
+  rendered: 4
+  catdesc rollback: verified Category description for probe widgets.
+== refusals
+  set price 13 b64:MTA= apply: usage: set short <product_id> b64:<text> [apply] | set catdesc <term_i
+  set sku 13 b64:eA== apply: usage: set short <product_id> b64:<text> [apply] | set catdesc <term_i
+  set short 17 b64:eA== apply: product not found, or a variation
+  set long 13 b64:eA== apply: usage: set short <product_id> b64:<text> [apply] | set catdesc <term_i
+  set catdesc 999 b64:eA==: product_cat term not found

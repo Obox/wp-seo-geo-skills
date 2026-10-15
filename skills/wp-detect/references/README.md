@@ -41,4 +41,17 @@ Load only what the task needs. A URL-only audit never needs the write sections.
 | `schema-templates/` | JSON-LD templates |
 | `verification-matrix.md` | Phase 0 evidence: what was confirmed on a test site, what is Docs-only |
 
+## Scripts
+
+Mirrored to `skills/wp-detect/scripts/`. PHP scripts run with `wp eval-file` (locally or `wp --ssh=... eval-file - ... < script.php`) and print JSON between `-----BEGIN WP-SEO-GEO RESULT-----` markers.
+
+| Script | Purpose |
+|---|---|
+| `fingerprint.py`, `detect.php`, `detect_url.py` | `wp-detect` fingerprint (WP-CLI or URL only) |
+| `fetch.py` | Fetch a URL and summarize title, meta, canonical, robots, headings, JSON-LD |
+| `seo_meta.php` | `get_seo_meta` / `set_seo_meta` for the eight suites |
+| `builder_content.php` | `extract_structure` / `apply_text_edits` / rollback for Elementor, Bricks, Divi, Flatsome, blocks, classic |
+| `woo_catalog.php` | WooCommerce products, categories, indexation and sitemap checks; short and category description writes |
+| `sync_references.py` | Mirror `references/` and `scripts/` into `skills/wp-detect/` |
+
 Every factual claim about a plugin, builder, or theme links to its section in [`verification-matrix.md`](verification-matrix.md). A claim marked Docs-only there stays Docs-only in the adapter.
