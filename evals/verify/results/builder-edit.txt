@@ -1,0 +1,28 @@
+== elementor (post 22)
+    dry-run  [('/a1b2c3d/h1aaaaa:title', 'Edited Directly', 'Renamed By Script', None), ('/a1b2c3d/h2bbbbb:header_size', 'h3', 'h2', None), ('/a1b2c3d/f1eeeee:tabs[0].tab_content', '<p>A probe is a test.</p>', '<p>A probe is a changed test.</p>', None)]  
+    applied  [('/a1b2c3d/h1aaaaa:title', 'Edited Directly', 'Renamed By Script', None), ('/a1b2c3d/h2bbbbb:header_size', 'h3', 'h2', None), ('/a1b2c3d/f1eeeee:tabs[0].tab_content', '<p>A probe is a test.</p>', '<p>A probe is a changed test.</p>', None)] [{'edit': 0, 'op': 'replace_text', 'stored': 'verified'}, {'edit': 1, 'op': 'set_heading_level', 'stored': 'verified'}, {'edit': 2, 'op': 'replace_text', 'stored': 'verified'}] 
+    rendered: h1 Renamed By Script|h2 Looks big but is H3|
+    rollback: applied 
+    after rollback: h1 Edited Directly|h3 Looks big but is H3|
+== blocks (post 28)
+    dry-run  [('post_content', 'blue widgets', 'green widgets', None), ('post_content', 'h1 Blocks Fixture Heading', 'h2 Blocks Fixture Heading', None), ('post_content img wbf.jpg', '', 'Inline fixture alt', None), ('attachment 27 _wp_attachment_image_alt', '', 'Fixture alt text', None)]  
+    applied  [('post_content', 'blue widgets', 'green widgets', None), ('post_content', 'h1 Blocks Fixture Heading', 'h2 Blocks Fixture Heading', None), ('post_content img wbf.jpg', '', 'Inline fixture alt', None), ('attachment 27 _wp_attachment_image_alt', '', 'Fixture alt text', None)] [{'edit': 0, 'op': 'replace_text', 'stored': 'verified'}, {'edit': 1, 'op': 'set_heading_level', 'stored': 'verified'}, {'edit': 2, 'op': 'set_alt', 'stored': 'verified'}, {'edit': 3, 'op': 'set_inline_alt', 'stored': 'verified'}] 
+    rendered: h2 Blocks Fixture Heading|h2 Second Level Heading|
+    rollback: applied 
+    after rollback: h1 Blocks Fixture Heading|h2 Second Level Heading|
+== classic (post 29)
+    dry-run  [('post_content', 'h3 Classic Sub', 'h2 Classic Sub', None), ('post_content', 'More classic text.', 'Changed classic text.', None)]  
+    applied  [('post_content', 'h3 Classic Sub', 'h2 Classic Sub', None), ('post_content', 'More classic text.', 'Changed classic text.', None)] [{'edit': 0, 'op': 'set_heading_level', 'stored': 'verified'}, {'edit': 1, 'op': 'replace_text', 'stored': 'verified'}] 
+    rendered: h2 Classic Heading|
+    rollback: applied 
+    after rollback: h2 Classic Heading|
+== guards
+     edit 0: 'Heading' matched 2 times in visible text (must be exactly 1) []  
+     edit 0: 'wp-block-heading' matched 0 times in visible text (must be exactly 1) []  
+     edit 0: replace_text needs non-empty find and replace without markup or shortcode brackets []  
+     edit 0: unknown op 'delete_block' (replace_text, set_heading_level, set_alt, set_inline_alt) []  
+== read-only formats
+    dry-run  [('bricks', 'Bricks Second Heading', 'New', 1)]  Bricks storage is Docs-only in the verification matrix. Dry-run only in v1; apply the change in the Bricks editor.
+    dry-run  [('divi4', 'Divi Inline H2', 'h3', 1)]  Divi is read-only in v1. Apply the change in the Divi builder.
+    applied  [('attachment 27 _wp_attachment_image_alt', '', 'Alt only', None)] [{'edit': 0, 'op': 'set_alt', 'stored': 'verified'}] 
+Success: Updated custom field '_wp_attachment_image_alt'.

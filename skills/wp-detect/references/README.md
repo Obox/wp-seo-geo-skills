@@ -32,6 +32,7 @@ Load only what the task needs. A URL-only audit never needs the write sections.
 | `plugins/woocommerce.md` | Product and catalog adapter |
 | `builders/contract.md` | `extract_structure`, `apply_text_edits` |
 | `builders/{elementor,bricks,divi}.md` | Builder storage and safe edit paths |
+| `builders/core.md` | Block editor and classic content (no builder) |
 | `themes/contract.md` | Theme detect, schema, breadcrumbs, snippet placement |
 | `themes/{hello-elementor,astra,generatepress,kadence,oceanwp,blocksy,neve,flatsome,block-themes}.md` | Per-theme deltas |
 | `themes/generic.md` | Any other theme |

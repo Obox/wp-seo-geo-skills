@@ -201,6 +201,10 @@ Evidence: `results/elementor-storage.json`, `elementor-test.php`.
 - Heading tag: `settings.header_size` (not visual size). Text editor: `settings.editor`. Accordion/FAQ: `settings.tabs[].tab_title` / `tab_content`. Image alt: `settings.image.alt`.
 - WP-CLI: `wp elementor flush_css`, `wp elementor replace_urls`.
 - Elementor Pro Theme Builder (headers, footers, product templates) — Docs-only.
+- `scripts/builder_content.php` round trip (2026-10-15, page 22): text edits in a heading and an accordion answer plus an H3-to-H2 level change, saved through `Document::save()` as admin, rendered on the next request with no CSS flush; rollback from the captured `_elementor_data` restored the original render. Evidence: `results/builder-edit.txt`.
+- Atomic (v4) widgets `e-heading` (`tag`, `title`), `e-paragraph` (`paragraph`), `e-image` store props as `{"$$type", "value"}` — Confirmed in source, not exercised; dry-run only.
+
+Core editor (Confirmed, same evidence): `wp_update_post` edits to visible text, `core/heading` level (tag and comment attribute together), and inline image alt rendered and rolled back. Block images keep their inline alt: changing the attachment alt did not change an already placed `core/image`.
 
 ## 5. Bricks storage — Docs-only
 
