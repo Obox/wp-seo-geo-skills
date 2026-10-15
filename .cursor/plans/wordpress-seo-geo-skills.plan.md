@@ -4,10 +4,10 @@ overview: Port the SEO/GEO workflows from geo-seo-claude, notfair-plugin and aar
 todos:
   - id: p0-license-audit
     content: "Phase 0: Clone the 3 source repos, record license terms and write the attribution file (MIT, MIT, Apache-2.0)"
-    status: in_progress
+    status: completed
   - id: p0-skill-inventory
     content: "Phase 0: Inventory every SEO/GEO skill in the sources and map each to keep / merge / drop / rewrite-for-WP"
-    status: pending
+    status: in_progress
   - id: p0-verify-stack
     content: "Phase 0: Verify current meta keys, filters and content formats for each plugin, WooCommerce, builder and theme against live docs and a test site (see Verification Matrix)"
     status: pending
