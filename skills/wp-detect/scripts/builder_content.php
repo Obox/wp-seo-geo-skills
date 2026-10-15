@@ -12,6 +12,7 @@
  *   {"op":"set_heading_level","find":"exact heading text","level":"h2"}
  *   {"op":"set_alt","attachment_id":123,"alt":"Descriptive alt"}
  *   {"op":"set_inline_alt","src":"unique-part-of-src.jpg","alt":"Descriptive alt"}   (blocks and classic only)
+ *   {"op":"add_link","find":"exact visible phrase","url":"https://same-site/target/"}  (internal links, body text only)
  *
  * Formats: elementor (write), blocks and classic (write), elementor-atomic, bricks, divi4, divi5, flatsome (dry-run only).
  * Every find must match exactly one text-bearing field. Nothing outside text, headings, and alt is touched.
@@ -445,6 +446,39 @@ function wbc_replace_visible( $html, $find, $replace ) {
 	return array( implode( '', $parts ), $count );
 }
 
+/**
+ * Wrap one visible occurrence of $find in an internal link. Text inside an existing <a>, a heading, or a button is not
+ * eligible. Returns [new html, eligible match count]; the html is unchanged unless the count is exactly 1.
+ */
+function wbc_link_visible( $html, $find, $url ) {
+	$parts = preg_split( '/(<[^>]*>|<!--.*?-->)/s', (string) $html, -1, PREG_SPLIT_DELIM_CAPTURE );
+	$block = 0;
+	$hits  = array();
+	foreach ( $parts as $i => $p ) {
+		if ( '' === $p ) {
+			continue;
+		}
+		if ( '<' === $p[0] ) {
+			if ( preg_match( '#^<(a|h[1-6]|button)\b#i', $p ) ) {
+				$block++;
+			} elseif ( preg_match( '#^</(a|h[1-6]|button)\s*>#i', $p ) ) {
+				$block = max( 0, $block - 1 );
+			}
+			continue;
+		}
+		$n = substr_count( $p, $find );
+		if ( $n && ! $block ) {
+			$hits[] = array( $i, $n );
+		}
+	}
+	$total = array_sum( array_column( $hits, 1 ) );
+	if ( 1 === $total ) {
+		$i           = $hits[0][0];
+		$parts[ $i ] = preg_replace( '/' . preg_quote( $find, '/' ) . '/', '<a href="' . esc_url( $url ) . '">' . $find . '</a>', $parts[ $i ], 1 );
+	}
+	return array( implode( '', $parts ), $total );
+}
+
 function wbc_flatten( $a, $prefix = '' ) {
 	$out = array();
 	foreach ( (array) $a as $k => $v ) {
@@ -495,6 +529,25 @@ function wbc_apply_edits_elementor( $data, $edits, &$rows ) {
 			$el['settings']['header_size'] = $e['level'];
 			$rows[] = array( 'edit' => $n, 'op' => $op, 'path' => str_replace( ':title', ':header_size', $slots[ $hits[0] ]['path'] ), 'before' => $before, 'after' => $e['level'] );
 			unset( $el );
+		} elseif ( 'add_link' === $op ) {
+			$hits = array();
+			foreach ( $slots as $si => $slot ) {
+				if ( ! in_array( $slot['widget'], array( 'text-editor', 'accordion', 'toggle' ), true ) || preg_match( '/tab_title$/', $slot['path'] ) ) {
+					continue;
+				}
+				list( , $c ) = wbc_link_visible( $slot['ref'], $e['find'], $e['url'] );
+				if ( $c ) {
+					$hits[] = array( $si, $c );
+				}
+			}
+			$total = array_sum( array_column( $hits, 1 ) );
+			if ( 1 !== $total ) {
+				return "edit $n: '" . $e['find'] . "' matched $total times in unlinked body text (must be exactly 1)";
+			}
+			$slot          = &$slots[ $hits[0][0] ]['ref'];
+			list( $slot ) = wbc_link_visible( $slot, $e['find'], $e['url'] );
+			$rows[]        = array( 'edit' => $n, 'op' => $op, 'path' => $slots[ $hits[0][0] ]['path'], 'before' => $e['find'], 'after' => '<a href="' . $e['url'] . '">' . $e['find'] . '</a>' );
+			unset( $slot );
 		}
 	}
 	return $data;
@@ -509,6 +562,13 @@ function wbc_apply_edits_content( $content, $format, $edits, &$rows ) {
 				return "edit $n: '" . $e['find'] . "' matched $c times in visible text (must be exactly 1)";
 			}
 			$rows[]  = array( 'edit' => $n, 'op' => $op, 'path' => 'post_content', 'before' => $e['find'], 'after' => $e['replace'] );
+			$content = $new;
+		} elseif ( 'add_link' === $op ) {
+			list( $new, $c ) = wbc_link_visible( $content, $e['find'], $e['url'] );
+			if ( 1 !== $c ) {
+				return "edit $n: '" . $e['find'] . "' matched $c times in unlinked body text (must be exactly 1)";
+			}
+			$rows[]  = array( 'edit' => $n, 'op' => $op, 'path' => 'post_content', 'before' => $e['find'], 'after' => '<a href="' . $e['url'] . '">' . $e['find'] . '</a>' );
 			$content = $new;
 		} elseif ( 'set_heading_level' === $op ) {
 			$lvl = (int) substr( $e['level'], 1 );
@@ -576,7 +636,7 @@ function wbc_dry_run_readonly( $post, $format, $edits, &$rows ) {
 			continue;
 		}
 		$c      = substr_count( (string) $hay, (string) $e['find'] );
-		$rows[] = array( 'edit' => $n, 'op' => $e['op'], 'path' => $format, 'matches' => $c, 'before' => $e['find'], 'after' => isset( $e['replace'] ) ? $e['replace'] : ( isset( $e['level'] ) ? $e['level'] : null ), 'note' => 1 === $c ? 'Would match once. Apply in the builder UI.' : "Matches $c times; make the find text more specific." );
+		$rows[] = array( 'edit' => $n, 'op' => $e['op'], 'path' => $format, 'matches' => $c, 'before' => $e['find'], 'after' => isset( $e['replace'] ) ? $e['replace'] : ( isset( $e['level'] ) ? $e['level'] : ( isset( $e['url'] ) ? 'link to ' . $e['url'] : null ) ), 'note' => 1 === $c ? 'Would match once. Apply in the builder UI.' : "Matches $c times; make the find text more specific." );
 	}
 }
 
@@ -614,8 +674,13 @@ function wbc_validate_edits( $edits ) {
 			if ( empty( $e['src'] ) || ! isset( $e['alt'] ) || preg_match( '/[<>"]/', $e['src'] . $e['alt'] ) ) {
 				return "edit $n: set_inline_alt needs src and alt without < > or double quotes";
 			}
+		} elseif ( 'add_link' === $op ) {
+			$host = isset( $e['url'] ) ? wp_parse_url( $e['url'], PHP_URL_HOST ) : null;
+			if ( empty( $e['find'] ) || preg_match( '/[<>\[\]]/', $e['find'] ) || ! preg_match( '#^https?://#', (string) $e['url'] ) || preg_match( '/["\'<>\s]/', $e['url'] ) || $host !== wbc_home_host() ) {
+				return "edit $n: add_link needs find (plain text) and an absolute url on this site (" . wbc_home_host() . ')';
+			}
 		} else {
-			return "edit $n: unknown op '$op' (replace_text, set_heading_level, set_alt, set_inline_alt)";
+			return "edit $n: unknown op '$op' (replace_text, set_heading_level, set_alt, set_inline_alt, add_link)";
 		}
 	}
 	return null;
@@ -810,6 +875,10 @@ $checks = array();
 foreach ( $edits as $n => $e ) {
 	if ( 'replace_text' === $e['op'] ) {
 		$ok = false !== strpos( $hay, wbc_text( $e['replace'] ) );
+	} elseif ( 'add_link' === $e['op'] ) {
+		$ok = (bool) array_filter( $after['links'], function ( $l ) use ( $e ) {
+			return untrailingslashit( $l['href'] ) === untrailingslashit( $e['url'] ) && $l['text'] === wbc_text( $e['find'] );
+		} );
 	} elseif ( 'set_inline_alt' === $e['op'] ) {
 		$ok = (bool) array_filter( $after['images'], function ( $i ) use ( $e ) {
 			return false !== stripos( $i['src'], $e['src'] ) && $i['alt'] === $e['alt'];

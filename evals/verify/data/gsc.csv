@@ -1,0 +1,6 @@
+Query,Page,Clicks,Impressions,CTR,Position
+widget cleaning,http://127.0.0.1:8881/cf-widget-cleaning-guide/,40,1200,3.3%,9.1
+widget cleaning,http://127.0.0.1:8881/cf-widget-cleaning-tips/,12,700,1.7%,14.2
+widget sizes,http://127.0.0.1:8881/cf-duplicate-a/,5,300,1.7%,11.0
+widget sizes,http://127.0.0.1:8881/cf-duplicate-b/,4,260,1.5%,12.5
+best widgets,http://127.0.0.1:8881/cf-stale-2023/,8,900,0.9%,17.4

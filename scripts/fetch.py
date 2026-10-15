@@ -44,6 +44,7 @@ JSONLD_MARKERS = [
 
 SKIP_TEXT = {"head", "script", "style", "noscript", "template", "svg", "nav", "header", "footer", "aside", "form", "button", "select"}
 BLOCK_TAGS = {"p", "li", "h1", "h2", "h3", "h4", "h5", "h6", "td", "th", "dd", "dt", "blockquote", "figcaption", "summary"}
+CHROME = {"nav", "header", "footer", "aside"}
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
 
 
@@ -110,6 +111,7 @@ class SEOParser(HTMLParser):
         self.blocks = []
         self._stack = []
         self._skip = 0
+        self._chrome = 0
         self._cap = None
         self._script = None
         self._anchor = None
@@ -132,7 +134,7 @@ class SEOParser(HTMLParser):
         elif tag == "img":
             self.images.append({"src": a.get("src") or a.get("data-src", ""), "alt": a.get("alt"), "loading": a.get("loading")})
         elif tag == "a":
-            self._anchor = {"href": a.get("href", ""), "rel": a.get("rel", ""), "text": []}
+            self._anchor = {"href": a.get("href", ""), "rel": a.get("rel", ""), "text": [], "chrome": self._chrome > 0}
         elif tag == "script":
             if "ld+json" in a.get("type", ""):
                 emitter = "plain"
@@ -145,6 +147,8 @@ class SEOParser(HTMLParser):
             self.microdata.append(a["itemtype"].rsplit("/", 1)[-1])
         if tag in SKIP_TEXT:
             self._skip += 1
+        if tag in CHROME:
+            self._chrome += 1
         if tag in BLOCK_TAGS and not self._skip:
             self._flush()
         if re.fullmatch(r"h[1-6]", tag):
@@ -179,6 +183,8 @@ class SEOParser(HTMLParser):
             self._flush(tag)
         if tag in SKIP_TEXT and self._skip:
             self._skip -= 1
+        if tag in CHROME and self._chrome:
+            self._chrome -= 1
         if tag in self._stack:
             while self._stack and self._stack.pop() != tag:
                 pass
@@ -239,7 +245,7 @@ def analyze(html, base_url=""):
         href = urllib.parse.urljoin(base_url, a["href"]) if base_url else a["href"]
         if not href.startswith("http"):
             continue
-        (internal if urllib.parse.urlparse(href).netloc == host else external).append({"href": href, "text": a["text"], "rel": a["rel"]})
+        (internal if urllib.parse.urlparse(href).netloc == host else external).append({"href": href, "text": a["text"], "rel": a["rel"], "chrome": a["chrome"]})
     canon = [l.get("href") for l in p.links if "canonical" in l.get("rel", "").lower().split()]
     hreflang = [{"lang": l.get("hreflang"), "href": l.get("href")} for l in p.links if l.get("hreflang")]
     return {
@@ -251,6 +257,8 @@ def analyze(html, base_url=""):
         "hreflang": hreflang,
         "og": {k: meta_value(p.meta, k) for k in ("og:title", "og:description", "og:image", "og:type", "og:url")},
         "twitter_card": meta_value(p.meta, "twitter:card"),
+        "modified": (meta_value(p.meta, "article:modified_time") or meta_value(p.meta, "og:updated_time") or [None])[0],
+        "published": (meta_value(p.meta, "article:published_time") or [None])[0],
         "generator": meta_value(p.meta, "generator"),
         "lang": p.html_lang,
         "body_class": p.body_class,

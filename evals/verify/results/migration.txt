@@ -1,0 +1,27 @@
+== plant under Yoast
+   ['title:verified', 'description:verified', 'focus_keyword:verified']
+   ['description:verified', 'noindex:verified']
+   ['description:verified']
+== switch to Rank Math, plant one edited and one badly imported value
+   ['description:verified']
+== summary
+  active: ['rankmath'] leftover_from: ['yoast', 'aioseo', 'surerank', 'seo-framework', 'slim-seo']
+  yoast: {'active': False, 'posts_with_data': 2, 'terms_with_data': 1, 'settings_options': ['wpseo', 'wpseo_titles', 'wpseo_social']}
+== compare
+  counts: {'objects': 5, 'carried': 0, 'missing': 4, 'differs': 1, 'robots_lost': 1, 'untranslated_variables': 1}
+  high   noindex-not-carried    post 82   noindex        True -> None 
+  high   untranslated-variable  post 80   title          None -> '%%title%% %%sep%% Imported' ['%%title%%', '%%sep%%']
+  medium not-migrated           post 82   description    'Orphan care Yoast description.' -> None 
+  medium not-migrated           term 17   description    'Yoast category description for widgets.' -> None 
+  medium not-migrated           post 81   title          '%%title%% %%sep%% Widget Guide' -> '' ['%%title%%', '%%sep%%']
+  low    not-migrated           post 81   focus_keyword  'widget cleaning' -> '' 
+  review value-differs          post 81   description    'Yoast description for the cleaning guide.' -> 'Rank Math description for the guide.' 
+== refuses with two suites active
+   More than one SEO suite is active: yoast, rankmath. Resolve ownership first.
+== cleanup
+   ['description:verified']
+   ['title:verified']
+   ['title:verified', 'description:verified', 'focus_keyword:verified']
+   ['description:verified', 'noindex:verified']
+   ['description:verified']
+  after cleanup: {'objects': 3, 'carried': 0, 'missing': 0, 'differs': 0, 'robots_lost': 0, 'untranslated_variables': 0}

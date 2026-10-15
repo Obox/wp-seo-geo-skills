@@ -1,0 +1,18 @@
+== blocks (post 81)
+  dry-run: dry-run [('post_content', '<a href="http://127.0.0.1:8881/cf-orphan-widget-care/">Widget care between cleanings</a>')]
+  apply: applied [{'edit': 0, 'op': 'add_link', 'stored': 'verified'}]
+  rendered links to target: 1
+  rollback: applied True
+  rendered after rollback: 0
+== elementor (post 22)
+  dry-run: dry-run [('/a1b2c3d/t1ccccc:editor', '<a href="http://127.0.0.1:8881/cf-orphan-widget-care/">body text</a>')]
+  apply: applied [{'edit': 0, 'op': 'add_link', 'stored': 'verified'}]
+  rendered links to target: 1
+  rollback: applied True
+  rendered after rollback: 0
+== refusals
+  [{"op":"add_link","find":"widget","url":"http://127.0.0.1:8881/cf-orph: edit 0: 'widget' matched 2 times in unlinked body text (must be exactly 1)
+  [{"op":"add_link","find":"widget cleaning tips","url":"http://127.0.0.: edit 0: 'widget cleaning tips' matched 0 times in unlinked body text (must be exactly 1)
+  [{"op":"add_link","find":"What you need","url":"http://127.0.0.1:8881/: edit 0: 'What you need' matched 0 times in unlinked body text (must be exactly 1)
+  [{"op":"add_link","find":"Widget care between cleanings","url":"https:: edit 0: add_link needs find (plain text) and an absolute url on this site (127.0.0.1)
+  [{"op":"add_link","find":"<b>x</b>","url":"http://127.0.0.1:8881/cf-or: edit 0: add_link needs find (plain text) and an absolute url on this site (127.0.0.1)
