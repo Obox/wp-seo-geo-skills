@@ -50,6 +50,17 @@ upstream material, and its resulting license.
 
 | Pack file | Adapted from | License | Changes |
 |---|---|---|---|
-| _Filled in as each skill is ported; see the section below._ | | | |
+| `skills/wp-seo-page/SKILL.md` | aaron `seo-geo/tune/on-page-seo-checker`, `seo-geo/tune/content-quality-auditor`; notfair `seo-page`, `image-seo` | Apache-2.0 | Rewritten for WordPress: stored vs rendered meta, H1 ownership, product checks, guarded writes; scores, CORE-EEAT scan, connectors removed |
+| `skills/wp-meta-optimizer/SKILL.md` | aaron `seo-geo/implement/serp-markup-builder` (meta mode); notfair `meta-tags-optimizer`, `sxo` | Apache-2.0 | Template vs per-page decisions per suite, WooCommerce rules, click-through check, writes through `seo_meta.php`; A/B testing and HTML templates removed |
+| `skills/wp-seo-audit/SKILL.md` | aaron `seo-geo/tune/technical-seo-checker`; notfair `seo-analysis`, `broken-link-checker`, `hreflang-international`; geo-seo `geo-technical` | Apache-2.0 | WordPress settings, archives, physical files, suite vs core sitemap, schema owners, shop indexation; scoring and connectors removed |
+| `skills/wp-schema/SKILL.md` | aaron `seo-geo/implement/serp-markup-builder` (schema mode); notfair `schema-markup-generator`, `local-seo`; geo-seo `geo-schema` | Apache-2.0 | Extends the detected owner's graph through tested filters instead of pasting blocks; duplicate-owner resolution, WooCommerce Product ownership, builder FAQ extraction |
+| `skills/wp-keyword-research/SKILL.md` | aaron `seo-geo/survey/keyword-research`, `seo-geo/survey/serp-analysis`; notfair `keyword-research`, `content-planner` | Apache-2.0 | Mapping to existing posts, pages, products, and terms; product vs category cannibalization; tool connectors removed |
+| `skills/wp-content-refresh/SKILL.md` | aaron `seo-geo/implement/content-writer` (update mode), `seo-geo/tune/content-quality-auditor`; notfair `content-writer`, `competitor-pages`; geo-seo `geo-content` | Apache-2.0 | Builder-aware extraction and exact-match edits, WooCommerce description paths, dry-run and rollback; CORE-EEAT profile and draft-from-scratch removed |
+| `skills/wp-internal-links/SKILL.md` | aaron `seo-geo/tune/site-structure-optimizer`; notfair `broken-link-checker` | Apache-2.0 | Editorial, listing, and chrome link split, WordPress object mapping, `add_link` writes; external link checks removed |
+| `skills/wp-sitemap-robots/SKILL.md` | notfair `sitemap-audit`; geo-seo `geo-crawlers` | MIT | Suite vs core sitemaps, physical vs virtual robots.txt, per-suite editors, post type and taxonomy coverage |
+| `skills/wp-seo-drift/SKILL.md` | notfair `seo-drift`; geo-seo `geo-compare` | MIT | Baseline adds stored suite values, settings, sitemap membership; cascades collapsed |
+| `references/schema-templates/*.json` | geo-seo `schema/*.json` | MIT | Unchanged copies |
+
+`skills/wp-detect`, `skills/wp-migration-check`, every file under `references/` other than `schema-templates/*.json`, and every script under `scripts/` are original to this pack (MIT). The Python scripts are stdlib rewrites; none copies upstream code.
 
 <!-- provenance-table -->

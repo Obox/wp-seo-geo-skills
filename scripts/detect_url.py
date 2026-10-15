@@ -74,7 +74,7 @@ def suite_evidence(page, namespaces, rest_post):
         if "All in One SEO" in g:
             add("aioseo", "generator meta")
     for b in page.get("jsonld", []):
-        if b["emitter"] != "plain":
+        if b["emitter"] not in ("plain", "woocommerce"):
             add(b["emitter"], "json-ld marker")
     if re.search(r"\bsurerank-\d", page.get("body_class", "")):
         add("surerank", "body class")

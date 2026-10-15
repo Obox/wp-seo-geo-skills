@@ -1,0 +1,12 @@
+== seo-by-rank-math, before
+  http://127.0.0.1:8881/                           blocks=['rankmath'] org=0 sameAs=[] FAQPage=False errors=[]
+  http://127.0.0.1:8881/cf-widget-cleaning-guide/  blocks=['rankmath'] org=1 sameAs=[] FAQPage=False errors=[]
+== seo-by-rank-math, with snippet
+  http://127.0.0.1:8881/                           blocks=['rankmath'] org=0 sameAs=[] FAQPage=False errors=[]
+  http://127.0.0.1:8881/cf-widget-cleaning-guide/  blocks=['rankmath'] org=1 sameAs=['https://www.linkedin.com/company/example'] FAQPage=True errors=[]
+== wordpress-seo, before
+  http://127.0.0.1:8881/                           blocks=['yoast'] org=1 sameAs=[] FAQPage=False errors=['required']
+  http://127.0.0.1:8881/cf-widget-cleaning-guide/  blocks=['yoast'] org=1 sameAs=[] FAQPage=False errors=['required']
+== wordpress-seo, with snippet
+  http://127.0.0.1:8881/                           blocks=['yoast'] org=1 sameAs=['https://www.linkedin.com/company/example'] FAQPage=False errors=['required']
+  http://127.0.0.1:8881/cf-widget-cleaning-guide/  blocks=['yoast'] org=1 sameAs=['https://www.linkedin.com/company/example'] FAQPage=True errors=['required']

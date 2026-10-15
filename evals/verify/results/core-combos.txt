@@ -1,0 +1,79 @@
+== A: Rank Math + Elementor + Hello
+  stack: seo=rankmath theme=hello-elementor product_schema_owner=rankmath
+  [PASS] wp-detect: suite adapter  (rankmath)
+  crawl: 33 pages, sitemap source rankmath
+  site_audit: {'high': 3, 'medium': 6, 'low': 2, 'review': 3, 'info': 2}
+  [PASS] wp-seo-audit: duplicate titles
+  [PASS] wp-seo-audit: broken internal link
+  [PASS] wp-seo-audit: multiple H1
+  [PASS] wp-seo-audit: image alt
+  [PASS] wp-seo-audit: no blog-public-off on a public site
+  [PASS] wp-meta-optimizer: duplicate title cf-duplicate-a/b
+  [PASS] wp-meta-optimizer: low CTR page flagged
+  [PASS] wp-meta-optimizer: stored-vs-template counted  ({'title:None': 1, 'description:None': 1, 'title:template': 29, 'description:template': 21, 'description:none': 8})
+  [PASS] wp-meta-optimizer: Hello duplicate description found
+  [PASS] wp-seo-page: several H1s  (3 H1s. Usually the theme prints the title as H1 and the content adds another)
+  [PASS] wp-seo-page: H1 owner names content
+  [PASS] wp-seo-page: image alt
+  [PASS] wp-seo-page: heading skip
+  [PASS] wp-seo-page: product gallery alt  (Product featured or gallery images without alt text)
+  [PASS] wp-seo-page: product schema owner reported  (Product JSON-LD emitted by: rankmath)
+  schema_check product: blocks [['rankmath', ['ItemPage', 'Offer', 'Organization', 'Person', 'Product', 'WebSite']]]
+  [PASS] wp-schema: exactly one Product entity  (1 from ['rankmath'])
+  [PASS] wp-schema: no duplicate entities under Rank Math
+  [PASS] wp-keyword-research: GSC cannibalization
+  [PASS] wp-keyword-research: striking distance
+  [PASS] wp-keyword-research: clusters mapped
+  [PASS] wp-content-refresh: stale year found  ([{'signal': 'not updated in over a year', 'evidence': '1323 days since 2023-03-02T10:00:00+00:00'}, {'signal': 'past yea)
+  [PASS] wp-content-refresh: writable blocks edit path  (blocks)
+  [PASS] wp-content-refresh: dated sentences located
+  [PASS] wp-internal-links: orphan cf-orphan-widget-care
+  [PASS] wp-internal-links: broken /cf-does-not-exist/
+  [PASS] wp-internal-links: redirecting ?p= link
+  [PASS] wp-internal-links: generic anchor
+  [PASS] wp-sitemap-robots: sitemap generator is the suite  (rankmath)
+  [PASS] wp-sitemap-robots: no block-all
+  [PASS] wp-sitemap-robots: cart/checkout handling reported  (['sitemap-tax-missing', 'shop-indexation', 'shop-indexation', 'shop-indexation', 'shop-indexation', 'shop-indexation'])
+  [PASS] wp-seo-drift: no serious drift between two unchanged runs
+  [PASS] wp-migration-check: compare runs with one active suite  ({'objects': 3, 'carried': 0, 'missing': 0, 'differs': 0, 'robots_lost': 0, 'untranslated_variables': 0})
+
+== B: Yoast + Astra
+  stack: seo=yoast theme=astra product_schema_owner=woocommerce
+  [PASS] wp-detect: suite adapter  (yoast)
+  crawl: 34 pages, sitemap source yoast
+  site_audit: {'high': 3, 'medium': 8, 'low': 3, 'review': 3, 'info': 2}
+  [PASS] wp-seo-audit: duplicate titles
+  [PASS] wp-seo-audit: broken internal link
+  [PASS] wp-seo-audit: multiple H1
+  [PASS] wp-seo-audit: image alt
+  [PASS] wp-seo-audit: no blog-public-off on a public site
+  [PASS] wp-meta-optimizer: duplicate title cf-duplicate-a/b
+  [PASS] wp-meta-optimizer: low CTR page flagged
+  [PASS] wp-meta-optimizer: stored-vs-template counted  ({'title:None': 2, 'description:None': 2, 'title:template': 29, 'description:none': 29})
+  [PASS] wp-meta-optimizer: no duplicate description without Hello
+  [PASS] wp-seo-page: several H1s  (3 H1s. Usually the theme prints the title as H1 and the content adds another)
+  [PASS] wp-seo-page: H1 owner names content
+  [PASS] wp-seo-page: image alt
+  [PASS] wp-seo-page: heading skip
+  [PASS] wp-seo-page: product gallery alt  (Product featured or gallery images without alt text)
+  [PASS] wp-seo-page: product schema owner reported  (Product JSON-LD emitted by: woocommerce)
+  schema_check product: blocks [['yoast', ['BreadcrumbList', 'EntryPoint', 'ListItem', 'PropertyValueSpecification', 'ReadAction', 'SearchAction', 'WebPage', 'WebSite']], ['woocommerce', ['BreadcrumbList', 'ListItem', 'Offer', 'Organization', 'Product', 'UnitPriceSpecification']]]
+  [PASS] wp-schema: exactly one Product entity  (1 from ['woocommerce'])
+  [PASS] wp-schema: Yoast + WooCommerce duplicate BreadcrumbList found  (['BreadcrumbList emitted by more than one system'])
+  [PASS] wp-keyword-research: GSC cannibalization
+  [PASS] wp-keyword-research: striking distance
+  [PASS] wp-keyword-research: clusters mapped
+  [PASS] wp-content-refresh: stale year found  ([{'signal': 'not updated in over a year', 'evidence': '1323 days since 2023-03-02T10:00:00+00:00'}, {'signal': 'past yea)
+  [PASS] wp-content-refresh: writable blocks edit path  (blocks)
+  [PASS] wp-content-refresh: dated sentences located
+  [PASS] wp-internal-links: orphan cf-orphan-widget-care
+  [PASS] wp-internal-links: broken /cf-does-not-exist/
+  [PASS] wp-internal-links: redirecting ?p= link
+  [PASS] wp-internal-links: generic anchor
+  [PASS] wp-sitemap-robots: sitemap generator is the suite  (yoast)
+  [PASS] wp-sitemap-robots: no block-all
+  [PASS] wp-sitemap-robots: cart/checkout handling reported  (['shop-indexation', 'shop-indexation', 'shop-indexation', 'shop-indexation', 'shop-indexation'])
+  [PASS] wp-seo-drift: no serious drift between two unchanged runs
+  [PASS] wp-migration-check: compare runs with one active suite  ({'objects': 3, 'carried': 0, 'missing': 0, 'differs': 0, 'robots_lost': 0, 'untranslated_variables': 0})
+
+== 0 failure(s)

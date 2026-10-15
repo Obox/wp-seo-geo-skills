@@ -175,6 +175,9 @@ class SEOParser(HTMLParser):
             except ValueError:
                 data = None
             self._script["types"] = sorted(collect_types(data))
+            if self._script["emitter"] == "plain" and "Product" in self._script["types"]:
+                # No free suite prints Product in an unmarked tag (verification-matrix.md section 1).
+                self._script["emitter"] = "woocommerce"
             self._script["valid_json"] = data is not None
             self._script["data"] = data
             self.jsonld.append(self._script)

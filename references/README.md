@@ -39,6 +39,7 @@ Load only what the task needs. A URL-only audit never needs the write sections.
 | `wp-cli-recipes.md` | Copy-paste WP-CLI reads and guarded writes |
 | `rest-api-recipes.md` | REST reads and writes with an Application Password |
 | `schema-templates/` | JSON-LD templates |
+| `migration-map.md` | Per-suite storage keys, the Yoast ↔ Rank Math key map, title variable syntax, and how to read `migration_check.php` results |
 | `verification-matrix.md` | Phase 0 evidence: what was confirmed on a test site, what is Docs-only |
 
 ## Scripts
@@ -48,10 +49,23 @@ Mirrored to `skills/wp-detect/scripts/`. PHP scripts run with `wp eval-file` (lo
 | Script | Purpose |
 |---|---|
 | `fingerprint.py`, `detect.php`, `detect_url.py` | `wp-detect` fingerprint (WP-CLI or URL only) |
-| `fetch.py` | Fetch a URL and summarize title, meta, canonical, robots, headings, JSON-LD |
+| `fetch.py` | Fetch a URL and summarize title, meta, canonical, robots, headings, JSON-LD, links (content or chrome) |
+| `wsg.py` | Shared Python helpers: run a PHP script through WP-CLI, sitemap discovery, page records, crawling, link checks, findings |
+| `wp_object.php` | Resolve URLs to posts and terms, list published inventory, read SEO-relevant WordPress settings |
 | `seo_meta.php` | `get_seo_meta` / `set_seo_meta` for the eight suites |
-| `builder_content.php` | `extract_structure` / `apply_text_edits` / rollback for Elementor, Bricks, Divi, Flatsome, blocks, classic |
+| `builder_content.php` | `extract_structure` / `apply_text_edits` (`replace_text`, `set_heading_level`, `set_alt`, `set_inline_alt`, `add_link`) / rollback for Elementor, Bricks, Divi, Flatsome, blocks, classic |
 | `woo_catalog.php` | WooCommerce products, categories, indexation and sitemap checks; short and category description writes |
+| `crawl.py` | Site snapshot: robots.txt, sitemap, page sample, and with `--wp` object IDs, stored SEO meta, settings, inventory. Input for the audit scripts and a drift baseline |
+| `site_audit.py` | Technical audit findings from a snapshot plus live probes (`wp-seo-audit`) |
+| `page_check.py` | One-URL on-page checks with stored meta, builder, and product layers (`wp-seo-page`) |
+| `meta_audit.py` | Title and description audit, stored versus template, low click-through from a Search Console export (`wp-meta-optimizer`) |
+| `schema_check.py` | JSON-LD entities, emitters, required and recommended properties, duplicates (`wp-schema`) |
+| `keyword_map.py` | Keyword clusters mapped to existing URLs, gaps, cannibalization, striking distance (`wp-keyword-research`) |
+| `content_brief.py` | Refresh brief: outline, staleness, query coverage, competitor gaps, edit path (`wp-content-refresh`) |
+| `link_graph.py` | Internal link graph, orphans, depth, broken links, `add_link` suggestions (`wp-internal-links`) |
+| `sitemap_check.py` | Sitemap and robots.txt sources, rules, coverage, sampled URL validity (`wp-sitemap-robots`) |
+| `drift.py` | Baseline, check, and compare snapshots (`wp-seo-drift`) |
+| `migration_check.php` | Leftover data from every SEO suite compared with the active one (`wp-migration-check`) |
 | `sync_references.py` | Mirror `references/` and `scripts/` into `skills/wp-detect/` |
 
 Every factual claim about a plugin, builder, or theme links to its section in [`verification-matrix.md`](verification-matrix.md). A claim marked Docs-only there stays Docs-only in the adapter.

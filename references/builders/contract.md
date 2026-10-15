@@ -26,8 +26,9 @@ Edits are a JSON array, passed as a file on the WordPress host, `b64:<base64>` (
 | `set_heading_level` | `find` (exact heading text), `level` (`h1`–`h6`) | Change the semantic level of one heading. Visual size is a separate style setting and is left alone |
 | `set_alt` | `attachment_id`, `alt` | Set the media library alt (`_wp_attachment_image_alt`). Works on every format, because it is attachment data, not builder data |
 | `set_inline_alt` | `src` (a unique part of the image URL), `alt` | Blocks and classic only: set the `alt` on the one `<img>` in `post_content` whose `src` contains that text. Needed because block images keep the alt they were inserted with |
+| `add_link` | `find` (exact visible phrase), `url` (same host as the site) | Wrap the one occurrence of `find` in `<a href="url">`. Matches only body text outside existing links, headings, and buttons. Elementor: Text Editor widgets and accordion or toggle answers only. Blocks and classic: `post_content`. Refused when the phrase is missing, appears more than once, is already linked, or the URL is on another host |
 
-Anything else (adding or removing elements, links, schema blocks, styles, layout) is out of scope for v1. Propose it as a manual step for the user to make in the builder.
+Anything else (adding or removing elements, external links, schema blocks, styles, layout) is out of scope for v1. Propose it as a manual step for the user to make in the builder.
 
 ## Format and write support
 
@@ -63,4 +64,4 @@ Elementor Pro Theme Builder, Bricks templates, and Divi Theme Builder put header
 
 ## Evidence
 
-Matrix sections 4 (Elementor), 5 (Bricks), 6 (Divi), 13 (product content). Round trip: `evals/verify/results/builder-edit.txt` (`evals/verify/builder-edit-test.sh`, fixtures from `evals/verify/builder-fixtures.php`).
+Matrix sections 4 (Elementor), 5 (Bricks), 6 (Divi), 13 (product content). Round trip: `evals/verify/results/builder-edit.txt` (`evals/verify/builder-edit-test.sh`, fixtures from `evals/verify/builder-fixtures.php`). `add_link` on blocks and Elementor, with refusals and rollback: `evals/verify/results/add-link.txt` (`evals/verify/add-link-test.sh`).
