@@ -559,6 +559,14 @@ switch ( $t['adapter'] ) {
 		break;
 }
 
+if ( 'hello-elementor' === $t['adapter'] ) {
+	$hello_meta = 'true' !== get_option( 'hello_elementor_settings_description_meta_tag' ) && apply_filters( 'hello_elementor_description_meta_tag', true );
+	$t['meta_description'] = array( 'emits' => $hello_meta, 'switch' => 'option hello_elementor_settings_description_meta_tag = true (Hello > Settings) or filter hello_elementor_description_meta_tag' );
+	if ( $hello_meta && 'none' !== $seo['adapter'] ) {
+		$add( 'theme-seo-output', 'high', array(), 'Hello Elementor prints its own <meta name="description"> from the excerpt on every singular page with one (products included), next to the ' . $seo['name'] . ' description. Turn on Hello > Settings > "Disable description meta tag".' );
+	}
+}
+
 if ( $wsg_http ) {
 	$latest = get_posts( array( 'post_type' => 'post', 'post_status' => 'publish', 'numberposts' => 1, 'fields' => 'ids' ) );
 	$probe  = wsg_render_summary( $latest ? get_permalink( $latest[0] ) : $home );

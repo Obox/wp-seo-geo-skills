@@ -247,6 +247,9 @@ Evidence: `results/theme-<theme>-none.json` and `results/theme-<theme>-wordpress
 
 Other theme findings (Confirmed):
 
+- **Hello Elementor prints a second meta description.** `hello_elementor_add_description_meta_tag` (wp_head) prints `<meta name="description">` from the excerpt on every singular page with one, regardless of SEO plugins. On product 13 (short description set) the page carried two description tags with Yoast, Rank Math, and Slim SEO. Option `hello_elementor_settings_description_meta_tag = true` (Hello > Settings) or filter `hello_elementor_description_meta_tag` removes it; with the option set only the suite's tag remained. `wp-detect` raises `theme-seo-output` (WP-CLI from settings, URL mode from a product with a short description). No other first-class theme prints meta descriptions, Open Graph, or JSON-LD (source scan).
+- Theme hooks, performance option names, and version constants in `references/themes/*.md` are Confirmed in theme source (2026-10-15).
+
 - OceanWP single posts print **"Blog"** as the H1 from the page header (theme mod `ocean_blog_single_page_header_title`, default `blog`); the post title is not an H1. Audits must not report "missing H1" as a content bug there; the fix is that theme mod.
 - Category archive H1 text: TT5 `Category: X`, Blocksy `Category X`, others `X`.
 

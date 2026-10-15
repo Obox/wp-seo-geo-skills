@@ -121,6 +121,7 @@ def detect(url):
     rest_post = posts[0] if isinstance(posts, list) and posts else None
     post_url = rest_post.get("link") if rest_post else None
     post = analyze(fetch(post_url)["body"], post_url) if post_url else home
+    dup_desc = [post_url or url] if len(post["description"]) > 1 else []
 
     # REST plugin/theme lists (authenticated, needs activate_plugins / switch_themes).
     plugins = themes = None
@@ -203,6 +204,8 @@ def detect(url):
             pr = fetch(purl)
             woo["coming_soon"] = "woocommerce-coming-soon" in pr["body"]
             pa = analyze(pr["body"], purl)
+            if len(pa["description"]) > 1:
+                dup_desc.append(purl)
             owners = ["woocommerce" if b["emitter"] == "plain" else b["emitter"] for b in pa["jsonld"] if {"Product", "ProductGroup"} & set(b["types"])]
             woo.update(product_schema_owner=owners[0] if owners else "none", product_schema_evidence="rendered", product_schema_blocks=len(owners), product_schema_url=purl)
             if woo["coming_soon"]:
@@ -255,6 +258,17 @@ def detect(url):
     theme["rendered"] = {"url": post_url or url, "microdata": post["microdata"], "h1": post["h1"], "jsonld": [{"emitter": b["emitter"], "types": b["types"]} for b in post["jsonld"]]}
     if post["microdata"] and post["jsonld"] and seo["adapter"] != "none":
         conflict("theme-schema-duplicate", "medium", ["schema-writes"], f"Theme microdata ({', '.join(post['microdata'][:6])}) next to the {seo['name']} JSON-LD graph")
+    if theme["adapter"] == "hello-elementor" and not dup_desc and woo.get("active"):
+        # Hello only prints its tag when the page has an excerpt; sample a product with a short description.
+        prods, _ = get_json(base + "/wp-json/wc/store/v1/products?per_page=20")
+        with_excerpt = [p for p in prods if p.get("short_description")] if isinstance(prods, list) else []
+        if with_excerpt:
+            purl = with_excerpt[0]["permalink"]
+            if len(analyze(fetch(purl)["body"], purl)["description"]) > 1:
+                dup_desc.append(purl)
+    if dup_desc and seo["adapter"] != "none":
+        who = "Hello Elementor's excerpt meta description" if theme["adapter"] == "hello-elementor" else "a second source"
+        conflict("theme-seo-output", "high", [], f"Two <meta name=\"description\"> tags on {', '.join(dup_desc)}: {seo['name']} and {who}")
     if theme["adapter"] == "oceanwp" and post["h1"] == ["Blog"]:
         theme["notes"].append('Single posts print "Blog" as the H1 (OceanWP theme_mod ocean_blog_single_page_header_title).')
 

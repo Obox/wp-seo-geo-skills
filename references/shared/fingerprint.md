@@ -103,6 +103,7 @@ Producers:
 | `multiple-product-schema` | high | schema-writes | More than one JSON-LD block contains Product, or theme microdata Product next to JSON-LD Product |
 | `no-product-schema` | medium | none | WooCommerce active, no Product JSON-LD rendered |
 | `theme-schema-duplicate` | medium | schema-writes | Theme emits schema (microdata or JSON-LD) while an SEO suite also emits a graph |
+| `theme-seo-output` | high | none | The theme prints SEO meta (Hello Elementor's excerpt meta description) while an SEO suite also prints it: two descriptions on the page |
 | `builder-seo-output` | high | seo-writes | Bricks SEO/OG output or Divi SEO options enabled while an SEO suite is active |
 | `physical-robots-txt` | medium | robots-writes | A physical `robots.txt` exists while the suite edits a virtual one (the file wins) |
 | `multiple-redirect-owners` | medium | redirect-writes | Suite redirect module and a standalone redirect plugin both active |
