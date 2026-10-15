@@ -67,12 +67,12 @@ The aaron-marketing-skills folders are named `survey`, `implement`, `tune`, and
 | `backlink-audit` | Drop | | Off-page work with no WordPress-specific behavior. |
 | `programmatic-seo` | Drop | | Bulk page generation is outside the v1 write surface. |
 | `search-console`, `google-analytics` | Drop | | Hosted NotFair connector. Live data stays an optional input from exports or the user's own connector. |
-| `wordpress` | Drop | `skills/_shared/safety.md` | Works only through the hosted NotFair connector. Its read, approve, apply once, and read-back pattern is kept in the safety layer. |
+| `wordpress` | Drop | `references/shared/safety.md` | Works only through the hosted NotFair connector. Its read, approve, apply once, and read-back pattern is kept in the safety layer. |
 | `gemini` | Drop | | Cross-model review; explicitly dropped. |
 | `gohighlevel` | Drop | | CRM. |
 | `google-ads*`, `meta-ads*`, `paid-ads*` (19 skills) | Drop | | Paid ads. |
 | `upgrade` | Drop | | Vendor plugin updater. |
-| `seo/shared/*.md` | Merge | `skills/_shared/` | The "missing data is not zero" rule and the URL-only fallback are kept. |
+| `seo/shared/*.md` | Merge | `references/shared/output.md`, `references/shared/access-levels.md` | The "missing data is not zero" rule and the URL-only fallback are kept. |
 | `seo-analysis/scripts/*` | Drop | | They depend on gcloud and the NotFair server. `cms_detect.py` and `fetch_wordpress_content.py` informed `scripts/wp_fetch.py` and the REST recipes. |
 
 ## aaron-he-zhu/aaron-marketing-skills, `seo-geo/` (Apache-2.0)
