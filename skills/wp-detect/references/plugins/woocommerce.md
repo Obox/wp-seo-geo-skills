@@ -2,7 +2,7 @@
 
 Load after the SEO suite file whenever `fingerprint.woocommerce.active` is true. It covers what is specific to shops: products, product categories and tags, Product schema ownership, catalog indexation, and the few text fields a skill may write. Shop-wide workflows live in `wp-ecommerce-seo`; every other skill uses this file when its target is a product, a product taxonomy, or a store page.
 
-Tested: WooCommerce 11.2.1 on WordPress 7.1.3, with each of the eight suites (free). Evidence: Verification Matrix sections 10 to 13, `evals/verify/results/woo-catalog.txt` (`evals/verify/woo-catalog-test.sh`), `results/shop-*.json`.
+Tested: WooCommerce 11.2.1 on WordPress 7.1.3, with each of the eight suites (free). Evidence: Verification Matrix sections 10 to 13, `evals/verify/results/woo-catalog.txt` (`evals/verify/woo-catalog-test.sh`), `results/shop-*.json`, and `results/ecommerce-combos.txt` (`evals/verify/ecommerce_combos.py`, `scripts/shop_audit.py`).
 
 ## Detect
 
@@ -97,7 +97,7 @@ Out-of-stock and hidden products are indexable in every combination tested. Whet
 | Short description | `woo_catalog.php set short <id> b64:<text> [apply]` | 10 per batch (one per call) |
 | Category description | `woo_catalog.php set catdesc <term_id> b64:<text> [apply]` | 10 per batch |
 | Long description (text, heading level, inline alt) | `builder_content.php edit <id> ...` on the product ID | 10 classic/blocks, 5 builder |
-| Featured and gallery image alt | `builder_content.php edit <product_id> '[{"op":"set_alt",...}]'` | 10 |
+| Featured and gallery image alt | `builder_content.php edit <product_id> b64:<edits>` with `{"op":"set_alt","attachment_id":N,"alt":"..."}` | 10 |
 
 `woo_catalog.php set` is dry-run by default, prints before and after, reads back after `apply`, and prints a rollback command with the previous text in base64. WordPress filters term descriptions through kses on save. If markup is stripped, read-back reports `verified (text matches; markup filtered on save)` with the stored value; show the user the stored value.
 

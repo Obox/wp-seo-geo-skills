@@ -35,6 +35,12 @@ function wwc_words( $html ) {
 	return '' === $t ? 0 : str_word_count( $t );
 }
 
+/** Hash of the visible text (case and whitespace folded) so identical descriptions can be grouped without printing them. */
+function wwc_hash( $html ) {
+	$t = strtolower( preg_replace( '/\s+/u', ' ', trim( wp_strip_all_tags( (string) $html ) ) ) );
+	return '' === $t ? null : substr( sha1( $t ), 0, 12 );
+}
+
 function wwc_alt( $aid ) {
 	return (string) get_post_meta( $aid, '_wp_attachment_image_alt', true );
 }
@@ -80,6 +86,8 @@ function wwc_row( $p ) {
 		'stock_status'        => $p->get_stock_status(),
 		'short_words'         => wwc_words( $p->get_short_description() ),
 		'long_words'          => wwc_words( $p->get_description() ),
+		'short_hash'          => wwc_hash( $p->get_short_description() ),
+		'long_hash'           => wwc_hash( $p->get_description() ),
 		'description_owner'   => wwc_owner( $id ),
 		'images'              => count( array_filter( array_merge( array( $thumb ), $gallery ) ) ),
 		'images_missing_alt'  => $missing,
@@ -308,23 +316,25 @@ switch ( $cmd ) {
 			};
 			$in_sitemap     = array_flip( array_map( $norm, $sm['urls'] ) );
 			$findings       = array();
+			$labels         = array( 'shop' => 'Shop page', 'cart' => 'Cart', 'checkout' => 'Checkout', 'myaccount' => 'My account', 'sample_product' => 'A sample product', 'sample_category' => 'A sample product category', 'product_search' => 'Product search' );
 			foreach ( $result['pages'] as $key => &$pg ) {
 				if ( ! $pg ) {
 					continue;
 				}
+				$label = isset( $labels[ $key ] ) ? $labels[ $key ] : $key;
 				$pg['rendered']   = wwc_probe( $pg['url'] );
 				$pg['in_sitemap'] = isset( $in_sitemap[ $norm( $pg['url'] ) ] );
 				if ( 'index' === $pg['expected'] && ! empty( $pg['rendered']['noindex'] ) ) {
-					$findings[] = array( 'severity' => 'high', 'url' => $pg['url'], 'finding' => "$key is noindexed" );
+					$findings[] = array( 'severity' => 'high', 'url' => $pg['url'], 'finding' => "$label is noindexed" );
 				}
 				if ( 'index' === $pg['expected'] && ! $pg['in_sitemap'] ) {
-					$findings[] = array( 'severity' => 'medium', 'url' => $pg['url'], 'finding' => "$key is not in the sitemap" );
+					$findings[] = array( 'severity' => 'medium', 'url' => $pg['url'], 'finding' => "$label is not in the sitemap (check that the sitemap includes this type, then clear the sitemap cache)" );
 				}
 				if ( 'noindex' === $pg['expected'] && empty( $pg['rendered']['noindex'] ) ) {
-					$findings[] = array( 'severity' => 'high', 'url' => $pg['url'], 'finding' => "$key page is indexable" );
+					$findings[] = array( 'severity' => 'high', 'url' => $pg['url'], 'finding' => "$label page is indexable" );
 				}
 				if ( 'noindex' === $pg['expected'] && $pg['in_sitemap'] ) {
-					$findings[] = array( 'severity' => 'medium', 'url' => $pg['url'], 'finding' => "$key page is in the sitemap" );
+					$findings[] = array( 'severity' => 'medium', 'url' => $pg['url'], 'finding' => "$label page is in the sitemap" );
 				}
 			}
 			unset( $pg );

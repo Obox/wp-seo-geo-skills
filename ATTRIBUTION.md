@@ -59,6 +59,7 @@ upstream material, and its resulting license.
 | `skills/wp-internal-links/SKILL.md` | aaron `seo-geo/tune/site-structure-optimizer`; notfair `broken-link-checker` | Apache-2.0 | Editorial, listing, and chrome link split, WordPress object mapping, `add_link` writes; external link checks removed |
 | `skills/wp-sitemap-robots/SKILL.md` | notfair `sitemap-audit`; geo-seo `geo-crawlers` | MIT | Suite vs core sitemaps, physical vs virtual robots.txt, per-suite editors, post type and taxonomy coverage |
 | `skills/wp-seo-drift/SKILL.md` | notfair `seo-drift`; geo-seo `geo-compare` | MIT | Baseline adds stored suite values, settings, sitemap membership; cascades collapsed |
+| `skills/wp-ecommerce-seo/SKILL.md` | notfair `ecommerce-seo`, `image-seo` | MIT | WooCommerce catalog, Product schema ownership, per-suite catalog indexation, facets and pagination checks through `shop_audit.py`; description and alt writes through the shop adapter; commerce data read-only; platform-agnostic advice, scores, and connectors removed |
 | `references/schema-templates/*.json` | geo-seo `schema/*.json` | MIT | Unchanged copies |
 
 `skills/wp-detect`, `skills/wp-migration-check`, every file under `references/` other than `schema-templates/*.json`, and every script under `scripts/` are original to this pack (MIT). The Python scripts are stdlib rewrites; none copies upstream code.

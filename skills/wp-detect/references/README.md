@@ -65,6 +65,7 @@ Mirrored to `skills/wp-detect/scripts/`. PHP scripts run with `wp eval-file` (lo
 | `link_graph.py` | Internal link graph, orphans, depth, broken links, `add_link` suggestions (`wp-internal-links`) |
 | `sitemap_check.py` | Sitemap and robots.txt sources, rules, coverage, sampled URL validity (`wp-sitemap-robots`) |
 | `drift.py` | Baseline, check, and compare snapshots (`wp-seo-drift`) |
+| `shop_audit.py` | WooCommerce catalog content, product and category meta sources, Product schema sample, catalog indexation, facets, pagination, shop versus category (`wp-ecommerce-seo`) |
 | `migration_check.php` | Leftover data from every SEO suite compared with the active one (`wp-migration-check`) |
 | `sync_references.py` | Mirror `references/` and `scripts/` into `skills/wp-detect/` |
 
