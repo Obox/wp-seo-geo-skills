@@ -26,6 +26,7 @@ Load only what the task needs. A URL-only audit never needs the write sections.
 | `shared/output.md` | Report shape, evidence rules, "missing data is not zero", credential redaction |
 | `shared/access-levels.md` | URL only, WP-CLI, REST: what each level can read and write |
 | `shared/fingerprint.md` | The `wp-detect` JSON contract every skill consumes |
+| `shared/full-audit.md` | Modes, gates, and the report contract for `wp-full-audit` |
 | `plugins/contract.md` | `get_seo_meta`, `set_seo_meta`, `get_schema`, `get_robots` and the rest of the suite interface |
 | `plugins/{yoast,rankmath,aioseo,siteseo,surerank,seopress,seo-framework,slim-seo}.md` | Per-suite deltas |
 | `plugins/generic.md` | Any other SEO suite: read rendered output only, no writes |
@@ -75,6 +76,8 @@ Mirrored to `skills/wp-detect/scripts/`. PHP scripts run with `wp eval-file` (lo
 | `llmstxt.py` | llms.txt check (format, serving, links, generator ownership) and a draft from WordPress data or the sitemap (`wp-llmstxt`) |
 | `geo_audit.py` | Weighted GEO readiness score over measured categories, orchestrating the GEO scripts (`wp-geo-audit`) |
 | `geo_panel.py` | Prompt panel, CSV import of observed answers, share of citation, trend, AI-referral classification (`wp-geo-measurement`) |
+| `full_audit.py` | Runs the pack's read-only checks and writes one markdown report plus a JSON queue with a mode gate on every item (`wp-full-audit`) |
+| `mcp_server.py` | stdio MCP server; tool `wp_seo_geo_audit` runs `full_audit.py` |
 | `sync_references.py` | Mirror `references/` and `scripts/` into `skills/wp-detect/` |
 
 Every factual claim about a plugin, builder, or theme links to its section in [`verification-matrix.md`](verification-matrix.md). A claim marked Docs-only there stays Docs-only in the adapter.

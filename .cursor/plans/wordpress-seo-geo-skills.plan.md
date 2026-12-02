@@ -7,46 +7,46 @@ todos:
     status: completed
   - id: p0-skill-inventory
     content: "Phase 0: Inventory every SEO/GEO skill in the sources and map each to keep / merge / drop / rewrite-for-WP"
-    status: in_progress
+    status: completed
   - id: p0-verify-stack
     content: "Phase 0: Verify current meta keys, filters and content formats for each plugin, WooCommerce, builder and theme against live docs and a test site (see Verification Matrix)"
-    status: pending
+    status: completed
   - id: p1-scaffold
     content: "Phase 1: Scaffold the repo layout, shared references and the wp-detect router skill"
-    status: pending
+    status: completed
   - id: p1-wp-detect
     content: "Phase 1: Build wp-detect (read-only fingerprint of the active SEO suite or generic fallback, WooCommerce, Product-schema owner, builder, theme, versions)"
-    status: pending
+    status: completed
   - id: p2-seo-adapters
     content: "Phase 2: Build the shared SEO-plugin contract plus adapters for Yoast SEO, Rank Math, All in One SEO, SiteSEO, SureRank, SEOPress, The SEO Framework, and Slim SEO (read/write meta, schema, sitemaps, robots, redirects, free-vs-pro gap). Any other suite uses the generic fallback."
-    status: pending
+    status: completed
   - id: p2-builder-adapters
     content: "Phase 2: Build Elementor, Bricks and Divi content adapters (heading/structure read, safe text edits, schema/FAQ blocks)"
-    status: pending
+    status: completed
   - id: p2-theme-adapter
     content: "Phase 2: Build the shared theme contract plus adapters for Hello Elementor, Astra, GeneratePress, Kadence, OceanWP, Blocksy, Neve, Flatsome, and Twenty Twenty-Five. Divi and Bricks theme SEO stays in their builder adapters. Any other theme uses the generic fallback."
-    status: pending
+    status: completed
   - id: p2-woocommerce-adapter
     content: "Phase 2: Build the WooCommerce adapter (product and category reads, schema ownership, sitemap and cart/checkout indexation, description-only writes)"
-    status: pending
+    status: completed
   - id: p3-port-core-skills
     content: "Phase 3: Port core SEO skills (audit, page, titles/meta, schema, keyword research, content refresh, internal links, drift), each branching through the WooCommerce adapter when a shop is detected"
-    status: pending
+    status: completed
   - id: p3-port-ecommerce
     content: "Phase 3: Port wp-ecommerce-seo from notfair ecommerce-seo (product and category meta, Product schema ownership, out-of-stock and hidden catalog indexation, cart/checkout/account, gallery alt)"
-    status: pending
+    status: completed
   - id: p3-port-geo-skills
     content: "Phase 3: Port GEO skills (citability, AI crawlers, llms.txt, brand mentions, fan-out, measurement)"
-    status: pending
+    status: completed
   - id: p4-safety
     content: "Phase 4: Add safety layer (backup check, dry-run diffs, staging-first, rollback notes, no destructive builder-data writes, WooCommerce price/stock/SKU/variation fields read-only)"
-    status: pending
+    status: completed
   - id: p5-evals
     content: "Phase 5: Build eval fixtures (priority stack combos for Rank Math and Yoast, plus a read and dry-run fixture for every other first-class SEO plugin) and a pass/fail rubric per skill"
-    status: pending
+    status: completed
   - id: p6-package
     content: "Phase 6: Package for npx skills add, Cursor plugin, Claude Code plugin; write README, CHANGELOG, CONTRIBUTING"
-    status: pending
+    status: in_progress
 isProject: false
 ---
 
@@ -111,6 +111,7 @@ wp-seo-geo-skills/
     wp-geo-measurement/SKILL.md
     wp-migration-check/SKILL.md   # leftover meta across SEO suites; full map for Yoast <-> Rank Math
     wp-ecommerce-seo/SKILL.md     # products, categories, Product schema, catalog indexation
+    wp-full-audit/SKILL.md        # one SEO + GEO report; blitz, guided, review, strict
   references/
     plugins/contract.md           # get_seo_meta, set_seo_meta, get_schema, get_robots
     plugins/yoast.md
@@ -156,6 +157,7 @@ Each skill follows the Agent Skills spec: a folder with `SKILL.md` (YAML `name` 
 | `wp-detect` | Fingerprints the site: active SEO suite or generic fallback, WooCommerce and Product-schema owner, builder, theme/child theme, versions, caching and sitemap sources | Read-only. Output is a small JSON block every other skill consumes. Flags two SEO suites, theme-schema, and duplicate Product-schema conflicts |
 | `wp-migration-check` | Compares stored SEO meta when a site has moved between suites, or still has leftover meta from the previous one | Full key map for Yoast and Rank Math. Shared-field comparison (title, description, canonical, robots, social) for leftover meta from the other first-class plugins. Include products and product categories when WooCommerce is active. Reporting is the v1 job; applying a migration is a write and uses the safety layer |
 | `wp-ecommerce-seo` | Product and catalog SEO for WooCommerce shops | Ported from notfair `ecommerce-seo`. Loads only when `wp-detect` reports WooCommerce. See section 5.4 |
+| `wp-full-audit` | One SEO and GEO report, plus a queue an agent can keep executing | Runs the other skills read-only. Modes: `blitz` (apply reversible mechanical fixes after one backup confirmation), `guided` (draft, then one approved batch at a time), `review` (default; list fixes and wait), `strict` (a person answers every item before any draft). Served to Cursor and Claude through `scripts/mcp_server.py` (`wp_seo_geo_audit`). Contract in `references/shared/full-audit.md` |
 
 ### 4.2 Ported from upstream
 

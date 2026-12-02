@@ -15,6 +15,7 @@ WordPress-native SEO and GEO (generative engine optimization) skills. This file 
 | The user wants to... | Skill |
 |---|---|
 | Know what the site runs (SEO plugin, WooCommerce, builder, theme), or any skill needs the stack | `wp-detect` |
+| A full SEO and GEO report, or to work through the site in blitz, guided, review, or strict mode | `wp-full-audit` |
 | A full-site technical SEO audit | `wp-seo-audit` |
 | Audit or improve one URL or post | `wp-seo-page` |
 | Write or fix titles and meta descriptions, including templates | `wp-meta-optimizer` |
@@ -32,7 +33,7 @@ WordPress-native SEO and GEO (generative engine optimization) skills. This file 
 | Create or audit llms.txt | `wp-llmstxt` |
 | Track brand mentions and citations in AI answers over time | `wp-geo-measurement` |
 
-When a request spans several skills (for example "audit my shop for SEO and AI search"), run `wp-detect`, then `wp-seo-audit`, then `wp-ecommerce-seo`, then `wp-geo-audit`, and merge the reports using `references/shared/output.md`.
+A full report ("audit everything", "SEO and GEO", "kick the site into gear") is `wp-full-audit`. It runs the other skills and writes one queue. When the user names a few skills rather than the whole pack, run those and merge with `references/shared/output.md`.
 
 ## Access levels
 

@@ -84,7 +84,9 @@ def fetch(url, ua="default", timeout=20, max_bytes=5_000_000, follow=True, metho
     if out["headers"].get("content-encoding") == "gzip":
         try:
             raw = gzip.decompress(raw)
-        except OSError:
+        except (OSError, EOFError):
+            # A short read (link checks use max_bytes) can cut a gzip stream
+            # before the end marker. Keep the status; the body stays compressed.
             pass
     charset = "utf-8"
     m = re.search(r"charset=([\w-]+)", out["headers"].get("content-type", ""))
